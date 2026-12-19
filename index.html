@@ -553,5 +553,169 @@ function nrfxBack() {
 </script>
 <!-- END NRFX FOREX ACADEMY -->
 
+<!-- NRFX LIVE MARKETS -->
+<style>
+#nrfx-live {
+  background: #080808;
+  color: #fff;
+  padding: 35px 15px;
+  margin-top: 25px;
+  font-family: Arial, sans-serif;
+}
+#nrfx-live .live-wrap {
+  max-width: 1000px;
+  margin: auto;
+}
+#nrfx-live h2 {
+  color: #d4af37;
+  text-align: center;
+  font-size: 29px;
+}
+#nrfx-live .live-intro {
+  color: #ccc;
+  text-align: center;
+  line-height: 1.6;
+}
+#nrfx-live .market-buttons {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+#nrfx-live .market-btn {
+  background: #151515;
+  border: 1px solid #d4af37;
+  color: #d4af37;
+  border-radius: 9px;
+  padding: 16px 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#nrfx-live .market-btn.active {
+  background: #d4af37;
+  color: #080808;
+}
+#nrfx-live .chart-heading {
+  color: #d4af37;
+  font-size: 20px;
+  margin: 18px 0 12px;
+}
+#nrfx-live .chart-container {
+  height: 520px;
+  width: 100%;
+  background: #111;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#nrfx-live .chart-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#nrfx-live .live-note {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  margin-top: 18px;
+}
+@media(max-width:500px) {
+  #nrfx-live .chart-container {
+    height: 480px;
+  }
+}
+</style>
+
+<section id="nrfx-live">
+  <div class="live-wrap">
+
+    <h2>NRFX LIVE MARKETS</h2>
+
+    <p class="live-intro">
+      Watch the markets. Study the trends.
+      Make informed trading decisions.
+      <br>Powered by TradingView.
+    </p>
+
+    <div class="market-buttons">
+      <button class="market-btn active"
+        onclick="nrfxMarket('OANDA:XAUUSD','GOLD (XAUUSD)',this)">
+        🥇 GOLD
+      </button>
+
+      <button class="market-btn"
+        onclick="nrfxMarket('BLACKBULL:US30','US30',this)">
+        📈 US30
+      </button>
+
+      <button class="market-btn"
+        onclick="nrfxMarket('NASDAQ:NDX','NAS100',this)">
+        📊 NAS100
+      </button>
+
+      <button class="market-btn"
+        onclick="nrfxMarket('BITSTAMP:BTCUSD','BITCOIN (BTCUSD)',this)">
+        ₿ BITCOIN
+      </button>
+    </div>
+
+    <h3 class="chart-heading" id="nrfx-market-title">
+      GOLD (XAUUSD)
+    </h3>
+
+    <div class="chart-container">
+      <iframe
+        id="nrfx-chart"
+        src="https://s.tradingview.com/widgetembed/?frameElementId=nrfxchart&symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=080808&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"
+        title="NRFX Live Market Chart"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <p class="live-note">
+      Market data may be delayed depending on the data provider.
+      Prices can differ from your broker's prices.
+      Educational purposes only. Not financial advice.
+    </p>
+
+  </div>
+</section>
+
+<script>
+function nrfxMarket(symbol, title, button) {
+  const chart = document.getElementById("nrfx-chart");
+  const heading = document.getElementById("nrfx-market-title");
+
+  const buttons = document.querySelectorAll(
+    "#nrfx-live .market-btn"
+  );
+
+  buttons.forEach(function(btn) {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  heading.textContent = title;
+
+  chart.src =
+    "https://s.tradingview.com/widgetembed/?frameElementId=nrfxchart" +
+    "&symbol=" + encodeURIComponent(symbol) +
+    "&interval=15" +
+    "&hidesidetoolbar=0" +
+    "&symboledit=0" +
+    "&saveimage=0" +
+    "&toolbarbg=080808" +
+    "&theme=dark" +
+    "&style=1" +
+    "&timezone=Etc%2FUTC" +
+    "&withdateranges=1" +
+    "&hideideas=1" +
+    "&locale=en";
+}
+</script>
+<!-- END NRFX LIVE MARKETS -->
+
 </body>
 </html>
