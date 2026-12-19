@@ -325,5 +325,233 @@ footer strong{color:var(--gold)}
  <p>© 2026 NR Wealth Empire. All rights reserved.</p>
  <p style="margin-top:8px">Trading and business involve risk. Educational content only.</p>
 </footer>
+  
+<!-- NRFX FOREX ACADEMY -->
+<style>
+#nrfx-academy {
+  background: #080808;
+  color: #fff;
+  padding: 35px 18px;
+  margin-top: 30px;
+  font-family: Arial, sans-serif;
+}
+#nrfx-academy .academy-wrap {
+  max-width: 900px;
+  margin: auto;
+}
+#nrfx-academy h2 {
+  color: #d4af37;
+  text-align: center;
+  font-size: 30px;
+}
+#nrfx-academy .academy-intro {
+  text-align: center;
+  color: #ccc;
+  line-height: 1.6;
+}
+#nrfx-academy .academy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+#nrfx-academy .academy-btn {
+  background: #151515;
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  padding: 17px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#nrfx-academy .academy-btn:hover {
+  background: #d4af37;
+  color: #080808;
+}
+#nrfx-academy .academy-lesson {
+  display: none;
+  background: #141414;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+#nrfx-academy .academy-lesson h3 {
+  color: #d4af37;
+}
+#nrfx-academy .academy-back {
+  background: #d4af37;
+  color: #080808;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#nrfx-academy .academy-warning {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 25px;
+  text-align: center;
+}
+@media(max-width:500px) {
+  #nrfx-academy .academy-grid {
+    grid-template-columns: 1fr;
+  }
+  #nrfx-academy h2 {
+    font-size: 25px;
+  }
+}
+</style>
+
+<section id="nrfx-academy">
+  <div class="academy-wrap">
+
+    <h2>NRFX FOREX ACADEMY</h2>
+
+    <p class="academy-intro">
+      Welcome to Nawty Romeo FX Academy.<br>
+      Learn the markets, master your discipline
+      and build your trading knowledge one lesson at a time.
+    </p>
+
+    <div class="academy-grid" id="academy-menu">
+      <button class="academy-btn" onclick="nrfxLesson(1)">
+        📘 Forex Basics
+      </button>
+      <button class="academy-btn" onclick="nrfxLesson(2)">
+        📊 Chart Reading
+      </button>
+      <button class="academy-btn" onclick="nrfxLesson(3)">
+        🎯 Trading Strategies
+      </button>
+      <button class="academy-btn" onclick="nrfxLesson(4)">
+        🛡️ Risk Management
+      </button>
+      <button class="academy-btn" onclick="nrfxLesson(5)">
+        🧠 Trading Psychology
+      </button>
+      <button class="academy-btn" onclick="nrfxLesson(6)">
+        🏆 Trading Discipline
+      </button>
+    </div>
+
+    <div class="academy-lesson" id="nrfx-lesson">
+      <h3 id="nrfx-lesson-title"></h3>
+      <div id="nrfx-lesson-content"></div>
+      <br>
+      <button class="academy-back" onclick="nrfxBack()">
+        ← Back to Academy
+      </button>
+    </div>
+
+    <p class="academy-warning">
+      Forex and CFD trading involve significant risk.
+      Educational content only. Not financial advice.
+    </p>
+
+  </div>
+</section>
+
+<script>
+function nrfxLesson(n) {
+  const titles = [
+    "",
+    "Forex Basics",
+    "Chart Reading",
+    "Trading Strategies",
+    "Risk Management",
+    "Trading Psychology",
+    "Trading Discipline"
+  ];
+
+  const lessons = [
+    "",
+    `<p><b>What is Forex?</b></p>
+     <p>Forex is the global market where currencies are exchanged.
+     Traders speculate on whether one currency will rise or fall
+     against another.</p>
+     <p><b>Currency pairs:</b> EURUSD, GBPUSD and USDJPY.</p>
+     <p><b>Gold:</b> XAUUSD represents gold priced in US dollars.</p>
+     <p><b>Spread:</b> The difference between the buy and sell price.</p>
+     <p><b>Leverage:</b> Allows control of a larger position with less
+     capital, but increases risk and potential losses.</p>
+     <p>Always understand what you are trading before opening a position.</p>`,
+    `<p><b>Learn to read a chart.</b></p>
+     <p>Candlesticks show the opening, closing, highest and lowest
+     price during a selected period.</p>
+     <p><b>Bullish candle:</b> Price closed above its opening.</p>
+     <p><b>Bearish candle:</b> Price closed below its opening.</p>
+     <p><b>Uptrend:</b> Higher highs and higher lows.</p>
+     <p><b>Downtrend:</b> Lower highs and lower lows.</p>
+     <p><b>Support:</b> An area where price has previously found buying
+     interest.</p>
+     <p><b>Resistance:</b> An area where price has previously found
+     selling interest.</p>`,
+    `<p><b>A trading strategy needs a plan.</b></p>
+     <p>Before entering any trade, identify:</p>
+     <ul>
+       <li>The overall market trend.</li>
+       <li>A possible entry area.</li>
+       <li>A confirmation signal.</li>
+       <li>Your stop-loss level.</li>
+       <li>Your take-profit target.</li>
+     </ul>
+     <p>Never enter a trade simply because a candle looks exciting.
+     Wait for your strategy to provide a valid setup.</p>
+     <p>Test strategies on historical charts and a demo account first.</p>`,
+    `<p><b>Protect your trading capital.</b></p>
+     <p>Risk management is more important than chasing profits.</p>
+     <ul>
+       <li>Know your potential loss before entering.</li>
+       <li>Use a stop-loss where appropriate.</li>
+       <li>Calculate position size based on your risk.</li>
+       <li>Avoid risking money you cannot afford to lose.</li>
+       <li>Set a daily loss limit and respect it.</li>
+     </ul>
+     <p>Example: On a R1,000 account, a 1% risk equals R10.
+     However, if your broker's minimum position size means your
+     stop-loss could lose more than R10, skip the trade or use a
+     suitable lower-risk instrument. Never ignore the risk limit.</p>`,
+    `<p><b>Your mindset affects your results.</b></p>
+     <p>Fear, greed and frustration can lead to poor decisions.</p>
+     <ul>
+       <li>Do not chase the market after missing a move.</li>
+       <li>Do not revenge trade after a loss.</li>
+       <li>Accept that losses are part of trading.</li>
+       <li>Follow your written trading plan.</li>
+       <li>Take a break when emotions take control.</li>
+     </ul>
+     <p>Your job is to follow your process, not force the market
+     to give you a profit.</p>`,
+    `<p><b>Discipline separates a plan from gambling.</b></p>
+     <p>Build habits that help you stay consistent.</p>
+     <ul>
+       <li>Trade only your planned markets.</li>
+       <li>Wait for your setup.</li>
+       <li>Set your stop-loss and target.</li>
+       <li>Respect your daily loss limit.</li>
+       <li>Record every trade in a journal.</li>
+       <li>Review your results weekly.</li>
+     </ul>
+     <p>Remember: protecting your capital keeps you in the game
+     long enough to learn.</p>`
+  ];
+
+  document.getElementById("academy-menu").style.display = "none";
+  document.getElementById("nrfx-lesson").style.display = "block";
+  document.getElementById("nrfx-lesson-title").textContent = titles[n];
+  document.getElementById("nrfx-lesson-content").innerHTML = lessons[n];
+}
+
+function nrfxBack() {
+  document.getElementById("nrfx-lesson").style.display = "none";
+  document.getElementById("academy-menu").style.display = "grid";
+}
+</script>
+<!-- END NRFX FOREX ACADEMY -->
+
 </body>
 </html>
