@@ -814,7 +814,7 @@ function nrfxMarket(symbol, title, button) {
   async function updateGoldPrice() {
     try {
       const response = await fetch(
-        "https://biquote.io/api/XAUUSD?allowStale=false",
+        "https://biquote.io/api/XAUUSD",
         { cache: "no-store" }
       );
 
