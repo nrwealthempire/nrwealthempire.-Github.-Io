@@ -839,113 +839,70 @@ function nrfxMarket(symbol, title, button) {
   updateGoldPrice();
   setInterval(updateGoldPrice, 15000);
 })();
-</script>
 
-  <p id="nrfx-btc-source" style="font-size:12px;color:#aaa;"></p>
-</section>
 <!-- NRFX BITCOIN LIVE PRICE -->
-<section id="nrfx-btc-live" style="background:#111;color:#fff;border:1px solid #c9a227;border-radius:14px;padding:18px;margin:20px 10px;text-align:center;">
-  <h2 style="color:#d4af37;">NRFX BITCOIN LIVE PRICE</h2>
-  <div id="nrfx-btc-price" style="font-size:32px;font-weight:bold;">Loading...</div>
-  <p id="nrfx-btc-status" style="color:#bbb;">Connecting to Bitcoin market data...</p>
-  <p id="nrfx-btc-source" style="font-size:12px;color:#aaa;"></p>
+<section id="nrfx-btc-live">
+  <h2>₿ Bitcoin (BTC/USD)</h2>
+  <div id="btc-price">Loading Bitcoin price...</div>
+  <div id="btc-status">Connecting to live market...</div>
+  <small>Live price powered by Biquote</small>
 </section>
+
+<style>
+#nrfx-btc-live {
+  background: #111827;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 15px 0;
+}
+#btc-price {
+  font-size: 28px;
+  font-weight: bold;
+  color: #f0b90b;
+  margin: 12px 0;
+}
+#btc-status {
+  font-size: 13px;
+  color: #22c55e;
+}
+</style>
 
 <script>
-(async function () {
-  const price = document.getElementById("nrfx-btc-price");
-  const status = document.getElementById("nrfx-btc-status");
-  const source = document.getElementById("nrfx-btc-source");
+async function updateBTCPrice() {
+  const priceElement = document.getElementById("btc-price");
+  const statusElement = document.getElementById("btc-status");
 
-  async function updateBTCPrice() {
-    try {
-      const response = await fetch(
-        "https://biquote.io/api/BTCUSD",
-        { cache: "no-store" }
-      );
+  try {
+    const response = await fetch("https://biquote.io/api/BTCUSD");
+    if (!response.ok) throw new Error("Price unavailable");
 
-      if (!response.ok) throw new Error("Market data unavailable");
+    const data = await response.json();
+    const price = Number(
+      typeof data === "object"
+        ? data.price ?? data.rate ?? data.bid
+        : data
+    );
 
-      const data = await response.json();
-      const mid = Number(data.mid);
-
-      if (!Number.isFinite(mid)) throw new Error("Invalid price data");
-
-      price.textContent = "$" + mid.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-
-      status.textContent = "Last updated: " +
-        new Date(data.timestamp).toLocaleTimeString();
-
-      source.textContent = "Source: " + (data.source || "Market feed");
-
-    } catch (error) {
-      status.textContent = "Unable to retrieve Bitcoin price. Retrying...";
-      console.error("NRFX Bitcoin:", error);
+    if (!Number.isFinite(price) || price <= 0) {
+      throw new Error("Invalid Bitcoin price");
     }
+
+    priceElement.textContent = "$" + price.toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    statusElement.textContent = "● Live Bitcoin Price";
+  } catch (error) {
+    statusElement.textContent = "Bitcoin price temporarily unavailable";
   }
+}
 
-  updateBTCPrice();
-  setInterval(updateBTCPrice, 15000);
-})();
+updateBTCPrice();
+setInterval(updateBTCPrice, 15000);
 </script>
-
-<!-- NRFX BITCOIN LIVE PRICE -->
-<section id="nrfx-btc-live" style="background:#111;color:#fff;border:1px solid #c9a227;border-radius:14px;padding:18px;margin:20px 10px;text-align:center;">
-  <h2 style="color:#d4af37;">NRFX BITCOIN LIVE PRICE</h2>
-  <div id="nrfx-btc-price" style="font-size:32px;font-weight:bold;">Loading...</div>
-  <p id="nrfx-btc-status" style="color:#bbb;">Connecting to Bitcoin market data...</p>
-  <p id="nrfx-btc-source" style="font-size:12px;color:#aaa;"></p>
-</section>
-
-<script>
-(async function () {
-  const price = document.getElementById("nrfx-btc-price");
-  const status = document.getElementById("nrfx-btc-status");
-  const source = document.getElementById("nrfx-btc-source");
-
-  async function updateBTCPrice() {
-    try {
-      const response = await fetch(
-        "https://biquote.io/api/BTCUSD",
-        { cache: "no-store" }
-      );
-
-      if (!response.ok) throw new Error("Market data unavailable");
-
-      const data = await response.json();
-      const mid = Number(data.mid);
-
-      if (!Number.isFinite(mid)) throw new Error("Invalid price data");
-
-      price.textContent = "$" + mid.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-
-      status.textContent = "Last updated: " +
-        new Date(data.timestamp).toLocaleTimeString();
-
-      source.textContent = "Source: " + (data.source || "Market feed");
-
-    } catch (error) {
-      status.textContent = "Unable to retrieve Bitcoin price. Retrying...";
-      console.error("NRFX Bitcoin:", error);
-    }
-  }
-
-  updateBTCPrice();
-  setInterval(updateBTCPrice, 15000);
-})();
-</script>
-
-<!-- NRFX BITCOIN LIVE PRICE -->
-<section id="nrfx-btc-live" style="background:#111;color:#fff;border:1px solid #c9a227;border-radius:14px;padding:18px;margin:20px 10px;text-align:center;">
-  <h2 style="color:#d4af37;">NRFX BITCOIN LIVE PRICE</h2>
-  <div id="nrfx-btc-price" style="font-size:32px;font-weight:bold;">Loading...</div>
-  <p id="nrfx-btc-status" style="color:#bbb;">Connecting to Bitcoin market data...</p>
 
 </body>
 </html>
