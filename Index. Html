@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NR Wealth Empire | Build Your Empire</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080808;
+    color: white;
+}
+
+header {
+    padding: 22px;
+    text-align: center;
+    background: #111;
+    border-bottom: 1px solid #c9a227;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #d4af37;
+    letter-spacing: 2px;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 14px;
+}
+
+.hero {
+    padding: 90px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #171717, #000);
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #ccc;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: auto;
+}
+
+.btn {
+    display: inline-block;
+    margin: 25px 8px 0;
+    padding: 14px 25px;
+    background: #d4af37;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background: white;
+}
+
+section {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #d4af37;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #333;
+    padding: 30px;
+    border-radius: 10px;
+    width: 280px;
+}
+
+.card h3 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.social {
+    background: #111;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    border-top: 1px solid #333;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    nav a {
+        margin: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NR WEALTH EMPIRE</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#business">Our Vision</a>
+        <a href="#projects">Projects</a>
+        <a href="#social">Follow Us</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>BUILD YOUR EMPIRE</h1>
+    <p>
+        Welcome to NR Wealth Empire.
+        A journey of financial growth, digital business,
+        trading, entrepreneurship and building a better future.
+        Think Wealth. Build Freedom. Create Your Empire.
+    </p>
+
+    <a href="#projects" class="btn">EXPLORE OUR PROJECTS</a>
+</div>
+
+<section id="business">
+    <h2>OUR VISION</h2>
+    <p style="color:#bbb;max-width:650px;margin:auto;line-height:1.8;">
+        We believe in building opportunities, developing skills
+        and creating multiple streams of income.
+        Our mission is to grow, learn and inspire others
+        on the journey towards financial freedom.
+    </p>
+</section>
+
+<section id="projects">
+    <h2>OUR PROJECTS</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Forex Trading</h3>
+            <p>Market analysis, trading strategies
+            and the Nawty Romeo FX journey.</p>
+        </div>
+
+        <div class="card">
+            <h3>Digital Business</h3>
+            <p>Online business opportunities,
+            digital products and affiliate marketing.</p>
+        </div>
+
+        <div class="card">
+            <h3>Wealth Building</h3>
+            <p>Entrepreneurship, financial growth
+            and creating multiple income streams.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="social" id="social">
+    <h2>JOIN OUR COMMUNITY</h2>
+    <p style="color:#bbb;">
+        Follow the journey. Learn. Grow. Build Wealth.
+    </p>
+
+    <a class="btn"
+       href="https://youtube.com/@nawtyromeofx?si=2OxT1lmsmdQhkv9x"
+       target="_blank"
+       rel="noopener noreferrer">
+       SUBSCRIBE ON YOUTUBE
+    </a>
+
+    <a class="btn"
+       href="https://www.tiktok.com/@nawtyromeo35"
+       target="_blank"
+       rel="noopener noreferrer">
+       FOLLOW ON TIKTOK
+    </a>
+</section>
+
+<footer>
+    © 2026 NR Wealth Empire | Build Your Empire
+</footer>
+
+</body>
+</html>
