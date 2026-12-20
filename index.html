@@ -8,164 +8,236 @@
 <style>
 :root{--bg:#050b08;--panel:#0b1712;--line:#1d3a2c;--gold:#d4af37;--text:#e9efe9;--muted:#9bb0a4}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.2}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
 a{color:inherit;text-decoration:none}
-nav{position:sticky;top:0;z-index:10;background:rgba(5,11,8,.95);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 18px;overflow-x:auto;white-space:nowrap}
-nav b{color:var(--gold);font-family:Georgia,serif;margin-right:auto}
+img{max-width:100%;display:block}
+nav{position:sticky;top:0;z-index:10;background:rgba(5,11,8,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav b{color:var(--gold);font-family:Georgia,serif}
 nav a{color:var(--muted);font-size:.9rem}
-section{padding:56px 20px;max-width:960px;margin:0 auto}
+section{padding:48px 18px;max-width:980px;margin:0 auto}
+.alt{background:#08120d;max-width:none}
+.alt>.in{max-width:980px;margin:0 auto}
 .center{text-align:center}
-.hero{padding-top:72px;text-align:center}
-.hero h1{font-size:clamp(2.4rem,10vw,4.2rem);color:var(--gold);letter-spacing:.02em}
-.tag{color:var(--muted);margin:14px 0 18px}
-.hero p{max-width:560px;margin:0 auto 26px;color:var(--muted)}
-.btn{display:inline-block;padding:12px 22px;border-radius:6px;border:1px solid var(--gold);color:var(--gold);margin:4px;font-weight:600}
+.banner{width:100%;max-height:320px;object-fit:cover;border-bottom:1px solid var(--line)}
+.hero{text-align:center;padding-top:40px}
+.hero h1{font-size:clamp(2.2rem,9vw,3.8rem);color:var(--gold)}
+.tag{color:var(--muted);margin:10px 0 14px}
+.lead{max-width:560px;margin:0 auto 22px;color:var(--muted)}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;border:1px solid var(--gold);background:none;color:var(--gold);margin:4px;font:600 1rem inherit;font-family:inherit;cursor:pointer}
 .btn.fill{background:var(--gold);color:#1a1405}
-h2{font-size:clamp(1.6rem,6vw,2.2rem);margin-bottom:10px}
-.sub{color:var(--muted);margin-bottom:26px}
-.ticks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;overflow:hidden;min-height:132px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 12px}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+h2{font-size:clamp(1.5rem,6vw,2.1rem);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:22px}
+.ticks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tile,.box{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.tile{padding:4px 4px 0;overflow:hidden}.tile h3{font-size:1rem;color:var(--gold);padding:10px 12px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}
 .tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:9px 16px;font-size:.95rem;cursor:pointer}
 .tabs button.on{border-color:var(--gold);color:var(--gold)}
-.chart{border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.chart iframe{width:100%;height:420px;border:0;display:block}
-.note{font-size:.82rem;color:var(--muted);margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.item{border-left:3px solid var(--gold);background:var(--panel);padding:16px 18px;border-radius:0 8px 8px 0}
-.item h3{font-size:1.1rem;margin-bottom:6px}
-.item p{color:var(--muted);font-size:.95rem}
-.lessons{display:flex;flex-wrap:wrap;gap:10px}
-.lessons span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.95rem}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
-.box ul{list-style:none;margin:14px 0 20px}
-.box li{padding:3px 0;color:var(--muted)}
-.box li:before{content:"\2714  ";color:var(--gold)}
-footer{border-top:1px solid var(--line);text-align:center;padding:36px 20px;color:var(--muted);font-size:.85rem}
+.frame{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.frame iframe{width:100%;height:400px;border:0;display:block}
+.note{font-size:.8rem;color:var(--muted);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.item{border-left:3px solid var(--gold);background:var(--panel);padding:15px 18px;border-radius:0 8px 8px 0}
+.item h3{font-size:1.05rem;margin-bottom:4px}
+.item p{color:var(--muted);font-size:.93rem}
+.box{padding:20px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+label{display:block;font-size:.85rem;color:var(--muted)}
+input{width:100%;margin-top:4px;padding:11px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--text);font-size:1rem}
+.out{background:var(--bg);border:1px solid var(--gold);border-radius:8px;padding:14px;margin-top:6px}
+.out b{color:var(--gold);font-size:1.2rem}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+summary{padding:14px 16px;cursor:pointer;font-weight:600}
+details p{padding:0 16px 14px;color:var(--muted)}
+.price{font-size:2.2rem;color:var(--gold);font-family:Georgia,serif}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+form.row input{flex:1 1 200px;margin:4px 0}
+.ok{color:var(--gold);margin-top:8px;min-height:1.4em}
+footer{border-top:1px solid var(--line);text-align:center;padding:32px 18px;color:var(--muted);font-size:.84rem}
 footer b{display:block;color:var(--gold);font-family:Georgia,serif;font-size:1.1rem;margin-bottom:6px}
+#top{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--bg);color:var(--gold);font-size:1.2rem;cursor:pointer;display:none}
 </style>
 </head>
 <body>
 
 <nav>
-  <b>&#9819; NR WEALTH EMPIRE</b>
-  <a href="#home">Home</a>
-  <a href="#markets">Live Markets</a>
-  <a href="#academy">Academy</a>
-  <a href="#projects">Projects</a>
-  <a href="#social">Follow</a>
+  <b>&#9819; NRE</b>
+  <a href="#home">Home</a><a href="#markets">Markets</a><a href="#tools">Tools</a><a href="#academy">Academy</a><a href="#book">Book</a><a href="#empire">Empire</a><a href="#social">Follow</a>
 </nav>
 
-<section class="hero" id="home">
-  <h1>NR Wealth Empire</h1>
-  <p class="tag">Dream big. Work smart. Build wealth.</p>
-  <p>Where ambition meets opportunity. Explore trading, digital entrepreneurship and multiple income opportunities. Your journey to building something bigger starts here.</p>
-  <a class="btn fill" href="#markets">See live markets</a>
-  <a class="btn" href="#social">Join our community</a>
-</section>
+<img class="banner" src="nr-wealth-banner.png" alt="NR Wealth Empire banner" onerror="this.style.display='none'">
 
-<section id="vision" class="center">
-  <h2>Think wealth. Build freedom.</h2>
-  <p class="sub">We believe in learning, taking opportunities and building a better financial future. NR Wealth Empire brings together trading, digital business and entrepreneurship under one vision.</p>
-</section>
+<header class="hero" id="home">
+  <h1>NR Wealth Empire</h1>
+  <p class="tag">Dream big. Work smart. Achieve more.</p>
+  <p class="lead">Where ambition meets opportunity. Learn trading, build digital income and grow something bigger, one step at a time.</p>
+  <a class="btn fill" href="#markets">See live markets</a>
+  <a class="btn" href="#academy">Start learning free</a>
+</header>
 
 <section id="markets">
   <h2>NRFX live markets</h2>
-  <p class="sub">Live prices, powered by TradingView. Tap a market to change the chart.</p>
-
-  <div class="ticks">
-    <div class="tile"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"OANDA:XAUUSD","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script></div></div>
-    <div class="tile"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"OANDA:US30USD","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script></div></div>
-    <div class="tile"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"OANDA:NAS100USD","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script></div></div>
-    <div class="tile"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"BITSTAMP:BTCUSD","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script></div></div>
+  <p class="sub">Live prices and BUY or SELL readings from TradingView. Tap a chart button to open it on TradingView.</p>
+  <div class="ticks" id="ticks"></div>
+  <p class="note">Signals are automated indicator readings from TradingView on the 15 minute chart. They are not trade calls or financial advice.</p>
+  <div class="tabs">
+    <a class="btn tv" target="_blank" rel="noopener sponsored">Gold chart</a>
+    <a class="btn tv" target="_blank" rel="noopener sponsored">US30 chart</a>
+    <a class="btn tv" target="_blank" rel="noopener sponsored">NAS100 chart</a>
+    <a class="btn tv" target="_blank" rel="noopener sponsored">Bitcoin chart</a>
   </div>
-
-  <div class="tabs" id="tabs">
-    <button class="on" data-s="OANDA:XAUUSD">Gold</button>
-    <button data-s="OANDA:US30USD">US30</button>
-    <button data-s="OANDA:NAS100USD">NAS100</button>
-    <button data-s="BITSTAMP:BTCUSD">Bitcoin</button>
-  </div>
-  <div class="chart"><iframe id="chart" title="Live chart" loading="lazy"></iframe></div>
-  <p class="note">Market data may be delayed and can differ from your broker's prices. Educational purposes only. Not financial advice.</p>
+  <div class="frame"><iframe id="chart" title="Live chart" loading="lazy"></iframe></div>
+  <p class="note">Bitcoin focus: weekends. Data may be delayed and can differ from your broker. Educational only. Not financial advice.</p>
 </section>
+
+<div class="alt"><section class="in" id="tools" style="padding-left:18px;padding-right:18px">
+  <h2>Trading tools</h2>
+  <p class="sub">Free tools to plan every trade before you take it.</p>
+
+  <div class="box">
+    <h3>Risk calculator</h3>
+    <div class="calc">
+      <label>Account balance ($)<input id="bal" type="number" inputmode="decimal" value="1000"></label>
+      <label>Risk per trade (%)<input id="rk" type="number" inputmode="decimal" value="1"></label>
+      <label>Stop loss (pips or points)<input id="sl" type="number" inputmode="decimal" value="20"></label>
+      <label>Value of 1 pip per 1 lot ($)<input id="pv" type="number" inputmode="decimal" value="10"></label>
+    </div>
+    <div class="out">You risk <b id="o1">$0</b><br>Position size: <b id="o2">0 lots</b></div>
+    <p class="note">Check the pip value for your instrument with your broker. Most major forex pairs are about $10 per pip per standard lot.</p>
+  </div>
+
+  <h3 style="margin:26px 0 10px">Economic calendar</h3>
+  <div class="frame" style="padding:4px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>{"colorTheme":"dark","isTransparent":true,"width":"100%","height":"420","locale":"en","importanceFilter":"0,1","currencyFilter":"USD"}</script></div></div>
+  <p class="note">Watch high-impact news before you trade. Prices can move fast around releases.</p>
+</section></div>
 
 <section id="academy">
   <h2>NRFX Forex Academy</h2>
-  <p class="sub">Learn the markets, master your discipline and build your trading knowledge one lesson at a time.</p>
-  <div class="lessons">
-    <span>Forex basics</span><span>Chart reading</span><span>Trading strategies</span><span>Risk management</span><span>Trading psychology</span><span>Trading discipline</span>
-  </div>
+  <p class="sub">Free beginner lessons. Tap a lesson to open it.</p>
+  <details><summary>Forex basics</summary><p>Forex is the exchange of one currency for another. Prices are quoted in pairs, like EUR/USD. You trade the difference between the price you enter and the price you exit.</p></details>
+  <details><summary>Chart reading</summary><p>Candlesticks show the open, high, low and close for a period. Start with support and resistance: price levels where the market has turned before.</p></details>
+  <details><summary>Trading strategies</summary><p>A strategy is a written set of rules for entry, stop loss and exit. Test it on a demo account first, and only change one thing at a time.</p></details>
+  <details><summary>Risk management</summary><p>Protect your account first. Risk a small, fixed percentage per trade, always use a stop loss, and use the risk calculator above to size every position.</p></details>
+  <details><summary>Trading psychology</summary><p>Fear and greed cause most losses. Follow your plan, accept that losing trades happen, and never trade to win back a loss.</p></details>
+  <details><summary>Trading discipline</summary><p>Keep a journal of every trade and why you took it. Review it weekly. Consistency beats talent.</p></details>
+  <p class="note">Forex and CFD trading involve significant risk. Educational content only. Not financial advice.</p>
 </section>
 
-<section id="projects">
+<div class="alt"><section class="in center" id="book" style="padding-left:18px;padding-right:18px">
+  <h2>Beginner trading book</h2>
+  <p class="sub">A simple, step-by-step guide to start trading with a plan.</p>
+  <div class="price">$5</div>
+  <p class="note" style="margin:6px 0 14px">One-time download</p>
+  <a class="btn fill" id="buy" href="#book">Buy the book</a>
+  <p class="ok" id="buynote"></p>
+
+  <h3 style="margin:34px 0 8px">Get free tips and updates</h3>
+  <form class="row" id="signup" style="justify-content:center">
+    <input type="email" name="email" required placeholder="Your email address" aria-label="Email address">
+    <button class="btn fill" type="submit">Join the list</button>
+  </form>
+  <p class="ok" id="formnote"></p>
+</section></div>
+
+<section id="empire">
   <h2>Explore the empire</h2>
   <p class="sub">Different opportunities. One bigger vision.</p>
   <div class="grid">
-    <div class="item"><h3>Forex trading</h3><p>Market analysis, trading education and the Nawty Romeo FX journey.</p></div>
-    <div class="item"><h3>Digital publishing</h3><p>Ebooks, self-publishing and digital content opportunities.</p></div>
-    <div class="item"><h3>Affiliate marketing</h3><p>Online product promotions and affiliate business opportunities.</p></div>
-    <div class="item"><h3>Digital business</h3><p>Online entrepreneurship, digital products and new income ideas.</p></div>
-    <div class="item"><h3>Wealth building</h3><p>Financial knowledge, business skills and long-term wealth habits.</p></div>
-    <div class="item"><h3>Media and motivation</h3><p>Stories, lessons and inspiration from building an empire.</p></div>
+    <div class="item"><h3>NRFX trading</h3><p>Gold, US30, NAS100 and Bitcoin. Education, analysis and trading plans.</p></div>
+    <div class="item"><h3>Amazon KDP books</h3><p>Self-published books on trading, money and building a business.</p></div>
+    <div class="item"><h3>Zellimart</h3><p>Online devices and gadgets, advertised and linked for you.</p></div>
+    <div class="item"><h3>YouTube</h3><p>Lessons, market views and the journey of building an empire.</p></div>
+    <div class="item"><h3>TikTok</h3><p>Short tips, affiliate picks and digital products.</p></div>
+    <div class="item"><h3>Wealth building</h3><p>Money knowledge, business skills and long-term habits.</p></div>
   </div>
 </section>
 
-<section class="center">
-  <h2>More than a brand. A vision.</h2>
-  <p class="sub">Success is built through consistency, knowledge, discipline and determination. We are building a community focused on opportunity, personal growth and financial education. The journey is just beginning.</p>
-</section>
-
-<section id="social" class="center">
+<div class="alt"><section class="in center" id="social" style="padding-left:18px;padding-right:18px">
   <h2>Follow NR Wealth Empire</h2>
-  <p class="sub">Connect with Nawty Romeo FX on social media.</p>
+  <p class="sub">Connect with Nawty Romeo FX.</p>
   <a class="btn fill" href="https://youtube.com/@nawtyromeofx?si=2OxT1lmsmdQhkv9x">Subscribe on YouTube</a>
   <a class="btn" href="https://www.tiktok.com/@nawtyromeo35">Follow on TikTok</a>
-</section>
+</section></div>
 
 <section>
   <div class="box">
     <h2>Trade with Exness</h2>
-    <p>Join Exness and explore the global financial markets with a broker offering powerful trading technology.</p>
-    <ul>
-      <li>Zero commission on eligible Standard account trading</li>
-      <li>Trade Forex, Gold, Indices and other markets</li>
-      <li>MetaTrader 4 and MetaTrader 5 support</li>
-      <li>Fast withdrawals with supported payment methods</li>
-      <li>24/7 customer support</li>
-    </ul>
+    <p class="sub" style="margin-bottom:12px">Join Exness and explore the global financial markets.</p>
+    <p class="note" style="margin:0 0 14px">Zero commission on eligible Standard accounts. Forex, gold and indices. MetaTrader 4 and 5. 24/7 support.</p>
     <a class="btn fill" href="https://one.toexness.com/a/8a0kfhl07g">Open your Exness account</a>
     <p class="note">Trading involves risk. CFDs are leveraged products and may result in losses. Please understand the risks before trading.</p>
   </div>
-  <div class="box" style="margin-top:16px">
+  <div class="box" style="margin-top:14px">
     <h2>TradingView</h2>
-    <p class="sub" style="margin-bottom:16px">Analyse charts, monitor markets and explore trading tools.</p>
+    <p class="sub" style="margin-bottom:14px">Analyse charts, monitor markets and explore trading tools.</p>
     <a class="btn" href="https://www.tradingview.com/pricing/?share_your_love=reuben34forex&source=android_app&feature=refer_friend">Open TradingView account</a>
   </div>
 </section>
 
 <footer>
   <b>&#9819; NR WEALTH EMPIRE</b>
-  Dream big. Work smart. Build wealth.<br>
+  Dream big. Work smart. Achieve more.<br>
   &copy; 2026 NR Wealth Empire. All rights reserved.<br>
-  Trading and business involve risk. Educational content only. Not financial advice.
+  Trading and business involve risk. Educational content only. Not financial advice.<br>
+  Some links are affiliate links.
 </footer>
 
+<button id="top" aria-label="Back to top">&uarr;</button>
+
 <script>
+var BOOK_LINK="";  // paste your Payhip or Gumroad link between the quotes
+var FORM_URL="";   // paste your Formspree link between the quotes
+
 var frame=document.getElementById("chart");
-function load(sym){
-  frame.src="https://s.tradingview.com/widgetembed/?frameElementId=nrfxchart&symbol="+encodeURIComponent(sym)+"&interval=15&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=080808&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en";
-}
+function load(s){frame.src="https://s.tradingview.com/widgetembed/?frameElementId=nrfxchart&symbol="+encodeURIComponent(s)+"&interval=15&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=080808&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"}
 load("OANDA:XAUUSD");
-document.getElementById("tabs").addEventListener("click",function(e){
-  var b=e.target.closest("button");
-  if(!b)return;
-  this.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
-  b.classList.add("on");
-  load(b.dataset.s);
+var TV="https://www.tradingview.com/pricing/?share_your_love=reuben34forex&source=android_app&feature=refer_friend";
+document.querySelectorAll("a.tv").forEach(function(a){a.href=TV});
+
+function mk(parent,file,cfg){
+  var c=document.createElement("div");c.className="tradingview-widget-container";
+  var w=document.createElement("div");w.className="tradingview-widget-container__widget";c.appendChild(w);
+  var sc=document.createElement("script");sc.src="https://s3.tradingview.com/external-embedding/embed-widget-"+file+".js";sc.async=true;sc.text=JSON.stringify(cfg);
+  c.appendChild(sc);parent.appendChild(c);
+}
+[["Gold","OANDA:XAUUSD"],["US30","OANDA:US30USD"],["NAS100","OANDA:NAS100USD"],["Bitcoin","BITSTAMP:BTCUSD"]].forEach(function(m){
+  var t=document.createElement("div");t.className="tile";
+  t.innerHTML="<h3>"+m[0]+"</h3>";
+  mk(t,"single-quote",{symbol:m[1],width:"100%",colorTheme:"dark",isTransparent:true,locale:"en"});
+  mk(t,"technical-analysis",{interval:"15m",width:"100%",height:"260",isTransparent:true,symbol:m[1],showIntervalTabs:false,displayMode:"single",locale:"en",colorTheme:"dark"});
+  document.getElementById("ticks").appendChild(t);
 });
+
+function calc(){
+  var b=+document.getElementById("bal").value,r=+document.getElementById("rk").value,
+      s=+document.getElementById("sl").value,p=+document.getElementById("pv").value;
+  var risk=b*r/100,lots=(s>0&&p>0)?risk/(s*p):0;
+  document.getElementById("o1").textContent="$"+risk.toFixed(2);
+  document.getElementById("o2").textContent=lots.toFixed(2)+" lots";
+}
+["bal","rk","sl","pv"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+calc();
+
+var buy=document.getElementById("buy");
+if(BOOK_LINK){buy.href=BOOK_LINK}else{buy.setAttribute("aria-disabled","true");buy.textContent="Coming soon";document.getElementById("buynote").textContent="The book is launching soon. Join the list below to hear first."}
+
+document.getElementById("signup").addEventListener("submit",function(e){
+  e.preventDefault();
+  var note=document.getElementById("formnote");
+  if(!FORM_URL){note.textContent="Sign-ups open soon. Follow us on YouTube and TikTok meanwhile.";return}
+  fetch(FORM_URL,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(this)})
+    .then(function(r){note.textContent=r.ok?"You are in. Welcome to the empire.":"Something went wrong. Please try again."})
+    .catch(function(){note.textContent="Something went wrong. Please try again."});
+  this.reset();
+});
+
+var top_=document.getElementById("top");
+window.addEventListener("scroll",function(){top_.style.display=window.scrollY>600?"block":"none"});
+top_.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
 </script>
 </body>
 </html>
