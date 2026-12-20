@@ -1,305 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080807">
-<meta name="description" content="NR Wealth Empire - Trade, learn, grow and build wealth.">
-<title>NR Wealth Empire | Dream Big. Build Wealth.</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NR Wealth Empire | Forex Education, Trading Books & Online Wealth</title>
+<meta name="description" content="Explore NR Wealth Empire by Nawty Romeo FX: beginner Forex education, trading guides for Gold (XAUUSD), US30 and NAS100, books, online income ideas and wealth-building resources.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#061b16">
+<meta name="author" content="NR Wealth Empire | Nawty Romeo FX">
+<meta name="keywords" content="NR Wealth Empire, Nawty Romeo FX, Forex education for beginners, trading books, XAUUSD Gold trading, US30 trading, NAS100 trading, online income ideas, wealth building South Africa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NR Wealth Empire | Dream Big. Build Wealth.">
+<meta property="og:description" content="Learn trading basics, explore beginner-friendly trading books and discover practical online income and wealth-building resources.">
+<meta property="og:site_name" content="NR Wealth Empire">
+<meta property="og:locale" content="en_ZA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NR Wealth Empire | Dream Big. Build Wealth.">
+<meta name="twitter:description" content="Forex learning, trading guides, online income ideas and wealth-building resources from Nawty Romeo FX.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "NR Wealth Empire",
+  "alternateName": "Nawty Romeo FX",
+  "founder": {"@type": "Person", "name": "Reuben Nariansamy"},
+  "description": "A South African online brand sharing beginner-friendly trading education, trading books, online income resources and wealth-building content.",
+  "slogan": "Dream Big. Build Wealth.",
+  "areaServed": "South Africa",
+  "knowsAbout": ["Forex education", "Gold XAUUSD", "US30", "NAS100", "trading risk management", "trading books", "online income", "wealth building"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080807;--g:#d8b56a;--gl:#f1d99b;--gd:#8e7139;--t:#f5f1e7;--m:#aaa497;--l:rgba(216,181,106,.24);--up:#53bd83;--dn:#e5645f}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:46px}
-body{background:var(--bg);color:var(--t);font:13px/1.5 Arial,sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
-.w{width:min(960px,94%);margin:auto}
-nav{position:sticky;top:0;z-index:9;display:flex;gap:14px;align-items:center;padding:9px 3%;background:rgba(8,8,7,.96);border-bottom:1px solid var(--l);overflow-x:auto;white-space:nowrap}
-nav .b{color:var(--g);font:700 13px Georgia,serif;margin-right:auto}
-nav a:not(.b){font-size:11px;color:#d2cbbd}
-.hero{text-align:center;padding:24px 14px;background:radial-gradient(ellipse at 50% 0,#302411,#080807 72%);border-bottom:1px solid var(--l)}
-.hero small{color:var(--g);letter-spacing:3px;font-size:9px;text-transform:uppercase}
-.hero h1{font:700 clamp(24px,7vw,36px)/1.15 Georgia,serif;color:var(--gl);margin:5px 0 2px;letter-spacing:1px}
-.hero h2{font:italic 400 15px Georgia,serif}
-.hero p{max-width:420px;margin:7px auto 10px;color:var(--m);font-size:12px}
-.btn{display:inline-block;padding:7px 13px;margin:3px;border-radius:5px;background:linear-gradient(135deg,#f0d99b,#b68b42);color:#171208;font-size:11px;font-weight:700;border:1px solid #e4c982;cursor:pointer;text-align:center}
-.btn.o{background:none;color:var(--gl);border-color:var(--gd)}
-section{padding:18px 0}
-h2.h{font:700 17px Georgia,serif;color:var(--gl)}
-h3{font:700 14px Georgia,serif;color:var(--gl);margin-bottom:4px}
-.s,.n{color:var(--m);font-size:11px}
-.s{margin:1px 0 9px}
-.n{font-size:10px;margin-top:7px}
-.c{background:linear-gradient(145deg,#17150f,#0e0e0b);border:1px solid var(--l);border-radius:8px;padding:11px}
-.g{display:grid;gap:8px;grid-template-columns:1fr 1fr}
-.full{grid-column:1/-1}
-.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
-.mb{background:#11130f;border:1px solid var(--l);border-radius:7px;padding:7px 3px;text-align:center;color:var(--t);cursor:pointer}
-.mb.on{border-color:var(--g);background:#1d190f}
-.mb i{font-style:normal;font-size:15px;display:block}
-.mb b{display:block;font-size:11px;color:var(--gl)}
-.mb em{display:block;font-style:normal;font-size:10px;color:var(--m);margin:1px 0 3px}
-.sg{display:inline-block;font-size:9px;font-weight:700;padding:1px 7px;border-radius:9px;background:#2a2a24;color:var(--m)}
-.sg.buy{background:#17331f;color:var(--up)}
-.sg.sell{background:#3a1c1b;color:var(--dn)}
-.sg.neu{background:#33290f;color:var(--g)}
-iframe{width:100%;height:270px;border:0;border-radius:6px;display:block}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:7px;margin:8px 0}
-label{color:var(--m);font-size:10px;display:block}
-input,select{width:100%;padding:7px;margin-top:3px;border-radius:5px;border:1px solid var(--l);background:#090907;color:#fff;font-size:12px;outline:none}
-input:focus,select:focus{border-color:var(--g)}
-.res{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--gd);border-radius:6px;background:#17140d;font-size:12px}
-.res strong,.price{color:var(--gl)}
-.price{font:700 22px Georgia,serif;margin:2px 0}
-ul{list-style:none}
-li{color:var(--m);font-size:12px;margin:3px 0}
-li input{width:auto;margin:0 6px 0 0;vertical-align:middle}
-details{background:#11110e;border:1px solid var(--l);border-radius:6px;margin:5px 0}
-summary{padding:9px 11px;cursor:pointer;color:var(--gl);font-size:12px;font-weight:700}
-details p{padding:0 11px 10px;color:var(--m);font-size:12px}
-.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.pr{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px}
-.pr b{color:var(--gl);font-size:14px}
-.pr p{color:var(--m);font-size:10px}
-.soc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.soc a{border:1px solid var(--gd);border-radius:5px;padding:5px 9px;color:var(--gl);font-size:11px}
-.st{text-align:center;background:radial-gradient(ellipse at top,#292012,#0d0d0a 75%);border:1px solid var(--gd);border-radius:8px;padding:14px;margin:14px 0}
-.sc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
-.sc a{background:#15140f;border:1px solid var(--l);border-radius:6px;padding:8px;color:var(--gl);font-size:11px}
-footer{border-top:1px solid var(--l);background:#050504;text-align:center;padding:18px 12px}
-footer .mo{color:var(--gl);font:italic 15px Georgia,serif;margin-bottom:5px}
-footer p{color:var(--m);font-size:10px;margin:2px 0}
-#top{display:none;position:fixed;right:12px;bottom:12px;z-index:9;width:34px;height:34px;border:1px solid var(--gl);border-radius:50%;background:var(--g);color:#111;font-size:16px;cursor:pointer}
-@media(max-width:760px){.pg{grid-template-columns:1fr 1fr}}
-@media(max-width:360px){.mk,.g{grid-template-columns:1fr 1fr}}
+:root{--ink:#0e3b2e;--deep:#061b16;--brass:#d1a33e;--paper:#f0f2ed;--text:#18231e;--white:#fff;--muted:#cbd8d0;--head:'Bricolage Grotesque','Arial Black',Arial,sans-serif;--body:'Figtree',Arial,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:76px}body{font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.6;font-size:17px}a{color:inherit}nav{position:sticky;top:0;z-index:10;background:rgba(6,27,22,.97);display:flex;align-items:center;gap:8px;overflow-x:auto;padding:8px 14px;white-space:nowrap;border-bottom:1px solid rgba(209,163,62,.4)}nav .navbrand{display:flex;align-items:center;gap:8px;color:var(--brass);font-family:var(--head);font-weight:800;margin-right:auto;text-decoration:none;padding:4px 8px}nav .navbrand img{width:42px;height:42px;object-fit:contain}nav a:not(.navbrand){color:#e2e9e4;text-decoration:none;padding:12px 13px;font-weight:700;font-size:15px;border-radius:6px}nav a:hover{background:var(--ink);color:var(--brass)}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,rgba(4,22,17,.97) 0%,rgba(7,48,36,.88) 52%,rgba(6,27,22,.6) 100%),url('assets/wealth-empire-banner.png') center 34%/cover;color:var(--white);padding:54px 22px 68px;border-bottom:3px solid var(--brass)}.hero-inner{max-width:1100px;margin:auto}.hero-logo{width:150px;height:125px;object-fit:contain;margin-bottom:16px;filter:drop-shadow(0 4px 12px #000)}.brand{font-family:var(--head);font-weight:800;color:var(--brass);margin-bottom:12px;font-size:19px;letter-spacing:.04em}.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(40px,9vw,76px);line-height:1.02;letter-spacing:-.02em;max-width:12ch}.hero p{margin-top:20px;max-width:40ch;color:#d5e0d9;font-size:clamp(18px,3vw,22px)}.btn{display:inline-block;margin-top:28px;background:linear-gradient(135deg,#e6bd57,#bd8d2b);color:#09271f;padding:15px 26px;border-radius:7px;font-weight:800;text-decoration:none;box-shadow:0 4px 16px #0004}.btn:hover{transform:translateY(-2px)}main{max-width:1100px;margin:0 auto;padding:56px 22px 28px}h2{font-family:var(--head);font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.1;margin-bottom:8px}.lead{max-width:46ch;margin-bottom:28px}.grid{display:grid;gap:16px}.card{background:var(--white);border:1px solid #d7dfd8;border-top:4px solid var(--brass);padding:24px;border-radius:10px;box-shadow:0 6px 20px #0e3b2e0d}.card h3{font-family:var(--head);font-size:24px;margin-bottom:8px;color:var(--ink)}.card p{color:#435149}.card a{display:inline-block;margin-top:14px;font-weight:800;color:var(--ink)}.card.main{background:linear-gradient(145deg,#0e3b2e,#09271f);color:var(--white);border-color:var(--brass)}.card.main h3{color:var(--brass)}.card.main p{color:#d5e0d9}.card.main a{color:#fff}.section-banner{margin:38px 0 0;background:linear-gradient(90deg,#09271f,#0e3b2e);color:white;border:1px solid var(--brass);border-radius:10px;padding:30px 24px;display:flex;align-items:center;gap:22px}.section-banner img{width:85px;height:85px;object-fit:contain}.section-banner h3{font-family:var(--head);color:var(--brass);font-size:25px}.section-banner p{color:#d5e0d9}.social{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.social a{background:var(--brass);color:var(--deep);padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:800}footer{background:var(--deep);color:#b9c8c0;padding:34px 22px;font-size:14px;margin-top:48px;border-top:2px solid var(--brass)}footer .foot-inner{max-width:1100px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap}footer img{width:80px;height:75px;object-fit:contain}footer p{max-width:70ch;margin:0 0 10px}.footcopy{margin-left:auto}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.card.main{grid-column:1/-1}.hero{padding:75px 48px 90px}.hero-logo{width:180px;height:150px}.section-banner{padding:35px 40px}}@media(max-width:480px){nav .navbrand span{display:none}.hero-logo{width:120px;height:100px}.section-banner{align-items:flex-start}.section-banner img{width:58px;height:58px}}
+
+.exness-panel{margin-top:24px;background:linear-gradient(145deg,#101b24,#1c2b36);color:#f6f7f8;border:1px solid #ffcf00;border-radius:12px;padding:28px 24px;box-shadow:0 8px 24px #071b1620}
+.exness-brand{display:inline-block;font-family:var(--head);font-size:clamp(30px,6vw,42px);font-weight:800;letter-spacing:-.03em;color:#ffcf00;margin-bottom:8px}
+.exness-panel h2{color:#fff;margin-bottom:10px}
+.exness-panel .lead{color:#d4dce2;margin-bottom:20px}
+.exness-benefits{display:grid;gap:12px;grid-template-columns:1fr;margin:20px 0}
+.exness-benefit{background:#ffffff0b;border:1px solid #ffffff20;border-radius:8px;padding:14px 16px;color:#e8edf0}
+.exness-benefit strong{display:block;color:#ffcf00;margin-bottom:3px}
+.exness-cta{display:inline-block;margin-top:8px;background:#ffcf00;color:#111820;padding:15px 24px;border-radius:7px;font-weight:800;text-decoration:none;box-shadow:0 4px 16px #0004}
+.exness-cta:hover{transform:translateY(-2px)}
+.exness-note{font-size:13px;color:#b8c4cd;margin-top:16px;max-width:70ch}
+@media(min-width:760px){.exness-benefits{grid-template-columns:1fr 1fr}}
+
+
+/* AI Tools directory */
+.ai-hero{background:radial-gradient(circle at 75% 20%,#174b83 0,#0b263d 30%,#061b16 72%);color:#fff;border:1px solid var(--brass);border-radius:12px;padding:28px 24px;margin:24px 0 18px;position:relative;overflow:hidden}
+.ai-hero .robot{font-size:68px;line-height:1;margin-bottom:12px;filter:drop-shadow(0 0 16px #45b8ff)}
+.ai-hero h2{color:#f1c75b}.ai-hero p{max-width:55ch;color:#d9e8f4}
+.ai-categories{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 26px}
+.ai-categories span{background:#0e3b2e;color:#f1c75b;border:1px solid #b98e37;padding:8px 12px;border-radius:99px;font-size:14px;font-weight:700}
+.ai-card{display:flex;flex-direction:column;min-height:100%}
+.ai-card .tool-icon{font-size:34px;margin-bottom:8px}
+.ai-card .tool-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ai-card .tag{font-size:12px;font-weight:800;border-radius:99px;padding:5px 9px;background:#e7eee8;color:#0e3b2e}
+.ai-card .tag.gold{background:#f8e7b8;color:#68490b}
+.ai-card .tool-audience{font-size:14px;margin-top:6px}
+.ai-card .btn{margin-top:auto;align-self:flex-start}
+.ai-disclosure{font-size:13px;color:#66736b;margin:20px 0 4px}
+@media(min-width:760px){.ai-tool-grid{grid-template-columns:1fr 1fr 1fr}}
+
 </style>
 </head>
 <body>
 <nav>
-<a class="b" href="#home">♛ NR WEALTH EMPIRE</a>
-<a href="#markets">Markets</a><a href="#tools">Tools</a><a href="#academy">Academy</a><a href="#partners">Partners</a><a href="#book">Book</a><a href="#social">Follow</a>
+<a class="navbrand" href="#top"><img src="assets/nr-wealth-empire-logo.png" alt="NR Wealth Empire logo"><span>NR WEALTH EMPIRE</span></a>
+<a href="#nrfx">NRFX</a><a href="#exness">Broker</a><a href="#books">Books</a><a href="#zellimart">Zellimart</a><a href="#watch">Watch</a><a href="#ai-tools">AI Tools</a>
 </nav>
+<header class="hero" id="top"><div class="hero-inner">
+<img class="hero-logo" src="assets/nr-wealth-empire-logo.png" alt="NR Wealth Empire crowned gold and blue emblem">
+<div class="brand">NR WEALTH EMPIRE</div><h1>Dream big,<br>work smart,<br>achieve more.</h1>
+<p>Free lessons on trading and building income online, made for beginners. Learn, trade, earn and grow—one step at a time.</p>
+<a class="btn" href="#nrfx">Start learning free →</a>
+</div></header>
+<main><h2>Explore NR Wealth Empire</h2><p class="lead">A South African learning and digital business hub for trading education, books, online income resources and long-term wealth-building ideas.</p>
+<div class="grid">
+<section class="card main" id="nrfx"><h3>Forex & trading education</h3><p>Start with trading basics, chart reading, risk management and educational market resources for Gold (XAUUSD), US30 and NAS100. Bitcoin content is intended for weekends. Trading is risky; education cannot guarantee profits.</p><a href="#nrfx">Explore trading learning →</a></section>
+<section class="card" id="books"><h3>Trading books & digital guides</h3><p>Discover beginner-friendly Forex books and digital guides designed to explain trading concepts, risk awareness and learning steps in a clear, practical way.</p><a href="#books">Explore books and guides →</a></section>
+<section class="card" id="zellimart"><h3>Online shopping & product discovery</h3><p>Explore recommended products, useful gadgets and shopping opportunities through our Zelimart-related links. Product availability and seller terms may vary.</p><a href="https://www.zalemart.co.za/" target="_blank" rel="noopener noreferrer">Visit Zalemart →</a></section>
+<section class="card" id="watch"><h3>Trading tips & motivation</h3><p>Follow Nawty Romeo FX for trading learning, market-related content, motivational posts and ideas for building income skills.</p><div class="social"><a href="#watch">YouTube — channel link coming soon</a><a href="#watch">TikTok — profile link coming soon</a></div></section>
+</div>
 
-<header class="hero" id="home">
-<small>Trade • Learn • Grow • Prosper</small>
-<h1>NR WEALTH EMPIRE</h1>
-<h2>Dream Big. Build Wealth.</h2>
-<p>Learn trading, explore digital opportunities and build your financial future one step at a time.</p>
-<a class="btn" href="#markets">Explore Markets</a><a class="btn o" href="#academy">Start Learning</a>
-</header>
-
-<main class="w">
-
-<section id="markets">
-<h2 class="h">NRFX Live Markets</h2>
-<p class="s">Tap a market to load its live chart. Signals update every 30 seconds.</p>
-<div class="mk" id="mk"></div>
-<div class="c"><iframe id="ch" title="TradingView live chart" loading="lazy"></iframe></div>
-<p class="n">Signals are automated 15-minute trend and momentum readings. Educational only. Prices may differ from your broker.</p>
+<section class="exness-panel" id="exness">
+  <div class="exness-brand">EXNESS</div>
+  <h2>Choose your broker. Start with confidence.</h2>
+  <p class="lead">Explore Exness trading accounts and platforms, then decide whether the broker is right for your needs.</p>
+  <div class="exness-benefits">
+    <div class="exness-benefit"><strong>MT4 & MT5</strong>Trade using MetaTrader platforms supported by Exness.</div>
+    <div class="exness-benefit"><strong>Account options</strong>Review account types and trading conditions before you sign up.</div>
+    <div class="exness-benefit"><strong>Support available</strong>Exness advertises customer support; availability and language may vary.</div>
+    <div class="exness-benefit"><strong>Payment choices</strong>Deposit and withdrawal methods, processing times and fees depend on your region and payment provider.</div>
+  </div>
+  <a class="exness-cta" href="https://one.toexness.com/a/8a0kfhl07g" target="_blank" rel="noopener noreferrer">OPEN YOUR EXNESS ACCOUNT →</a>
+  <p class="exness-note">This is an affiliate/referral link. NR Wealth Empire may earn a commission if you sign up through it, at no extra cost to you where applicable. Trading CFDs and forex involves substantial risk of loss. Check Exness's current terms, fees, availability and regulatory information before opening an account. This website is educational and is not financial advice.</p>
 </section>
 
-<section id="tools">
-<h2 class="h">Trading Tools</h2>
-<p class="s">Plan your trades. Calculate your risk. Protect your capital.</p>
-<div class="g">
 
-<div class="c full">
-<h3>Risk Calculator</h3>
-<label>Currency<select id="rc"><option>USD</option><option>ZAR</option></select></label>
-<div class="row">
-<label>Balance (<span class="cs">$</span>)<input id="bal" type="number" value="1000" min="0"></label>
-<label>Risk (%)<input id="risk" type="number" value="1" min="0" step="0.1"></label>
-<label>Stop distance<input id="sl" type="number" value="20" min="0"></label>
-<label>Value per point per lot (<span class="cs">$</span>)<input id="pv" type="number" value="10" min="0"></label>
-</div>
-<div class="res"><span>Cash risk: <strong id="ro">$10.00</strong> <small id="rq"></small></span><span>Lots: <strong id="lo">0.050</strong></span></div>
-<p class="n">Educational estimate. Confirm contract size, tick value and margin with your broker.</p>
-</div>
 
-<div class="c full">
-<h3>Currency Converter</h3>
-<div class="row">
-<label>Amount<input id="ca" type="number" value="1" min="0"></label>
-<label>From<select id="cf"></select></label>
-<label>To<select id="ct"></select></label>
-</div>
-<div class="res"><span id="cr">Loading rates...</span><a class="btn o" style="margin:0;padding:3px 9px" id="sw" role="button" tabindex="0">⇄ Swap</a></div>
-<p class="n" id="cu"></p>
-</div>
-
-<div class="c"><h3>Economic Calendar</h3><p class="s">Check news before you trade.</p><a class="btn o" target="_blank" rel="noopener" href="https://www.tradingview.com/economic-calendar/">Open Calendar ↗</a></div>
-
-<div class="c"><h3>Trading Checklist</h3><ul>
-<li><label><input type="checkbox">Trend confirmed</label></li>
-<li><label><input type="checkbox">Entry confirmed</label></li>
-<li><label><input type="checkbox">Stop loss planned</label></li>
-<li><label><input type="checkbox">Risk controlled</label></li>
-<li><label><input type="checkbox">No revenge trading</label></li></ul></div>
-
-<div class="c full"><h3>Strategy Planner</h3><p class="s" style="margin:0">Plan your entry, trend direction, stop loss, take profit and risk before placing a trade.</p></div>
-</div>
+<section id="ai-tools" style="margin-top:42px">
+  <div class="ai-hero">
+    <div class="robot" aria-hidden="true">🤖</div>
+    <div class="brand">NR WEALTH EMPIRE • AI RESOURCE HUB</div>
+    <h2>AI TOOLS — WORK SMARTER. ACHIEVE MORE.</h2>
+    <p>Discover useful AI platforms for creating content, building a business, saving time and exploring new digital skills. Start with a tool that fits your goal.</p>
+  </div>
+  <h2>Explore AI Tools</h2>
+  <p class="lead">Simple introductions to tools that can help creators, entrepreneurs, students and online business builders get more done.</p>
+  <div class="ai-categories" aria-label="AI tool categories">
+    <span>AI Writing</span><span>Images & Design</span><span>Video Creation</span><span>Business Tools</span><span>Productivity</span><span>Online Income Skills</span>
+  </div>
+  <div class="grid ai-tool-grid">
+    <article class="card ai-card">
+      <div class="tool-icon" aria-hidden="true">🎬</div><h3>PixVerse</h3>
+      <p>Turn text prompts or images into AI-generated video clips for creative projects and social media content.</p>
+      <p class="tool-audience"><strong>Useful for:</strong> TikTok, Reels, Shorts and visual storytellers.</p>
+      <div class="tool-meta"><span class="tag gold">Free options / paid plans may apply</span><span class="tag">AI Video</span></div>
+      <a class="btn" href="https://pixverse.ai/" target="_blank" rel="noopener noreferrer">Explore PixVerse →</a>
+    </article>
+    <article class="card ai-card">
+      <div class="tool-icon" aria-hidden="true">✍️</div><h3>Easy-Peasy.AI</h3>
+      <p>AI-assisted writing and content tools that can help draft copy, brainstorm ideas, create images and speed up everyday content work.</p>
+      <p class="tool-audience"><strong>Useful for:</strong> marketers, bloggers, small businesses and content creators.</p>
+      <div class="tool-meta"><span class="tag gold">Free / paid options</span><span class="tag">Writing & Content</span></div>
+      <a class="btn" href="https://easy-peasy.ai/" target="_blank" rel="noopener noreferrer">Explore Easy-Peasy.AI →</a>
+    </article>
+    <article class="card ai-card">
+      <div class="tool-icon" aria-hidden="true">✨</div><h3>Magic AI</h3>
+      <p>Explore AI-powered creative assistance for generating content and helping with digital tasks. Check the provider's site for current features and product details.</p>
+      <p class="tool-audience"><strong>Useful for:</strong> people experimenting with AI creativity and productivity.</p>
+      <div class="tool-meta"><span class="tag gold">Plan options vary</span><span class="tag">Creative AI</span></div>
+      <a class="btn" href="https://magicai.co/" target="_blank" rel="noopener noreferrer">Explore Magic AI →</a>
+    </article>
+    <article class="card ai-card">
+      <div class="tool-icon" aria-hidden="true">📝</div><h3>Writesonic</h3>
+      <p>AI writing and marketing assistance for creating article drafts, website copy, product descriptions and other business content.</p>
+      <p class="tool-audience"><strong>Useful for:</strong> website owners, marketers, bloggers and entrepreneurs.</p>
+      <div class="tool-meta"><span class="tag gold">Paid plans / availability varies</span><span class="tag">AI Writing</span></div>
+      <a class="btn" href="https://writesonic.com/" target="_blank" rel="noopener noreferrer">Explore Writesonic →</a>
+    </article>
+    <article class="card ai-card">
+      <div class="tool-icon" aria-hidden="true">⚙️</div><h3>Apify</h3>
+      <p>A platform for automating web data collection and online workflows using ready-made tools and custom actors. Follow site rules and applicable privacy laws when collecting data.</p>
+      <p class="tool-audience"><strong>Useful for:</strong> developers, researchers and businesses needing data workflows.</p>
+      <div class="tool-meta"><span class="tag gold">Free tier / paid usage</span><span class="tag">Automation & Data</span></div>
+      <a class="btn" href="https://apify.com/" target="_blank" rel="noopener noreferrer">Explore Apify →</a>
+    </article>
+  </div>
+  <p class="ai-disclosure">AI tools may change their features, pricing, free limits and availability. Please check each provider's official website before signing up. Some links may become affiliate links in the future; if so, NR Wealth Empire may earn a commission at no extra cost to you where applicable. Affiliate links will be clearly identified.</p>
 </section>
 
-<section id="academy">
-<h2 class="h">NRFX Forex Academy</h2>
-<p class="s">Free beginner lessons. Learn at your own pace.</p>
-<details><summary>Forex Basics</summary><p>Forex is the exchange of one currency for another. Pairs show the value of one currency against another.</p></details>
-<details><summary>Understanding Charts</summary><p>Candlesticks show open, high, low and close. Learn support, resistance, trend and market structure.</p></details>
-<details><summary>Trading Strategies</summary><p>A strategy is a repeatable set of rules for entries, stop losses and exits. Test it before risking money.</p></details>
-<details><summary>Risk Management</summary><p>Protect your account first. Use stop losses, control position size and never raise risk to recover a loss.</p></details>
-<details><summary>Trading Psychology</summary><p>Accept losing trades and avoid decisions driven by fear, greed or revenge trading.</p></details>
-<details><summary>Trading Discipline</summary><p>Follow your plan every time. Consistency beats luck over the long run.</p></details>
+<section class="card" id="about-nr" style="margin-top:24px">
+<h2>About NR Wealth Empire</h2>
+<p>NR Wealth Empire is a South African brand founded by Reuben Nariansamy and associated with Nawty Romeo FX. Its mission is to make learning, personal growth, trading education and exploring online income opportunities more accessible. The guiding message is <strong>Dream Big. Build Wealth.</strong></p>
+<p>Content covers Forex learning, market instruments such as Gold (XAUUSD), US30 and NAS100, trading books and digital guides, online business ideas, product discovery and motivation. Materials are educational and informational, not personalized financial advice or a promise of income.</p>
 </section>
-
-<section id="partners">
-<h2 class="h">Trading &amp; Crypto Partners</h2>
-<p class="s">Platforms and services we use.</p>
-<div class="pg">
-<div class="c pr"><b>EXNESS</b><p>Explore the trading platform.</p><a class="btn" target="_blank" rel="noopener sponsored" href="https://one.toexness.com/a/8a0kfhl07g">Join Exness ↗</a></div>
-<div class="c pr"><b>◆ BINANCE</b><p>Explore crypto trading.</p><a class="btn" target="_blank" rel="noopener sponsored" href="https://www.binance.com/referral/mystery-box/r4africdecmb/claim?ref=GRO_100048331_CGJJI">Join Binance ↗</a></div>
-<div class="c pr"><b>TradingView</b><p>Charts and market tools.</p><a class="btn" target="_blank" rel="noopener sponsored" href="https://www.tradingview.com/pricing/?share_your_love=reuben34forex&source=android_app&feature=refer_friend">Explore ↗</a></div>
-<div class="c pr"><b>NRFX</b><p>Learn before you trade.</p><a class="btn" href="#academy">Start Academy</a></div>
-</div>
-<p class="n">Trading involves risk. CFDs are leveraged products and may result in losses. Crypto is volatile.</p>
+<section class="card" id="faq" style="margin-top:24px">
+<h2>Frequently asked questions</h2>
+<h3>What is NR Wealth Empire?</h3><p>NR Wealth Empire is a South African online brand sharing trading education, books, online income resources and wealth-building content.</p>
+<h3>Is the trading education suitable for beginners?</h3><p>The learning resources are designed to help beginners understand trading concepts step by step. Always study risk management before trading with real money.</p>
+<h3>Which markets does NRFX cover?</h3><p>Educational content includes Gold (XAUUSD), US30 and NAS100. Bitcoin content is planned for weekends.</p>
+<h3>Does NR Wealth Empire guarantee trading profits?</h3><p>No. Trading Forex and CFDs carries substantial risk, and you can lose money. Educational content does not guarantee results and is not financial advice.</p>
+<h3>Where can I find books and digital guides?</h3><p>Visit the Books & Digital Guides section on this website for beginner-friendly learning materials and future releases.</p>
 </section>
-
-<section class="g" style="align-items:start">
-<div class="c" id="book">
-<h3>NRFX Book 📖</h3>
-<p class="s" style="margin:0">Your step-by-step guide to trading, investing and building wealth.</p>
-<div class="price" id="bp">$4.70</div>
-<label>Currency<select id="bc"><option>USD</option><option>ZAR</option></select></label>
-<a class="btn" style="margin:8px 0 0" id="bb" role="button" tabindex="0">Buy Now</a>
-<p class="n" id="bn"></p>
-</div>
-<div class="c" id="social">
-<h3>Follow Our Journey</h3>
-<p class="s" style="margin:0">Updates, lessons and opportunities.</p>
-<div class="soc">
-<a href="https://youtube.com/@nawtyromeofx?si=2OxT1lmsmdQhkv9x" target="_blank" rel="noopener">▶ YouTube</a>
-<a href="https://www.tiktok.com/@nawtyromeo35" target="_blank" rel="noopener">♪ TikTok</a>
-<a href="https://www.tradingview.com/pricing/?share_your_love=reuben34forex&source=android_app&feature=refer_friend" target="_blank" rel="noopener">TradingView</a>
-</div>
-</div>
-</section>
-
-<section class="st" id="store">
-<h3>NR WEALTH EMPIRE ONLINE STORE</h3>
-<p class="s" style="margin:0">Discover more. Shop smarter. Live better.</p>
-<div class="sc">
-<a target="_blank" rel="noopener" href="https://www.zalemart.co.za/?country=ZA">Electronics ›</a>
-<a target="_blank" rel="noopener" href="https://www.zalemart.co.za/?country=ZA">Fashion ›</a>
-<a target="_blank" rel="noopener" href="https://www.zalemart.co.za/?country=ZA">Beauty ›</a>
-<a target="_blank" rel="noopener" href="https://www.zalemart.co.za/?country=ZA">Home &amp; Living ›</a>
-</div>
-<a class="btn" target="_blank" rel="noopener" href="https://www.zalemart.co.za/?country=ZA">Shop Now ↗</a>
-<p class="n">Powered by Zalemart. Your personal shopping link will be added when your store registration is ready.</p>
-</section>
-
-</main>
-
-<footer>
-<div class="mo">♛ Dream Big. Build Wealth. ♛</div>
-<p>Educational content only. Not financial advice.</p>
-<p>© 2026 NR Wealth Empire. All Rights Reserved.</p>
-<p>Founded by Reuben Nariansamy | December 2026</p>
-</footer>
-<button id="top" aria-label="Back to top">↑</button>
-
-<script>
-const $=id=>document.getElementById(id);
-const BOOK_LINK="";
-const USD_BOOK=4.70;
-let rates=null;
-const fmt=(n,d=2)=>Number(n).toLocaleString("en",{minimumFractionDigits:d,maximumFractionDigits:d});
-
-/* MARKETS */
-const M=[
-{n:"GOLD",s:"XAUUSD",i:"🪙",tv:"OANDA:XAUUSD",x:"OANDA:XAUUSD",b:"PAXGUSDT"},
-{n:"US30",s:"Dow Jones",i:"🇺🇸",tv:"FOREXCOM:DJI",x:"FOREXCOM:DJI"},
-{n:"NAS100",s:"Nasdaq",i:"📊",tv:"FOREXCOM:NSXUSD",x:"FOREXCOM:NSXUSD"},
-{n:"BITCOIN",s:"BTCUSD",i:"₿",tv:"BINANCE:BTCUSDT",b:"BTCUSDT"}];
-$("mk").innerHTML=M.map((m,k)=>`<button class="mb" id="m${k}" onclick="pick(${k})"><i>${m.i}</i><b>${m.n}</b><em id="p${k}">--</em><span class="sg" id="g${k}">--</span></button>`).join("");
-function pick(k){
-  M.forEach((_,j)=>$("m"+j).classList.toggle("on",j===k));
-  $("ch").src="https://www.tradingview.com/widgetembed/?symbol="+encodeURIComponent(M[k].tv)+"&interval=15&theme=dark&style=1&locale=en&hide_side_toolbar=1";
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FAQPage",
+ "mainEntity":[
+  {"@type":"Question","name":"What is NR Wealth Empire?","acceptedAnswer":{"@type":"Answer","text":"NR Wealth Empire is a South African online brand sharing trading education, books, online income resources and wealth-building content."}},
+  {"@type":"Question","name":"Is the trading education suitable for beginners?","acceptedAnswer":{"@type":"Answer","text":"The learning resources are designed to help beginners understand trading concepts step by step. Always study risk management before trading with real money."}},
+  {"@type":"Question","name":"Which markets does NRFX cover?","acceptedAnswer":{"@type":"Answer","text":"Educational content includes Gold (XAUUSD), US30 and NAS100. Bitcoin content is planned for weekends."}},
+  {"@type":"Question","name":"Does NR Wealth Empire guarantee trading profits?","acceptedAnswer":{"@type":"Answer","text":"No. Trading Forex and CFDs carries substantial risk, and you can lose money. Educational content does not guarantee results and is not financial advice."}},
+  {"@type":"Question","name":"Where can I find books and digital guides?","acceptedAnswer":{"@type":"Answer","text":"Visit the Books & Digital Guides section on this website for beginner-friendly learning materials and future releases."}}
+ ]
 }
-async function bin(sym){
-  const k=await(await fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"&interval=15m&limit=100")).json();
-  const c=k.map(x=>+x[4]);
-  const ema=p=>{const a=2/(p+1);return c.reduce((e,v)=>e+(v-e)*a)};
-  let g=0,l=0;
-  for(let i=c.length-14;i<c.length;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}
-  const rsi=100-100/(1+g/(l||1e-9)),e9=ema(9),e21=ema(21);
-  return{p:c[c.length-1],s:e9>e21&&rsi<75?"buy":e9<e21&&rsi>25?"sell":"neu"};
-}
-async function scan(t){
-  const r=await fetch("https://scanner.tradingview.com/cfd/scan",{method:"POST",body:JSON.stringify({symbols:{tickers:[t]},columns:["close","Recommend.All"]})});
-  const d=(await r.json()).data[0].d;
-  return{p:d[0],s:d[1]>.1?"buy":d[1]<-.1?"sell":"neu"};
-}
-async function upd(m,k){
-  try{
-    const o=m.x?await scan(m.x).catch(()=>m.b?bin(m.b):Promise.reject()):await bin(m.b);
-    $("p"+k).textContent=fmt(o.p);
-    const g=$("g"+k);g.className="sg "+o.s;g.textContent=o.s==="buy"?"BUY":o.s==="sell"?"SELL":"NEUTRAL";
-  }catch(e){$("p"+k).textContent="--";$("g"+k).textContent="--"}
-}
-function refresh(){M.forEach(upd)}
-pick(0);refresh();setInterval(refresh,30000);
-
-/* RATES */
-const CUR=["USD","ZAR","EUR","GBP","AUD","CAD","NGN","KES","BWP","INR","AED","JPY"];
-async function loadRates(){
-  try{
-    const j=await(await fetch("https://open.er-api.com/v6/latest/USD")).json();
-    rates=j.rates;
-    $("cu").textContent="1 USD = "+fmt(rates.ZAR)+" ZAR. Updated "+(j.time_last_update_utc||"").slice(0,16)+" UTC.";
-  }catch(e){$("cu").textContent="Live rates unavailable. Check your connection and refresh."}
-  conv();book();risk();
-}
-["cf","ct"].forEach((id,i)=>{$(id).innerHTML=CUR.map(c=>`<option${c===(i?"ZAR":"USD")?" selected":""}>${c}</option>`).join("")});
-function conv(){
-  if(!rates){$("cr").textContent="Rates unavailable";return}
-  const a=Number($("ca").value)||0,f=$("cf").value,t=$("ct").value;
-  $("cr").innerHTML=fmt(a)+" "+f+" = <strong>"+fmt(a/rates[f]*rates[t])+" "+t+"</strong>";
-}
-["ca","cf","ct"].forEach(id=>$(id).addEventListener("input",conv));
-function swap(){const f=$("cf").value;$("cf").value=$("ct").value;$("ct").value=f;conv()}
-$("sw").onclick=swap;
-$("sw").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();swap()}};
-
-/* RISK */
-function risk(){
-  const c=$("rc").value,sy=c==="ZAR"?"R":"$";
-  document.querySelectorAll(".cs").forEach(x=>x.textContent=sy);
-  const bal=Math.max(0,+$("bal").value||0),rp=Math.max(0,+$("risk").value||0),sl=Math.max(0,+$("sl").value||0),pv=Math.max(0,+$("pv").value||0);
-  const cash=bal*rp/100,tot=sl*pv;
-  $("ro").textContent=sy+fmt(cash);
-  $("lo").textContent=fmt(tot>0?cash/tot:0,3);
-  if(rates){const o=c==="ZAR"?"USD":"ZAR";$("rq").textContent="≈ "+(o==="ZAR"?"R":"$")+fmt(cash/rates[c]*rates[o])}else $("rq").textContent="";
-}
-["rc","bal","risk","sl","pv"].forEach(id=>$(id).addEventListener("input",risk));
-
-/* BOOK */
-function book(){
-  if($("bc").value==="USD"){$("bp").textContent="$"+fmt(USD_BOOK);return}
-  $("bp").textContent=rates?"R"+fmt(USD_BOOK*rates.ZAR):"--";
-}
-$("bc").addEventListener("input",book);
-function buy(){
-  if(BOOK_LINK){window.open(BOOK_LINK,"_blank","noopener")}
-  else $("bn").textContent="Purchase link coming soon.";
-}
-$("bb").onclick=buy;
-$("bb").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();buy()}};
-
-/* BACK TO TOP */
-const tp=$("top");
-addEventListener("scroll",()=>{tp.style.display=scrollY>400?"block":"none"});
-tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
-
-risk();book();loadRates();
 </script>
-</body>
-</html>
+
+<div class="section-banner"><img src="assets/nr-wealth-empire-logo.png" alt="NR Wealth Empire crest"><div><h3>Build your financial future</h3><p>Learn proven skills. Grow your income streams. Keep moving toward your goals.</p></div></div>
+</main>
+<footer><div class="foot-inner"><img src="assets/nr-wealth-empire-logo.png" alt="NR Wealth Empire logo"><div><p>Trading involves risk. You can lose some or all of your money. Content on this website is for education only and is not financial advice.</p><p>External product links may earn us a commission, at no extra cost to you, where applicable.</p></div><p class="footcopy">© 2027 NR Wealth Empire. All rights reserved.</p></div></footer>
+</body></html>
