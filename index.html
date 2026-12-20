@@ -127,5 +127,133 @@ function calc(){let b=+bal.value||0,r=+risk.value||0,s=+sl.value||0,p=+pv.value|
 ids.forEach(id=>document.getElementById(id).addEventListener("input",calc));calc();
 window.addEventListener("scroll",()=>{top.style.display=window.scrollY>400?"block":"none"});
 </script>
+  
+<!-- NR WEALTH EMPIRE ONLINE STORE -->
+<section class="nr-online-store">
+
+  <h2>NR WEALTH EMPIRE ONLINE STORE</h2>
+  <p class="nr-store-subtitle">
+    Discover more. Shop smarter. Live better.
+  </p>
+
+  <div class="nr-store-categories">
+
+    <a href="https://www.zalemart.co.za/?country=ZA" target="_blank" rel="noopener">
+      Electronics <span>›</span>
+    </a>
+
+    <a href="https://www.zalemart.co.za/?country=ZA" target="_blank" rel="noopener">
+      Fashion <span>›</span>
+    </a>
+
+    <a href="https://www.zalemart.co.za/?country=ZA" target="_blank" rel="noopener">
+      Beauty <span>›</span>
+    </a>
+
+    <a href="https://www.zalemart.co.za/?country=ZA" target="_blank" rel="noopener">
+      Home &amp; Living <span>›</span>
+    </a>
+
+  </div>
+
+  <div class="nr-store-action">
+    <button type="button" disabled>
+      NR WEALTH EMPIRE – SHOP NOW
+    </button>
+    <small>POWERED BY ZELIMART</small>
+  </div>
+
+</section>
+
+<style>
+.nr-online-store {
+  background: #080b08;
+  border: 1px solid #9b7935;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 22px auto;
+  max-width: 650px;
+  color: #fff;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.nr-online-store h2 {
+  color: #d9b45b;
+  font-size: 19px;
+  margin: 0 0 5px;
+  letter-spacing: 0.5px;
+}
+
+.nr-store-subtitle {
+  color: #aaa;
+  font-size: 12px;
+  margin: 0 0 14px;
+}
+
+.nr-store-categories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.nr-store-categories a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111713;
+  border: 1px solid #80652f;
+  border-radius: 7px;
+  padding: 11px 12px;
+  color: #e6c675;
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.nr-store-categories a:hover {
+  background: #252016;
+}
+
+.nr-store-categories span {
+  font-size: 19px;
+}
+
+.nr-store-action {
+  margin-top: 13px;
+}
+
+.nr-store-action button {
+  background: linear-gradient(135deg, #e3c16c, #b88b32);
+  border: none;
+  border-radius: 7px;
+  padding: 11px 18px;
+  color: #111;
+  font-size: 12px;
+  font-weight: bold;
+  width: 100%;
+  max-width: 300px;
+}
+
+.nr-store-action button:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.nr-store-action small {
+  display: block;
+  color: #b9a16b;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+@media (max-width: 360px) {
+  .nr-store-categories {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
 </body>
 </html>
