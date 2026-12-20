@@ -68,7 +68,9 @@ input,select{width:100%;padding:10px;border:1px solid #1d6b34;border-radius:8px;
 .out{background:#f4c54222;border:1px solid var(--gd);border-radius:8px;padding:10px;font-weight:700;margin-top:10px}
 .price{font:800 30px var(--head);color:var(--gold)}
 .bk{border-radius:12px;padding:14px;margin:10px 0;border:1px solid #ffcf00;background:linear-gradient(145deg,#101b24,#1c2b36)}.bk h3{font:800 28px var(--head);color:#ffcf00}
-.bk.bn{border-color:#f0b90b;background:linear-gradient(145deg,#1d1808,#2a220a)}.bk.bn h3{color:#f0b90b}.bk .btn{background:#ffcf00}
+.bk.bn{border-color:#f0b90b;background:linear-gradient(145deg,#1d1808,#2a220a)}.bk.bn h3{color:#f0b90b}
+.bk.tvb{border-color:#2962ff;background:linear-gradient(145deg,#0a1226,#101c3a)}.bk.tvb h3{color:#7ea2ff}
+.bk .btn{background:#ffcf00}
 .note{font-size:12.5px;color:#b8c4cd;margin:8px 0}
 .follow{display:grid;gap:10px;grid-template-columns:1fr 1fr;align-items:center;margin-top:24px}
 .follow .t{grid-column:1/-1;text-align:center;font:italic 800 clamp(22px,6vw,34px) var(--head)}
@@ -80,14 +82,14 @@ details{border:1px solid #1d6b34;border-radius:10px;padding:10px 12px;margin:8px
 footer{margin-top:26px;border-top:2px solid var(--gd);background:#000;padding:20px 14px;font-size:12.5px;color:#9fb8a8;text-align:center}
 footer img{width:60px;margin-bottom:6px}footer p{max-width:70ch;margin:4px auto}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin:10px 0;color:#e9f3ec;font-weight:700;font-size:13px}
-@media(min-width:760px){.tiles{grid-template-columns:repeat(5,1fr)}.mgrid{grid-template-columns:repeat(4,1fr)}.cards.c3{grid-template-columns:1fr 1fr 1fr}.follow{grid-template-columns:1fr 1.3fr 1.3fr}.follow .t{grid-column:auto}.hero{padding:40px 20px 50px}}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(3,1fr)}.mgrid{grid-template-columns:repeat(4,1fr)}.cards.c3{grid-template-columns:1fr 1fr 1fr}.follow{grid-template-columns:1fr 1.3fr 1.3fr}.follow .t{grid-column:auto}.hero{padding:40px 20px 50px}}
 @media(max-width:480px){nav .nb span{display:none}.hero .side{opacity:.35;max-width:46%}}
 </style>
 </head>
 <body>
 <nav>
 <a class="nb" href="#top"><img src="assets/nr-wealth-empire-logo.png" alt="NR logo"><span>NR WEALTH EMPIRE</span></a>
-<a href="#top" class="act">🏠 Home</a><a onclick="openP('p-vision')">👁 Vision ▾</a><a href="#markets">📈 Markets</a><a href="#business">💼 Business</a><a href="#follow">👥 Follow</a><a onclick="openP('p-contact')">✉️ Contact ▾</a>
+<a href="#top" class="act">🏠 Home</a><a onclick="openP('p-vision')">👁 Vision ▾</a><a href="#business">💼 Business</a><a href="#markets">📈 Markets</a><a href="#follow">👥 Follow</a><a onclick="openP('p-contact')">✉️ Contact ▾</a>
 </nav>
 
 <header class="hero" id="top">
@@ -106,21 +108,13 @@ footer img{width:60px;margin-bottom:6px}footer p{max-width:70ch;margin:4px auto}
 <div class="wrap">
 <div id="tape" style="margin-top:12px"></div>
 
-<h2 class="sect" id="markets"><span class="goldtxt">Live Markets</span></h2>
-<div class="mgrid">
-<div class="mt" data-s="OANDA:XAUUSD"><h3>🥇 XAUUSD</h3><small>Gold</small><div class="px">…</div><div class="ch"></div><div class="sig">Loading</div><div class="cnt"></div></div>
-<div class="mt" data-s="OANDA:US30USD"><h3>🇺🇸 US30</h3><small>Dow Jones</small><div class="px">…</div><div class="ch"></div><div class="sig">Loading</div><div class="cnt"></div></div>
-<div class="mt" data-s="OANDA:NAS100USD"><h3>🇺🇸 NAS100</h3><small>US Tech 100</small><div class="px">…</div><div class="ch"></div><div class="sig">Loading</div><div class="cnt"></div></div>
-<div class="mt" data-s="BINANCE:BTCUSDT"><h3>₿ BITCOIN</h3><small>Weekends only</small><div class="px">…</div><div class="ch"></div><div class="sig">Loading</div><div class="cnt"></div></div>
-</div>
-<p class="note" style="text-align:center">Signals are based on 1-hour moving averages and indicators, updated every minute. Education only, not financial advice.</p>
-
 <h2 class="sect" id="business"><span>Our <span class="goldtxt">Business</span> Empire</span></h2>
 <div class="tiles">
 <button class="tile" data-p="p-nrfx"><div class="ic">📈</div><h3>NRFX Trading</h3><p>Trade Smarter. Think Bigger.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
 <button class="tile" data-p="p-kdp"><div class="ic">📚</div><h3>Amazon KDP</h3><p>Publish &amp; Earn. Passive Income.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
 <button class="tile" data-p="p-zm"><div class="ic">🛒</div><h3>Zalemart</h3><p>Shop. Earn. Grow Together.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
 <button class="tile" data-p="p-digital"><div class="ic">💻</div><h3>Digital Business</h3><p>Work Online. Earn More.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
+<button class="tile" data-p="p-ai"><div class="ic">🤖</div><h3>AI Tools</h3><p>Create Faster. Work Smarter.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
 <button class="tile" data-p="p-wealth"><div class="ic">💰</div><h3>Wealth Building</h3><p>Build Assets. Create Freedom.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
 </div>
 
@@ -131,13 +125,18 @@ footer img{width:60px;margin-bottom:6px}footer p{max-width:70ch;margin:4px auto}
 <details><summary>🧮 Risk calculator</summary>
 <div class="cur" style="margin-top:8px"><button type="button" class="on" data-c="USD">USD</button><button type="button" data-c="ZAR">ZAR</button></div>
 <label for="bal">Account balance (<span class="cs">USD</span>)</label><input id="bal" type="number" value="1000">
-<div class="row"><div><label for="rp">Risk %</label><input id="rp" type="number" value="1" step="0.1"></div><div><label for="sl">Stop loss (price distance)</label><input id="sl" type="number" value="5" step="0.1"></div></div>
+<div class="row"><div><label for="rp">Risk %</label><input id="rp" type="number" value="1" step="0.1"></div><div><label for="sl">Stop loss (price distance, USD)</label><input id="sl" type="number" value="5" step="0.1"></div></div>
 <button type="button" class="btn sm" onclick="calc()">Calculate</button><div class="out" id="rout">Enter your numbers.</div>
 </details>
 <details open><summary>🏦 Choose your broker: Exness</summary>
 <div class="bk"><h3>EXNESS</h3><p>Explore Exness accounts and MT4/MT5 platforms, then decide whether the broker suits you. Account types, fees, payment methods and support vary by region.</p>
 <p class="note"><b>Affiliate link.</b> NR Wealth Empire may earn a commission if you sign up, at no extra cost to you. CFDs and Forex carry a high risk of loss. Check Exness's current terms, fees and regulation first. Not financial advice.</p>
 <a class="btn" href="https://one.toexness.com/a/8a0kfhl07g" target="_blank" rel="noopener noreferrer sponsored">OPEN YOUR EXNESS ACCOUNT ➤</a></div>
+</details>
+<details open><summary>📊 Charts: TradingView</summary>
+<div class="bk tvb"><h3>TRADINGVIEW</h3><p>Analyse charts, monitor markets and explore trading tools.</p>
+<p class="note"><b>Referral link.</b> NR Wealth Empire may earn a reward if you sign up, at no extra cost to you. Check TradingView's current plans and terms first. Not financial advice.</p>
+<a class="btn" href="https://www.tradingview.com/pricing/?share_your_love=reuben34forex&source=android_app&feature=refer_friend" target="_blank" rel="noopener noreferrer sponsored">OPEN TRADINGVIEW ACCOUNT ➤</a></div>
 </details>
 </section>
 
@@ -157,7 +156,12 @@ footer img{width:60px;margin-bottom:6px}footer p{max-width:70ch;margin:4px auto}
 </section>
 
 <section class="panel box" id="p-digital"><button class="x" onclick="closeP()">Close ✕</button>
-<h2 class="goldtxt">Digital Business &amp; AI Tools 🤖</h2>
+<h2 class="goldtxt">Digital Business 💻</h2>
+<p>Work online and earn more. Explore online entrepreneurship, digital products and new income ideas. More digital business content is coming soon.</p>
+</section>
+
+<section class="panel box" id="p-ai"><button class="x" onclick="closeP()">Close ✕</button>
+<h2 class="goldtxt">AI Tools 🤖</h2>
 <p>Useful AI platforms for creating content, building a business and saving time. Tool features, pricing and free limits change, so check each official site.</p>
 <div class="cards c3" id="aigrid"></div>
 <p class="note" id="aidisc">Some links may become affiliate links in future; if so, they will be clearly marked.</p>
@@ -195,6 +199,15 @@ footer img{width:60px;margin-bottom:6px}footer p{max-width:70ch;margin:4px auto}
 <a class="btn sm" href="https://www.tiktok.com/@NawtyRomeo35" target="_blank" rel="noopener noreferrer">TikTok</a>
 </section>
 </div>
+
+<h2 class="sect" id="markets"><span class="goldtxt">Live Markets</span></h2>
+<div class="mgrid">
+<div class="mt" data-s="OANDA:XAUUSD"><h3>🥇 XAUUSD</h3><small>Gold</small><div class="px">…</div><div class="ch"></div><div class="sig">Loading</div><div class="cnt"></div></div>
+<div class="mt" data-s="OANDA:US30USD"><h3>🇺🇸 US30</h3><small>Dow Jones</small><div class="px">…</div><div class="ch"></div><div class="sig">Loading</div><div class="cnt"></div></div>
+<div class="mt" data-s="OANDA:NAS100USD"><h3>🇺🇸 NAS100</h3><small>US Tech 100</small><div class="px">…</div><div class="ch"></div><div class="sig">Loading</div><div class="cnt"></div></div>
+<div class="mt" data-s="BINANCE:BTCUSDT"><h3>₿ BITCOIN</h3><small>Weekends only</small><div class="px">…</div><div class="ch"></div><div class="sig">Loading</div><div class="cnt"></div></div>
+</div>
+<p class="note" style="text-align:center">Signals are based on 1-hour moving averages and indicators, updated every minute. Education only, not financial advice.</p>
 
 <div class="follow" id="follow">
 <div class="t goldtxt">Follow Our Journey!</div>
@@ -267,10 +280,18 @@ var sg=t.querySelector(".sig");sg.textContent=lab;sg.className="sig "+r.label;
 t.querySelector(".cnt").innerHTML='<b class="up">Buy '+r.b+'</b> · <b class="dn">Sell '+r.s+'</b> · Neutral '+r.n})}).catch(showFallback)}
 load();setInterval(load,60000);
 
+// ===== CURRENCY, CALCULATOR, CONVERTER =====
 var cur="USD",rates={USD:1,ZAR:18};
-function setCur(c){cur=c;document.querySelectorAll(".cs").forEach(function(e){e.textContent=c});document.querySelectorAll(".cur button").forEach(function(b){b.classList.toggle("on",b.dataset.c==c)});document.getElementById("price").textContent=(c=="ZAR"?"R":"$")+(BOOK_USD*(rates[c]||1)).toFixed(2)+" "+c}
+function setCur(c){var old=cur;cur=c;
+document.querySelectorAll(".cs").forEach(function(e){e.textContent=c});
+document.querySelectorAll(".cur button").forEach(function(b){b.classList.toggle("on",b.dataset.c==c)});
+document.getElementById("price").textContent=(c=="ZAR"?"R":"$")+(BOOK_USD*(rates[c]||1)).toFixed(2)+" "+c;
+if(old!=c){var bv=+bal.value;if(bv)bal.value=Math.round(bv/(rates[old]||1)*(rates[c]||1)*100)/100;rout.textContent="Enter your numbers."}}
 document.querySelectorAll(".cur button").forEach(function(b){b.onclick=function(){setCur(b.dataset.c)}});
-function calc(){var b=+bal.value,r=+rp.value,s=+sl.value;if(!b||!r||!s){rout.textContent="Fill in all fields.";return}var k=b*r/100;rout.textContent="Risk per trade: "+(cur=="ZAR"?"R":"$")+k.toFixed(2)+" · Position size: "+(k/s).toFixed(3)+" units per 1.00 price move"}
+function calc(){var b=+bal.value,r=+rp.value,s=+sl.value;
+if(!b||!r||!s){rout.textContent="Fill in all fields.";return}
+var sym=cur=="ZAR"?"R":"$",rate=rates[cur]||1,k=b*r/100,kUSD=k/rate;
+rout.textContent="Risk per trade: "+sym+k.toFixed(2)+(cur=="ZAR"?" (about $"+kUSD.toFixed(2)+")":"")+" · Position size: "+(kUSD/s).toFixed(3)+" units per 1.00 price move"}
 function conv(){var a=+amt.value,f=from.value,t=to.value;if(rates[f]&&rates[t])cout.textContent=a+" "+f+" = "+(a/rates[f]*rates[t]).toFixed(2)+" "+t}
 fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json()}).then(function(d){rates=d.rates;["USD","ZAR","EUR","GBP","JPY","AUD","CAD","CHF","NGN","KES","BWP"].forEach(function(c){["from","to"].forEach(function(id){var o=document.createElement("option");o.value=o.text=c;document.getElementById(id).appendChild(o)})});from.value="USD";to.value="ZAR";conv();setCur(cur)}).catch(function(){cout.textContent="Live rates unavailable right now."});
 </script>
