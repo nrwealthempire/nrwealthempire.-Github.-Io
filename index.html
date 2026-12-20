@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,902 +6,166 @@
 <meta name="theme-color" content="#050b08">
 <title>NR Wealth Empire | Dream Big. Build Wealth.</title>
 <style>
-:root {
-  --black:#050907;
-  --panel:#101a14;
-  --green:#00a86b;
-  --gold:#d9b65b;
-  --white:#f5f5ef;
-  --muted:#a9b5ac;
-}
+:root{--bg:#050b08;--panel:#0b1712;--line:#1d3a2c;--gold:#d4af37;--text:#e9efe9;--muted:#9bb0a4}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--black);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
-}
-a{text-decoration:none;color:inherit}
-header{
-  position:sticky;top:0;z-index:10;
-  background:rgba(5,9,7,.96);
-  border-bottom:1px solid #b9953d55;
-  padding:15px 6%;
-}
-.nav{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-}
-.brand{font-size:21px;font-weight:900;letter-spacing:2px;color:var(--gold)}
-.brand span{color:var(--green)}
-nav{display:flex;gap:19px;flex-wrap:wrap}
-nav a{font-size:13px;color:#ddd}
-nav a:hover{color:var(--gold)}
-.hero{
-  min-height:570px;padding:90px 7%;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;position:relative;overflow:hidden;
-  background:
-  radial-gradient(ellipse at 50% 75%,#00683d55,transparent 55%),
-  linear-gradient(145deg,#101a13,#030604 75%);
-}
-.hero:before,.hero:after{
-  content:"";position:absolute;width:280px;height:280px;
-  border:1px solid #d9b65b25;border-radius:50%;
-}
-.hero:before{top:-150px;left:-100px}
-.hero:after{bottom:-180px;right:-100px}
-.hero-content{max-width:850px;position:relative;z-index:1}
-.crown{font-size:48px;color:var(--gold)}
-.hero-logo{
-  font-size:clamp(34px,7vw,66px);
-  font-weight:900;letter-spacing:3px;
-  color:var(--gold);line-height:1.15;
-  text-shadow:0 4px 30px #d9b65b33;
-}
-.hero-logo span{color:var(--green)}
-.tagline{
-  color:var(--gold);letter-spacing:4px;
-  font-size:13px;font-weight:bold;margin:17px 0;
-}
-.hero p{color:#c1cbc3;max-width:620px;margin:15px auto}
-.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:28px}
-.btn{
-  display:inline-block;padding:13px 23px;border-radius:4px;
-  background:linear-gradient(120deg,#d9b65b,#f3d78b);
-  color:#080b08;font-weight:bold;font-size:13px;
-  transition:.2s;
-}
-.btn:hover{transform:translateY(-3px)}
-.btn-outline{background:transparent;border:1px solid var(--green);color:#fff}
-section{padding:75px 7%}
-.section-title{text-align:center;margin-bottom:38px}
-.section-title small{color:var(--green);letter-spacing:3px;font-weight:bold}
-.section-title h2{font-size:32px;color:var(--gold);margin-top:7px}
-.section-title p{color:var(--muted);margin-top:8px}
-.intro{max-width:750px;text-align:center;margin:auto;color:#c0c9c1}
-.markets{
-  background:#0b130e;border-top:1px solid #ffffff0d;
-  border-bottom:1px solid #ffffff0d;
-}
-.market-row{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
-.market{
-  padding:15px 22px;border:1px solid #d9b65b55;
-  border-radius:5px;background:#101b14;color:var(--gold);
-  font-weight:bold;min-width:130px;text-align:center;
-}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-}
-.card{
-  background:linear-gradient(145deg,#132219,#0a100c);
-  border:1px solid #ffffff15;border-radius:9px;
-  padding:28px 23px;transition:.25s;
-}
-.card:hover{border-color:var(--gold);transform:translateY(-5px)}
-.card .emoji{font-size:34px}
-.card h3{color:var(--gold);margin:13px 0 8px}
-.card p{color:var(--muted);font-size:14px}
-.about{
-  background:linear-gradient(120deg,#0d1b12,#080c09);
-  text-align:center;
-}
-.about-text{max-width:750px;margin:auto;color:#c2ccc4}
-.social{text-align:center}
-.social .btn{margin:8px}
-footer{
-  padding:30px 6%;text-align:center;
-  background:#030604;border-top:1px solid #d9b65b44;
-  color:#89948c;font-size:12px;
-}
-footer strong{color:var(--gold)}
-@media(max-width:600px){
- header{padding:13px 5%}
- .nav{justify-content:center}
- nav{justify-content:center;gap:12px}
- nav a{font-size:12px}
- .hero{min-height:520px;padding:65px 6%}
- section{padding:58px 6%}
- .section-title h2{font-size:27px}
-}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.2}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;background:rgba(5,11,8,.95);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 18px;overflow-x:auto;white-space:nowrap}
+nav b{color:var(--gold);font-family:Georgia,serif;margin-right:auto}
+nav a{color:var(--muted);font-size:.9rem}
+section{padding:56px 20px;max-width:960px;margin:0 auto}
+.center{text-align:center}
+.hero{padding-top:72px;text-align:center}
+.hero h1{font-size:clamp(2.4rem,10vw,4.2rem);color:var(--gold);letter-spacing:.02em}
+.tag{color:var(--muted);margin:14px 0 18px}
+.hero p{max-width:560px;margin:0 auto 26px;color:var(--muted)}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;border:1px solid var(--gold);color:var(--gold);margin:4px;font-weight:600}
+.btn.fill{background:var(--gold);color:#1a1405}
+h2{font-size:clamp(1.6rem,6vw,2.2rem);margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:26px}
+.ticks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;overflow:hidden;min-height:132px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 12px}
+.tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:9px 16px;font-size:.95rem;cursor:pointer}
+.tabs button.on{border-color:var(--gold);color:var(--gold)}
+.chart{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.chart iframe{width:100%;height:420px;border:0;display:block}
+.note{font-size:.82rem;color:var(--muted);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.item{border-left:3px solid var(--gold);background:var(--panel);padding:16px 18px;border-radius:0 8px 8px 0}
+.item h3{font-size:1.1rem;margin-bottom:6px}
+.item p{color:var(--muted);font-size:.95rem}
+.lessons{display:flex;flex-wrap:wrap;gap:10px}
+.lessons span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.95rem}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
+.box ul{list-style:none;margin:14px 0 20px}
+.box li{padding:3px 0;color:var(--muted)}
+.box li:before{content:"\2714  ";color:var(--gold)}
+footer{border-top:1px solid var(--line);text-align:center;padding:36px 20px;color:var(--muted);font-size:.85rem}
+footer b{display:block;color:var(--gold);font-family:Georgia,serif;font-size:1.1rem;margin-bottom:6px}
 </style>
 </head>
 <body>
 
-<header>
- <div class="nav">
-  <div class="brand">♛ NR <span>WEALTH</span> EMPIRE</div>
-  <nav>
-   <a href="#home">HOME</a>
-   <a href="#vision">OUR VISION</a>
-   <a href="#markets">MARKETS</a>
-   <a href="#projects">PROJECTS</a>
-   <a href="#social">FOLLOW US</a>
-  </nav>
- </div>
-</header>
+<nav>
+  <b>&#9819; NR WEALTH EMPIRE</b>
+  <a href="#home">Home</a>
+  <a href="#markets">Live Markets</a>
+  <a href="#academy">Academy</a>
+  <a href="#projects">Projects</a>
+  <a href="#social">Follow</a>
+</nav>
 
-<main>
-<div class="hero" id="home">
- <div class="hero-content">
-  <div class="crown">♛</div>
-  <div class="hero-logo">NR WEALTH<br><span>EMPIRE</span></div>
-  <div class="tagline">DREAM BIG • WORK SMART • BUILD WEALTH</div>
-  <p>
-   Welcome to NR Wealth Empire — where ambition meets opportunity.
-   Explore trading, digital entrepreneurship and multiple
-   income opportunities. Your journey to building something bigger starts here.
-  </p>
-  <div class="actions">
-   <a class="btn" href="#projects">EXPLORE OUR EMPIRE</a>
-   <a class="btn btn-outline" href="#social">JOIN OUR COMMUNITY</a>
-  </div>
-  <div style="font-size:36px;margin-top:35px">🐂 <span style="color:#d9b65b">◆</span> 🐻</div>
- </div>
-</div>
-
-<section id="vision">
- <div class="section-title">
-  <small>THE EMPIRE MINDSET</small>
-  <h2>Think Wealth. Build Freedom.</h2>
- </div>
- <p class="intro">
-  We believe in learning, taking opportunities and building
-  a better financial future. NR Wealth Empire brings together
-  trading, digital business and entrepreneurship under one vision.
-  Learn. Grow. Create. Build.
- </p>
+<section class="hero" id="home">
+  <h1>NR Wealth Empire</h1>
+  <p class="tag">Dream big. Work smart. Build wealth.</p>
+  <p>Where ambition meets opportunity. Explore trading, digital entrepreneurship and multiple income opportunities. Your journey to building something bigger starts here.</p>
+  <a class="btn fill" href="#markets">See live markets</a>
+  <a class="btn" href="#social">Join our community</a>
 </section>
 
-<section class="markets" id="markets">
- <div class="section-title">
-  <small>NRFX TRADING</small>
-  <h2>Our Trading Markets</h2>
-  <p>Market education, analysis and trading journeys.</p>
- </div>
- <div class="market-row">
-  <div class="market">XAUUSD · GOLD</div>
-  <div class="market">US30</div>
-  <div class="market">NAS100</div>
-  <div class="market">₿ BITCOIN</div>
- </div>
- <p style="text-align:center;color:#89948c;font-size:12px;margin-top:17px">
-  Bitcoin trading focus: weekends.
- </p>
+<section id="vision" class="center">
+  <h2>Think wealth. Build freedom.</h2>
+  <p class="sub">We believe in learning, taking opportunities and building a better financial future. NR Wealth Empire brings together trading, digital business and entrepreneurship under one vision.</p>
+</section>
+
+<section id="markets">
+  <h2>NRFX live markets</h2>
+  <p class="sub">Live prices, powered by TradingView. Tap a market to change the chart.</p>
+
+  <div class="ticks">
+    <div class="tile"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"OANDA:XAUUSD","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script></div></div>
+    <div class="tile"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"OANDA:US30USD","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script></div></div>
+    <div class="tile"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"OANDA:NAS100USD","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script></div></div>
+    <div class="tile"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"BITSTAMP:BTCUSD","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script></div></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="on" data-s="OANDA:XAUUSD">Gold</button>
+    <button data-s="OANDA:US30USD">US30</button>
+    <button data-s="OANDA:NAS100USD">NAS100</button>
+    <button data-s="BITSTAMP:BTCUSD">Bitcoin</button>
+  </div>
+  <div class="chart"><iframe id="chart" title="Live chart" loading="lazy"></iframe></div>
+  <p class="note">Market data may be delayed and can differ from your broker's prices. Educational purposes only. Not financial advice.</p>
+</section>
+
+<section id="academy">
+  <h2>NRFX Forex Academy</h2>
+  <p class="sub">Learn the markets, master your discipline and build your trading knowledge one lesson at a time.</p>
+  <div class="lessons">
+    <span>Forex basics</span><span>Chart reading</span><span>Trading strategies</span><span>Risk management</span><span>Trading psychology</span><span>Trading discipline</span>
+  </div>
 </section>
 
 <section id="projects">
- <div class="section-title">
-  <small>OUR BUSINESS PORTFOLIO</small>
-  <h2>Explore The Empire</h2>
-  <p>Different opportunities. One bigger vision.</p>
- </div>
- <div class="grid">
-  <div class="card">
-   <div class="emoji">📈</div>
-   <h3>Forex Trading</h3>
-   <p>Discover market analysis, trading education and the Nawty Romeo FX journey.</p>
+  <h2>Explore the empire</h2>
+  <p class="sub">Different opportunities. One bigger vision.</p>
+  <div class="grid">
+    <div class="item"><h3>Forex trading</h3><p>Market analysis, trading education and the Nawty Romeo FX journey.</p></div>
+    <div class="item"><h3>Digital publishing</h3><p>Ebooks, self-publishing and digital content opportunities.</p></div>
+    <div class="item"><h3>Affiliate marketing</h3><p>Online product promotions and affiliate business opportunities.</p></div>
+    <div class="item"><h3>Digital business</h3><p>Online entrepreneurship, digital products and new income ideas.</p></div>
+    <div class="item"><h3>Wealth building</h3><p>Financial knowledge, business skills and long-term wealth habits.</p></div>
+    <div class="item"><h3>Media and motivation</h3><p>Stories, lessons and inspiration from building an empire.</p></div>
   </div>
-  <div class="card">
-   <div class="emoji">📚</div>
-   <h3>Digital Publishing</h3>
-   <p>Explore ebooks, self-publishing and digital content opportunities.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">🛒</div>
-   <h3>Affiliate Marketing</h3>
-   <p>Discover online product promotions and affiliate business opportunities.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">💻</div>
-   <h3>Digital Business</h3>
-   <p>Explore online entrepreneurship, digital products and new income ideas.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">💰</div>
-   <h3>Wealth Building</h3>
-   <p>Develop financial knowledge, business skills and long-term wealth habits.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">🎥</div>
-   <h3>Media & Motivation</h3>
-   <p>Follow stories, lessons and inspiration from the journey of building an empire.</p>
-  </div>
- </div>
 </section>
 
-<section class="about">
- <div class="section-title">
-  <small>THE MISSION</small>
-  <h2>More Than A Brand. A Vision.</h2>
- </div>
- <p class="about-text">
-  Success is built through consistency, knowledge, discipline
-  and determination. We are building a community focused on
-  opportunity, personal growth and financial education.
-  The journey is just beginning.
- </p>
+<section class="center">
+  <h2>More than a brand. A vision.</h2>
+  <p class="sub">Success is built through consistency, knowledge, discipline and determination. We are building a community focused on opportunity, personal growth and financial education. The journey is just beginning.</p>
 </section>
 
-<section class="social" id="social">
- <div class="section-title">
-  <small>BE PART OF THE JOURNEY</small>
+<section id="social" class="center">
   <h2>Follow NR Wealth Empire</h2>
-  <p>Connect with Nawty Romeo FX on social media.</p>
- </div>
- <a class="btn" href="https://youtube.com/@nawtyromeofx?si=2OxT1lmsmdQhkv9x"
- target="_blank" rel="noopener noreferrer">▶ SUBSCRIBE ON YOUTUBE</a>
- <a class="btn btn-outline" href="https://www.tiktok.com/@nawtyromeo35"
- target="_blank" rel="noopener noreferrer">♪ FOLLOW ON TIKTOK</a>
+  <p class="sub">Connect with Nawty Romeo FX on social media.</p>
+  <a class="btn fill" href="https://youtube.com/@nawtyromeofx?si=2OxT1lmsmdQhkv9x">Subscribe on YouTube</a>
+  <a class="btn" href="https://www.tiktok.com/@nawtyromeo35">Follow on TikTok</a>
 </section>
-</main>
-<!-- EXNESS BROKER SECTION -->
-<section id="exness" style="
-    background: #111111;
-    color: white;
-    padding: 35px 20px;
-    margin: 30px auto;
-    border-radius: 15px;
-    max-width: 900px;
-    text-align: center;
-    border: 1px solid #f5c400;
-">
 
-    <h2 style="color: #f5c400; font-size: 30px;">
-        TRADE WITH EXNESS
-    </h2>
-
-    <p style="font-size: 18px; font-weight: bold;">
-        Your Trading Journey Starts Here
-    </p>
-
-    <p>
-        Join Exness and explore the global financial markets
-        with a broker offering powerful trading technology.
-    </p>
-
-    <div style="text-align: left; max-width: 500px; margin: 25px auto;">
-
-        <p>✔ Zero commission on eligible Standard account trading</p>
-        <p>✔ Trade Forex, Gold, Indices and other markets</p>
-        <p>✔ MetaTrader 4 and MetaTrader 5 support</p>
-        <p>✔ Fast withdrawals with supported payment methods</p>
-        <p>✔ 24/7 customer support</p>
-
-    </div>
-
-    <a href="https://one.toexness.com/a/8a0kfhl07g"
-       target="_blank"
-       rel="noopener noreferrer"
-       style="
-       display: inline-block;
-       background: #ffcc00;
-       color: #111111;
-       padding: 16px 30px;
-       font-size: 18px;
-       font-weight: bold;
-       text-decoration: none;
-       border-radius: 8px;
-       margin-top: 15px;
-       ">
-       OPEN YOUR EXNESS ACCOUNT
-    </a>
-
-    <p style="font-size: 12px; color: #aaaaaa; margin-top: 20px;">
-        Trading involves risk. CFDs are leveraged products and may result
-        in losses. Please understand the risks before trading.
-    </p>
-
+<section>
+  <div class="box">
+    <h2>Trade with Exness</h2>
+    <p>Join Exness and explore the global financial markets with a broker offering powerful trading technology.</p>
+    <ul>
+      <li>Zero commission on eligible Standard account trading</li>
+      <li>Trade Forex, Gold, Indices and other markets</li>
+      <li>MetaTrader 4 and MetaTrader 5 support</li>
+      <li>Fast withdrawals with supported payment methods</li>
+      <li>24/7 customer support</li>
+    </ul>
+    <a class="btn fill" href="https://one.toexness.com/a/8a0kfhl07g">Open your Exness account</a>
+    <p class="note">Trading involves risk. CFDs are leveraged products and may result in losses. Please understand the risks before trading.</p>
+  </div>
+  <div class="box" style="margin-top:16px">
+    <h2>TradingView</h2>
+    <p class="sub" style="margin-bottom:16px">Analyse charts, monitor markets and explore trading tools.</p>
+    <a class="btn" href="https://www.tradingview.com/pricing/?share_your_love=reuben34forex&source=android_app&feature=refer_friend">Open TradingView account</a>
+  </div>
 </section>
-<!-- END EXNESS BROKER SECTION -->
-
 
 <footer>
- <strong>♛ NR WEALTH EMPIRE</strong>
- <p>Dream Big. Work Smart. Build Wealth.</p>
- <p>© 2026 NR Wealth Empire. All rights reserved.</p>
- <p style="margin-top:8px">Trading and business involve risk. Educational content only.</p>
+  <b>&#9819; NR WEALTH EMPIRE</b>
+  Dream big. Work smart. Build wealth.<br>
+  &copy; 2026 NR Wealth Empire. All rights reserved.<br>
+  Trading and business involve risk. Educational content only. Not financial advice.
 </footer>
-  
-<!-- NRFX FOREX ACADEMY -->
-<style>
-#nrfx-academy {
-  background: #080808;
-  color: #fff;
-  padding: 35px 18px;
-  margin-top: 30px;
-  font-family: Arial, sans-serif;
-}
-#nrfx-academy .academy-wrap {
-  max-width: 900px;
-  margin: auto;
-}
-#nrfx-academy h2 {
-  color: #d4af37;
-  text-align: center;
-  font-size: 30px;
-}
-#nrfx-academy .academy-intro {
-  text-align: center;
-  color: #ccc;
-  line-height: 1.6;
-}
-#nrfx-academy .academy-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin: 25px 0;
-}
-#nrfx-academy .academy-btn {
-  background: #151515;
-  color: #d4af37;
-  border: 1px solid #d4af37;
-  padding: 17px 12px;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-#nrfx-academy .academy-btn:hover {
-  background: #d4af37;
-  color: #080808;
-}
-#nrfx-academy .academy-lesson {
-  display: none;
-  background: #141414;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-  padding: 22px;
-  margin-top: 20px;
-  line-height: 1.7;
-}
-#nrfx-academy .academy-lesson h3 {
-  color: #d4af37;
-}
-#nrfx-academy .academy-back {
-  background: #d4af37;
-  color: #080808;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
-#nrfx-academy .academy-warning {
-  font-size: 12px;
-  color: #aaa;
-  margin-top: 25px;
-  text-align: center;
-}
-@media(max-width:500px) {
-  #nrfx-academy .academy-grid {
-    grid-template-columns: 1fr;
-  }
-  #nrfx-academy h2 {
-    font-size: 25px;
-  }
-}
-</style>
-
-<section id="nrfx-academy">
-  <div class="academy-wrap">
-
-    <h2>NRFX FOREX ACADEMY</h2>
-
-    <p class="academy-intro">
-      Welcome to Nawty Romeo FX Academy.<br>
-      Learn the markets, master your discipline
-      and build your trading knowledge one lesson at a time.
-    </p>
-
-    <div class="academy-grid" id="academy-menu">
-      <button class="academy-btn" onclick="nrfxLesson(1)">
-        📘 Forex Basics
-      </button>
-      <button class="academy-btn" onclick="nrfxLesson(2)">
-        📊 Chart Reading
-      </button>
-      <button class="academy-btn" onclick="nrfxLesson(3)">
-        🎯 Trading Strategies
-      </button>
-      <button class="academy-btn" onclick="nrfxLesson(4)">
-        🛡️ Risk Management
-      </button>
-      <button class="academy-btn" onclick="nrfxLesson(5)">
-        🧠 Trading Psychology
-      </button>
-      <button class="academy-btn" onclick="nrfxLesson(6)">
-        🏆 Trading Discipline
-      </button>
-    </div>
-
-    <div class="academy-lesson" id="nrfx-lesson">
-      <h3 id="nrfx-lesson-title"></h3>
-      <div id="nrfx-lesson-content"></div>
-      <br>
-      <button class="academy-back" onclick="nrfxBack()">
-        ← Back to Academy
-      </button>
-    </div>
-
-    <p class="academy-warning">
-      Forex and CFD trading involve significant risk.
-      Educational content only. Not financial advice.
-    </p>
-
-  </div>
-</section>
 
 <script>
-function nrfxLesson(n) {
-  const titles = [
-    "",
-    "Forex Basics",
-    "Chart Reading",
-    "Trading Strategies",
-    "Risk Management",
-    "Trading Psychology",
-    "Trading Discipline"
-  ];
-
-  const lessons = [
-    "",
-    `<p><b>What is Forex?</b></p>
-     <p>Forex is the global market where currencies are exchanged.
-     Traders speculate on whether one currency will rise or fall
-     against another.</p>
-     <p><b>Currency pairs:</b> EURUSD, GBPUSD and USDJPY.</p>
-     <p><b>Gold:</b> XAUUSD represents gold priced in US dollars.</p>
-     <p><b>Spread:</b> The difference between the buy and sell price.</p>
-     <p><b>Leverage:</b> Allows control of a larger position with less
-     capital, but increases risk and potential losses.</p>
-     <p>Always understand what you are trading before opening a position.</p>`,
-    `<p><b>Learn to read a chart.</b></p>
-     <p>Candlesticks show the opening, closing, highest and lowest
-     price during a selected period.</p>
-     <p><b>Bullish candle:</b> Price closed above its opening.</p>
-     <p><b>Bearish candle:</b> Price closed below its opening.</p>
-     <p><b>Uptrend:</b> Higher highs and higher lows.</p>
-     <p><b>Downtrend:</b> Lower highs and lower lows.</p>
-     <p><b>Support:</b> An area where price has previously found buying
-     interest.</p>
-     <p><b>Resistance:</b> An area where price has previously found
-     selling interest.</p>`,
-    `<p><b>A trading strategy needs a plan.</b></p>
-     <p>Before entering any trade, identify:</p>
-     <ul>
-       <li>The overall market trend.</li>
-       <li>A possible entry area.</li>
-       <li>A confirmation signal.</li>
-       <li>Your stop-loss level.</li>
-       <li>Your take-profit target.</li>
-     </ul>
-     <p>Never enter a trade simply because a candle looks exciting.
-     Wait for your strategy to provide a valid setup.</p>
-     <p>Test strategies on historical charts and a demo account first.</p>`,
-    `<p><b>Protect your trading capital.</b></p>
-     <p>Risk management is more important than chasing profits.</p>
-     <ul>
-       <li>Know your potential loss before entering.</li>
-       <li>Use a stop-loss where appropriate.</li>
-       <li>Calculate position size based on your risk.</li>
-       <li>Avoid risking money you cannot afford to lose.</li>
-       <li>Set a daily loss limit and respect it.</li>
-     </ul>
-     <p>Example: On a R1,000 account, a 1% risk equals R10.
-     However, if your broker's minimum position size means your
-     stop-loss could lose more than R10, skip the trade or use a
-     suitable lower-risk instrument. Never ignore the risk limit.</p>`,
-    `<p><b>Your mindset affects your results.</b></p>
-     <p>Fear, greed and frustration can lead to poor decisions.</p>
-     <ul>
-       <li>Do not chase the market after missing a move.</li>
-       <li>Do not revenge trade after a loss.</li>
-       <li>Accept that losses are part of trading.</li>
-       <li>Follow your written trading plan.</li>
-       <li>Take a break when emotions take control.</li>
-     </ul>
-     <p>Your job is to follow your process, not force the market
-     to give you a profit.</p>`,
-    `<p><b>Discipline separates a plan from gambling.</b></p>
-     <p>Build habits that help you stay consistent.</p>
-     <ul>
-       <li>Trade only your planned markets.</li>
-       <li>Wait for your setup.</li>
-       <li>Set your stop-loss and target.</li>
-       <li>Respect your daily loss limit.</li>
-       <li>Record every trade in a journal.</li>
-       <li>Review your results weekly.</li>
-     </ul>
-     <p>Remember: protecting your capital keeps you in the game
-     long enough to learn.</p>`
-  ];
-
-  document.getElementById("academy-menu").style.display = "none";
-  document.getElementById("nrfx-lesson").style.display = "block";
-  document.getElementById("nrfx-lesson-title").textContent = titles[n];
-  document.getElementById("nrfx-lesson-content").innerHTML = lessons[n];
+var frame=document.getElementById("chart");
+function load(sym){
+  frame.src="https://s.tradingview.com/widgetembed/?frameElementId=nrfxchart&symbol="+encodeURIComponent(sym)+"&interval=15&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=080808&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en";
 }
-
-function nrfxBack() {
-  document.getElementById("nrfx-lesson").style.display = "none";
-  document.getElementById("academy-menu").style.display = "grid";
-}
+load("OANDA:XAUUSD");
+document.getElementById("tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button");
+  if(!b)return;
+  this.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");
+  load(b.dataset.s);
+});
 </script>
-<!-- END NRFX FOREX ACADEMY -->
-
-<!-- NRFX LIVE MARKETS -->
-<style>
-#nrfx-live {
-  background: #080808;
-  color: #fff;
-  padding: 35px 15px;
-  margin-top: 25px;
-  font-family: Arial, sans-serif;
-}
-#nrfx-live .live-wrap {
-  max-width: 1000px;
-  margin: auto;
-}
-#nrfx-live h2 {
-  color: #d4af37;
-  text-align: center;
-  font-size: 29px;
-}
-#nrfx-live .live-intro {
-  color: #ccc;
-  text-align: center;
-  line-height: 1.6;
-}
-#nrfx-live .market-buttons {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 10px;
-  margin: 25px 0;
-}
-#nrfx-live .market-btn {
-  background: #151515;
-  border: 1px solid #d4af37;
-  color: #d4af37;
-  border-radius: 9px;
-  padding: 16px 8px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-#nrfx-live .market-btn.active {
-  background: #d4af37;
-  color: #080808;
-}
-#nrfx-live .chart-heading {
-  color: #d4af37;
-  font-size: 20px;
-  margin: 18px 0 12px;
-}
-#nrfx-live .chart-container {
-  height: 520px;
-  width: 100%;
-  background: #111;
-  border: 1px solid #d4af37;
-  border-radius: 10px;
-  overflow: hidden;
-}
-#nrfx-live .chart-container iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-#nrfx-live .live-note {
-  text-align: center;
-  color: #999;
-  font-size: 12px;
-  margin-top: 18px;
-}
-@media(max-width:500px) {
-  #nrfx-live .chart-container {
-    height: 480px;
-  }
-}
-</style>
-
-<section id="nrfx-live">
-  <div class="live-wrap">
-
-    <h2>NRFX LIVE MARKETS</h2>
-
-    <p class="live-intro">
-      Watch the markets. Study the trends.
-      Make informed trading decisions.
-      <br>Powered by TradingView.
-    </p>
-
-    <div class="market-buttons">
-      <button class="market-btn active"
-        onclick="nrfxMarket('OANDA:XAUUSD','GOLD (XAUUSD)',this)">
-        🥇 GOLD
-      </button>
-
-      <button class="market-btn"
-        onclick="nrfxMarket('BLACKBULL:US30','US30',this)">
-        📈 US30
-      </button>
-
-      <button class="market-btn"
-        onclick="nrfxMarket('NASDAQ:NDX','NAS100',this)">
-        📊 NAS100
-      </button>
-
-      <button class="market-btn"
-        onclick="nrfxMarket('BITSTAMP:BTCUSD','BITCOIN (BTCUSD)',this)">
-        ₿ BITCOIN
-      </button>
-    </div>
-
-    <h3 class="chart-heading" id="nrfx-market-title">
-      GOLD (XAUUSD)
-    </h3>
-
-    <div class="chart-container">
-      <iframe
-        id="nrfx-chart"
-        src="https://s.tradingview.com/widgetembed/?frameElementId=nrfxchart&symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=080808&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"
-        title="NRFX Live Market Chart"
-        loading="lazy"
-        allowfullscreen>
-      </iframe>
-    </div>
-
-    <p class="live-note">
-      Market data may be delayed depending on the data provider.
-      Prices can differ from your broker's prices.
-      Educational purposes only. Not financial advice.
-    </p>
-
-  </div>
-</section>
-
-<script>
-function nrfxMarket(symbol, title, button) {
-  const chart = document.getElementById("nrfx-chart");
-  const heading = document.getElementById("nrfx-market-title");
-
-  const buttons = document.querySelectorAll(
-    "#nrfx-live .market-btn"
-  );
-
-  buttons.forEach(function(btn) {
-    btn.classList.remove("active");
-  });
-
-  button.classList.add("active");
-  heading.textContent = title;
-
-  chart.src =
-    "https://s.tradingview.com/widgetembed/?frameElementId=nrfxchart" +
-    "&symbol=" + encodeURIComponent(symbol) +
-    "&interval=15" +
-    "&hidesidetoolbar=0" +
-    "&symboledit=0" +
-    "&saveimage=0" +
-    "&toolbarbg=080808" +
-    "&theme=dark" +
-    "&style=1" +
-    "&timezone=Etc%2FUTC" +
-    "&withdateranges=1" +
-    "&hideideas=1" +
-    "&locale=en";
-}
-</script>
-<!-- END NRFX LIVE MARKETS -->
-
-<!-- NRFX TRADINGVIEW REFERRAL BUTTON -->
-<section style="background:#090b10;padding:25px 15px;text-align:center;border:1px solid #80652f;border-radius:14px;margin:20px 0;">
-  <h2 style="color:#e8bd58;">TRADINGVIEW</h2>
-  <p style="color:#ccc;">Analyse charts, monitor markets and explore trading tools.</p>
-
-  <a href="https://www.tradingview.com/pricing/?share_your_love=reuben34forex&source=android_app&feature=refer_friend"
-     target="_blank"
-     rel="noopener noreferrer"
-     style="display:inline-block;background:#d5aa45;color:#17120a;padding:14px 22px;border-radius:8px;text-decoration:none;font-weight:bold;">
-    OPEN TRADINGVIEW ACCOUNT
-  </a>
-</section>
-<!-- END TRADINGVIEW BUTTON -->
-
-<!-- NRFX AUTOMATED SIGNAL CENTRE -->
-<section id="nrfx-signals" style="background:#090b10;color:white;padding:22px 14px;border:1px solid #80652f;border-radius:14px;margin:22px 0;font-family:Arial,sans-serif;">
-
-  <h2 style="color:#e8bd58;text-align:center;">NRFX LIVE SIGNALS</h2>
-  <p style="color:#aaa;text-align:center;font-size:13px;">AUTOMATED MARKET ANALYSIS CENTRE</p>
-
-  <div style="background:#191d27;padding:12px;border-radius:9px;text-align:center;margin-bottom:15px;">
-    <span style="color:#e8bd58;font-weight:bold;">SYSTEM STATUS</span>
-    <p style="color:#f0c45b;margin:8px 0 0;">Awaiting live market connection</p>
-  </div>
-
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
-
-    <div style="background:#191d27;padding:14px;border-radius:9px;">
-      <h3 style="color:#e8bd58;">GOLD</h3>
-      <small style="color:#aaa;">XAUUSD</small>
-      <h2 style="color:#e8bd58;">WAIT</h2>
-      <p style="color:#aaa;font-size:12px;">Waiting for live data</p>
-    </div>
-
-    <div style="background:#191d27;padding:14px;border-radius:9px;">
-      <h3 style="color:#e8bd58;">US30</h3>
-      <small style="color:#aaa;">DOW JONES</small>
-      <h2 style="color:#e8bd58;">WAIT</h2>
-      <p style="color:#aaa;font-size:12px;">Waiting for live data</p>
-    </div>
-
-    <div style="background:#191d27;padding:14px;border-radius:9px;">
-      <h3 style="color:#e8bd58;">NAS100</h3>
-      <small style="color:#aaa;">NASDAQ</small>
-      <h2 style="color:#e8bd58;">WAIT</h2>
-      <p style="color:#aaa;font-size:12px;">Waiting for live data</p>
-    </div>
-
-    <div style="background:#191d27;padding:14px;border-radius:9px;">
-      <h3 style="color:#e8bd58;">BITCOIN</h3>
-      <small style="color:#aaa;">BTCUSD</small>
-      <h2 style="color:#e8bd58;">WAIT</h2>
-      <p style="color:#aaa;font-size:12px;">Waiting for live data</p>
-    </div>
-
-  </div>
-
-  <div style="background:#191d27;padding:15px;border-radius:9px;margin-top:15px;">
-    <h3 style="color:#e8bd58;">SIGNAL EXPLANATION</h3>
-    <p style="color:#ccc;font-size:13px;">
-      The NRFX engine will explain trend direction, momentum,
-      confirmation and the reasons behind each BUY or SELL signal.
-    </p>
-  </div>
-
-  <div style="background:#191d27;padding:15px;border-radius:9px;margin-top:12px;">
-    <h3 style="color:#e8bd58;">TRADE SETUP</h3>
-    <p style="color:#ccc;font-size:13px;">Entry: Awaiting confirmation</p>
-    <p style="color:#ccc;font-size:13px;">Stop Loss: Not available</p>
-    <p style="color:#ccc;font-size:13px;">Take Profit: Not available</p>
-    <p style="color:#ccc;font-size:13px;">Risk/Reward: Not available</p>
-  </div>
-
-  <p style="color:#999;text-align:center;font-size:11px;margin-top:18px;">
-    Educational market analysis. Signals are not guaranteed.
-  </p>
-
-</section>
-<!-- END NRFX SIGNAL CENTRE -->
-
-<!-- NRFX GOLD LIVE PRICE -->
-<section id="nrfx-gold-live" style="background:#111;color:#fff;border:1px solid #c9a227;border-radius:14px;padding:18px;margin:20px 10px;text-align:center;">
-  <h2 style="color:#d4af37;">NRFX GOLD LIVE PRICE</h2>
-  <div id="nrfx-gold-price" style="font-size:32px;font-weight:bold;">Loading...</div>
-  <p id="nrfx-gold-status" style="color:#bbb;">Connecting to Gold market data...</p>
-  <p id="nrfx-gold-source" style="font-size:12px;color:#aaa;"></p>
-</section>
-
-<script>
-(async function () {
-  const price = document.getElementById("nrfx-gold-price");
-  const status = document.getElementById("nrfx-gold-status");
-  const source = document.getElementById("nrfx-gold-source");
-
-  async function updateGoldPrice() {
-    try {
-      const response = await fetch(
-        "https://biquote.io/api/XAUUSD",
-        { cache: "no-store" }
-      );
-
-      if (!response.ok) throw new Error("Market data unavailable");
-
-      const data = await response.json();
-      const mid = Number(data.mid);
-
-      if (!Number.isFinite(mid)) throw new Error("Invalid price data");
-
-      price.textContent = "$" + mid.toFixed(2);
-      status.textContent = "Last updated: " +
-        new Date(data.timestamp).toLocaleTimeString();
-      source.textContent = "Source: " + (data.source || "Market feed");
-
-    } catch (error) {
-      status.textContent = "Unable to retrieve Gold price. Retrying...";
-      console.error("NRFX Gold:", error);
-    }
-  }
-
-  updateGoldPrice();
-  setInterval(updateGoldPrice, 15000);
-})();
-
-<!-- NRFX BITCOIN LIVE PRICE -->
-<section id="nrfx-btc-live">
-  <h2>₿ Bitcoin (BTC/USD)</h2>
-  <div id="btc-price">Loading Bitcoin price...</div>
-  <div id="btc-status">Connecting to live market...</div>
-  <small>Live price powered by Biquote</small>
-</section>
-
-<style>
-#nrfx-btc-live {
-  background: #111827;
-  color: white;
-  padding: 20px;
-  border-radius: 12px;
-  text-align: center;
-  margin: 15px 0;
-}
-#btc-price {
-  font-size: 28px;
-  font-weight: bold;
-  color: #f0b90b;
-  margin: 12px 0;
-}
-#btc-status {
-  font-size: 13px;
-  color: #22c55e;
-}
-</style>
-
-<script>
-async function updateBTCPrice() {
-  const priceElement = document.getElementById("btc-price");
-  const statusElement = document.getElementById("btc-status");
-
-  try {
-    const response = await fetch("https://biquote.io/api/BTCUSD");
-    if (!response.ok) throw new Error("Price unavailable");
-
-    const data = await response.json();
-    const price = Number(
-      typeof data === "object"
-        ? data.price ?? data.rate ?? data.bid
-        : data
-    );
-
-    if (!Number.isFinite(price) || price <= 0) {
-      throw new Error("Invalid Bitcoin price");
-    }
-
-    priceElement.textContent = "$" + price.toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
-
-    statusElement.textContent = "● Live Bitcoin Price";
-  } catch (error) {
-    statusElement.textContent = "Bitcoin price temporarily unavailable";
-  }
-}
-
-updateBTCPrice();
-setInterval(updateBTCPrice, 15000);
-</script>
-
 </body>
 </html>
