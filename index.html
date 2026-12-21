@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#020805">
 <meta property="og:title" content="NR Wealth Empire | Dream Big. Work Smart. Build Wealth.">
 <meta property="og:description" content="Free beginner trading lessons, books, AI tools and online income ideas.">
-<meta property="og:image" content="https://nrwealthempire.github.io/nrwealthempire.-Github.-Io/assets/wealth-empire-banner.png">
+<meta property="og:image" content="https://nrwealthempire.github.io/nrwealthempire.-Github.-Io/nr-wealth-banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/nr-wealth-empire-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -873,5 +873,70 @@ fetch("https://open.er-api.com/v6/latest/USD")
 
 // ===== END OF WEBSITE SCRIPTS =====
   </script>
+ <style>
+.tvgrid{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+.tvgrid>div{border:1px solid var(--g);border-radius:10px;background:#03120a;min-width:0;min-height:128px;overflow:hidden}
+@media(min-width:760px){.tvgrid{grid-template-columns:repeat(4,1fr)}}
+#reviews{zoom:.7}
+#reviews input,#reviews textarea{font-size:23px}
+.swipe{text-align:right;font-size:12px;font-weight:800;color:var(--gold);margin-top:6px}
+.drop{border:0;background:none;padding:0;margin:0;text-align:center}
+.drop>summary{display:inline-block;list-style:none;background:linear-gradient(180deg,#ffe58a,#d9a321 55%,#a8761a);color:#1a1200;border-radius:99px;padding:12px 22px;font-weight:800}
+.drop>summary::after{content:" ▼"}
+.drop[open]>summary::after{content:" ▲"}
+.drop details{text-align:left}
+#adbox{margin-top:14px;padding:40px 14px;text-align:center}
+#adbox .ad-menu{margin:0;border:0;background:none;padding:0;font-size:12.5px;color:#9fb8a8}
+#adbox summary{list-style:none;font-size:17px;padding:14px 24px}
+#adbox summary::after{content:" ▼"}
+#adbox [open] summary::after{content:" ▲"}
+</style>
+
+<script>
+(function(){
+// Live market tiles
+var old=document.querySelector(".mgrid");
+var grid=document.createElement("div");
+grid.className="tvgrid";
+var note=old.nextElementSibling;
+old.replaceWith(grid);
+note.textContent="Prices by TradingView. Education only, not financial advice.";
+["OANDA:XAUUSD","FOREXCOM:DJI","FOREXCOM:NSXUSD","BINANCE:BTCUSDT",
+"FX:EURUSD","FX:GBPUSD","FX:USDJPY","FX:AUDUSD"].forEach(function(s){
+ var box=document.createElement("div");
+ grid.appendChild(box);
+ tv(box,"embed-widget-single-quote.js",{symbol:s,width:"100%",colorTheme:"dark",isTransparent:true,locale:"en"});
+});
+
+// Swipe message on both book rows
+document.querySelectorAll(".book-scroll").forEach(function(row){
+ row.insertAdjacentHTML("beforebegin",'<div class="swipe">⬅ Swipe left for more books</div>');
+});
+
+// FAQ drop-down
+var faqs=[
+["Is the education suitable for beginners?","It is designed to explain trading step by step. Learn risk management before trading with real money."],
+["Do you guarantee profits?","No. Trading Forex and CFDs carries substantial risk and you can lose money."],
+["Do I need money to start learning?","No. You can learn the basics first and practise on a free demo account."],
+["Which markets do you cover?","Gold, US30, NAS100 and Bitcoin."],
+["Which broker do you use?","The site links to Exness through an affiliate link. Compare brokers and choose what suits you."],
+["Are the books available now?","Not yet. Paid checkout and the free download are still being set up."],
+["Do you give financial advice?","No. Everything is for education only."],
+["How can I contact you?","Message us on YouTube or TikTok."]
+];
+var faq=document.getElementById("faq-home");
+faq.style.textAlign="center";
+faq.querySelectorAll("details").forEach(function(d){d.remove()});
+faq.insertAdjacentHTML("beforeend",'<details class="drop"><summary>View Questions</summary>'+
+ faqs.map(function(f){return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"}).join("")+"</details>");
+
+// Advertise block below reviews
+var ad=document.createElement("section");
+ad.className="box";
+ad.id="adbox";
+ad.appendChild(document.querySelector(".ad-menu"));
+document.getElementById("reviews").after(ad);
+})();
+</script>
 </body>
 </html>
