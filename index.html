@@ -11,11 +11,14 @@
 <meta property="og:image" content="https://nrwealthempire.github.io/nrwealthempire.-Github.-Io/assets/wealth-empire-banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/nr-wealth-empire-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{--g:#22ff55;--gold:#f4c542;--gd:#b8861b;--bg:#020805;--head:'Bricolage Grotesque','Arial Black',Arial,sans-serif;--body:'Figtree',Arial,sans-serif}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{font:16px/1.55 var(--body);color:#e9f3ec;background:radial-gradient(circle at 50% 0,#0b3d1c 0,transparent 55%),radial-gradient(circle at 0 60%,#06301a 0,transparent 45%),radial-gradient(circle at 100% 85%,#06301a 0,transparent 45%),var(--bg);background-attachment:fixed}
 a{color:inherit}
 .goldtxt{background:linear-gradient(180deg,#fff3b0,#f4c542 45%,#a8761a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -27,7 +30,8 @@ nav a:not(.nb){color:#e2e9e4;text-decoration:none;padding:10px 11px;font-weight:
 nav a:not(.nb):hover,nav a.act{background:linear-gradient(#f4c542,#b8861b);color:#1a1200}
 .hero{position:relative;overflow:hidden;text-align:center;padding:26px 14px 34px;border-bottom:2px solid var(--g);box-shadow:0 6px 30px #22ff5540}
 .hero .side{position:absolute;bottom:0;height:80%;max-width:34%;object-fit:contain;opacity:.95;pointer-events:none}
-.hero .bull{left:0;filter:drop-shadow(0 0 18px #22ff55)}.hero .bear{right:0;filter:drop-shadow(0 0 18px #ff2a2a)}
+.hero .bull{left:0;filter:drop-shadow(0 0 18px #22ff55)}
+.hero .bear{right:0;filter:drop-shadow(0 0 18px #ff2a2a)}
 .hero .in{position:relative;z-index:2;max-width:760px;margin:auto}
 .hero .logo{width:170px;max-width:46%;filter:drop-shadow(0 0 16px #f4c54299)}
 .hero .crown{display:block;font-size:84px}
@@ -37,10 +41,12 @@ nav a:not(.nb):hover,nav a.act{background:linear-gradient(#f4c542,#b8861b);color
 .tag3{letter-spacing:.18em;font-weight:800;font-size:clamp(11px,2.6vw,16px);margin:8px 0}
 .quote{font:italic 800 clamp(20px,5vw,30px)/1.15 var(--head);margin:8px 0 4px}
 .btn,button.btn{display:inline-block;background:linear-gradient(180deg,#ffe58a,#d9a321 55%,#a8761a);color:#1a1200;border:0;border-radius:99px;padding:11px 22px;font:800 15px var(--body);text-decoration:none;cursor:pointer;box-shadow:0 0 16px #f4c54255}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn.sm{padding:8px 16px;font-size:13px}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.sm{padding:8px 16px;font-size:13px}
 .wrap{max-width:1100px;margin:auto;padding:0 12px}
 .sect{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font:800 clamp(20px,5vw,30px) var(--head);text-transform:uppercase;justify-content:center;text-align:center}
-.sect:before,.sect:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}.sect:after{transform:scaleX(-1)}
+.sect:before,.sect:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}
+.sect:after{transform:scaleX(-1)}
 .box{background:linear-gradient(145deg,#04140a,#020805);border:1px solid var(--gd);border-radius:14px;padding:14px;box-shadow:0 0 18px #22ff5522,inset 0 0 22px #22ff5510}
 .mgrid{display:grid;gap:6px;grid-template-columns:repeat(4,1fr)}
 .mt{border:1px solid var(--g);border-radius:10px;padding:8px 2px;background:linear-gradient(160deg,#052612,#020805);box-shadow:0 0 14px #22ff5530;text-align:center;min-width:0}
@@ -48,34 +54,49 @@ nav a:not(.nb):hover,nav a.act{background:linear-gradient(#f4c542,#b8861b);color
 .mt small{display:block;color:#9fb8a8;font-size:clamp(8.5px,2.3vw,12px)}
 .mt .px{font:800 clamp(11px,3.1vw,19px) var(--head);margin:5px 0;color:#fff;white-space:nowrap}
 .mt .sig{display:inline-block;border-radius:99px;padding:2px 7px;font:800 clamp(9px,2.5vw,13px) var(--body);text-transform:uppercase;background:#f4c54233;color:var(--gold)}
-.mt .sig.buy{background:#22ff5530;color:#4dff7c}.mt .sig.sell{background:#ff2a2a30;color:#ff6b6b}
+.mt .sig.buy{background:#22ff5530;color:#4dff7c}
+.mt .sig.sell{background:#ff2a2a30;color:#ff6b6b}
 .up{color:#4dff7c}.dn{color:#ff6b6b}
 .news{margin-top:10px}
 .tabs{display:flex;gap:6px;margin-bottom:8px}
 .tabs button{background:#0a2a16;color:var(--gold);border:1px solid var(--gd);padding:7px 16px;border-radius:99px;font:800 13px var(--body);cursor:pointer}
 .tabs button.on{background:var(--gold);color:#1a1200}
-.pane{display:none;min-height:400px}.pane.on{display:block}
+.pane{display:none;min-height:320px;max-height:320px;overflow:hidden}
+.pane.on{display:block}
 .tiles{display:grid;gap:10px;grid-template-columns:1fr 1fr}
 .tile{border:1px solid var(--g);border-radius:14px;padding:12px 8px;background:linear-gradient(160deg,#052612,#020805);box-shadow:0 0 16px #22ff5530;text-align:center;cursor:pointer;color:#fff;font-family:var(--body)}
-.tile .ic{font-size:36px;line-height:1.1}.tile h3{font:800 17px var(--head);color:var(--gold);margin:4px 0 2px;text-transform:uppercase}.tile p{font-size:13px;color:#c8d9ce;margin-bottom:8px}
+.tile .ic{font-size:36px;line-height:1.1}
+.tile h3{font:800 17px var(--head);color:var(--gold);margin:4px 0 2px;text-transform:uppercase}
+.tile p{font-size:13px;color:#c8d9ce;margin-bottom:8px}
 .tile.on{background:linear-gradient(160deg,#0a4a22,#031009);box-shadow:0 0 24px #22ff5590}
-.arr{display:inline-block;transition:transform .25s}.tile.on .arr{transform:rotate(180deg)}
-.panel{display:none;margin-top:12px;animation:f .3s}.panel.on{display:block}@keyframes f{from{opacity:0;transform:translateY(6px)}}
-.panel h2{font:800 clamp(22px,5vw,30px) var(--head);margin-bottom:8px}.panel p{color:#c8d9ce;margin-bottom:8px}
+.arr{display:inline-block;transition:transform .25s}
+.tile.on .arr{transform:rotate(180deg)}
+.panel{display:none;margin-top:12px;animation:f .3s}
+.panel.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}}
+.panel h2{font:800 clamp(22px,5vw,30px) var(--head);margin-bottom:8px}
+.panel p{color:#c8d9ce;margin-bottom:8px}
 .x{float:right;background:#0008;color:#fff;border:1px solid var(--gd);border-radius:99px;padding:4px 12px;cursor:pointer;font-weight:700}
 .cards{display:grid;gap:10px;margin:10px 0}
 .card{background:#03120a;border:1px solid #1d6b34;border-top:3px solid var(--gold);border-radius:12px;padding:14px}
-.card h3{font:800 19px var(--head);color:var(--gold);margin-bottom:4px}.card p{font-size:14px;margin-bottom:6px}
+.card h3{font:800 19px var(--head);color:var(--gold);margin-bottom:4px}
+.card p{font-size:14px;margin-bottom:6px}
 .tg{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;background:#f4c54226;color:var(--gold);margin:0 4px 6px 0}
-.cur{display:flex;gap:6px;margin-bottom:8px}.cur button{background:#0a2a16;color:var(--gold);border:1px solid var(--gd);padding:6px 12px;border-radius:99px;font:800 13px var(--body);cursor:pointer}.cur button.on{background:var(--gold);color:#1a1200}
+.cur{display:flex;gap:6px;margin-bottom:8px}
+.cur button{background:#0a2a16;color:var(--gold);border:1px solid var(--gd);padding:6px 12px;border-radius:99px;font:800 13px var(--body);cursor:pointer}
+.cur button.on{background:var(--gold);color:#1a1200}
 label{font-size:13px;font-weight:700;color:var(--gold)}
-input,select{width:100%;padding:10px;border:1px solid #1d6b34;border-radius:8px;background:#010a05;color:#fff;font:16px var(--body);margin:3px 0 10px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #1d6b34;border-radius:8px;background:#010a05;color:#fff;font:16px var(--body);margin:3px 0 10px}
+textarea{min-height:90px;resize:vertical}
 .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
 .out{background:#f4c54222;border:1px solid var(--gd);border-radius:8px;padding:10px;font-weight:700;margin-top:10px}
 .price{font:800 30px var(--head);color:var(--gold)}
-.bk{border-radius:12px;padding:14px;margin:10px 0;border:1px solid #ffcf00;background:linear-gradient(145deg,#101b24,#1c2b36)}.bk h3{font:800 28px var(--head);color:#ffcf00}
-.bk.bn{border-color:#f0b90b;background:linear-gradient(145deg,#1d1808,#2a220a)}.bk.bn h3{color:#f0b90b}
-.bk.tvb{border-color:#2962ff;background:linear-gradient(145deg,#0a1226,#101c3a)}.bk.tvb h3{color:#7ea2ff}
+.bk{border-radius:12px;padding:14px;margin:10px 0;border:1px solid #ffcf00;background:linear-gradient(145deg,#101b24,#1c2b36)}
+.bk h3{font:800 28px var(--head);color:#ffcf00}
+.bk.bn{border-color:#f0b90b;background:linear-gradient(145deg,#1d1808,#2a220a)}
+.bk.bn h3{color:#f0b90b}
+.bk.tvb{border-color:#2962ff;background:linear-gradient(145deg,#0a1226,#101c3a)}
+.bk.tvb h3{color:#7ea2ff}
 .bk .btn{background:#ffcf00}
 .note{font-size:12.5px;color:#b8c4cd;margin:8px 0}
 .follow{margin-top:24px;text-align:center}
@@ -84,36 +105,88 @@ input,select{width:100%;padding:10px;border:1px solid #1d6b34;border-radius:8px;
 .fbtns .btn{text-align:center;padding:13px 8px;font-size:14px}
 .tips{margin-top:12px;text-align:center}
 .cta{margin:24px 0 0;border:1px solid var(--gd);border-radius:14px;padding:22px 14px;text-align:center;background:linear-gradient(180deg,#0a3a1a,#020805)}
-.cta p{letter-spacing:.14em;font-weight:700}.cta h2{font:800 clamp(26px,7vw,48px) var(--head)}.cta small{letter-spacing:.35em;font-weight:800;color:var(--g)}
-details{border:1px solid #1d6b34;border-radius:10px;padding:10px 12px;margin:8px 0;background:#03120a}summary{cursor:pointer;font-weight:800;color:var(--gold)}details p{margin-top:6px}
+.cta p{letter-spacing:.14em;font-weight:700}
+.cta h2{font:800 clamp(26px,7vw,48px) var(--head)}
+.cta small{letter-spacing:.35em;font-weight:800;color:var(--g)}
+details{border:1px solid #1d6b34;border-radius:10px;padding:10px 12px;margin:8px 0;background:#03120a}
+summary{cursor:pointer;font-weight:800;color:var(--gold)}
+details p{margin-top:6px}
 footer{margin-top:26px;border-top:2px solid var(--gd);background:#000;padding:20px 14px;font-size:12.5px;color:#9fb8a8;text-align:center}
-footer img{width:60px;margin-bottom:6px}footer .crown{display:block;font-size:44px;margin-bottom:6px}footer p{max-width:70ch;margin:4px auto}
+footer img{width:60px;margin-bottom:6px}
+footer .crown{display:block;font-size:44px;margin-bottom:6px}
+footer p{max-width:70ch;margin:4px auto}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin:10px 0;color:#e9f3ec;font-weight:700;font-size:13px}
-/* ===== Drop-down panels: about 15% smaller ===== */
+
+/* Existing compact dropdown styling */
 .panel{padding:12px;font-size:13.6px}
 .panel h2{font-size:clamp(19px,4.3vw,25px);margin-bottom:6px}
 .panel p{font-size:13.6px;margin-bottom:7px}
 .panel .btn{padding:9px 19px;font-size:13px}
 .panel .btn.sm{padding:7px 14px;font-size:11px}
 .panel .x{padding:3px 10px;font-size:12px}
-.panel .card{padding:12px}.panel .card h3{font-size:16px}.panel .card p{font-size:12px}
-.panel .bk{padding:12px;margin:8px 0}.panel .bk h3{font-size:24px}
+.panel .card{padding:12px}
+.panel .card h3{font-size:16px}
+.panel .card p{font-size:12px}
+.panel .bk{padding:12px;margin:8px 0}
+.panel .bk h3{font-size:24px}
 .panel .note{font-size:11px}
 .panel label{font-size:11px}
-.panel input,.panel select{padding:8px;font-size:14px;margin:2px 0 8px}
-.panel details{padding:9px 10px}.panel summary{font-size:13.6px}
+.panel input,.panel select,.panel textarea{padding:8px;font-size:14px;margin:2px 0 8px}
+.panel details{padding:9px 10px}
+.panel summary{font-size:13.6px}
 .panel .price{font-size:26px}
 .panel .tg{font-size:9.5px;padding:2px 8px}
 .panel .cur button{font-size:11px;padding:5px 10px}
 .panel .out{font-size:12.5px;padding:8px}
-@media(min-width:760px){.tiles{grid-template-columns:repeat(3,1fr)}.cards.c3{grid-template-columns:1fr 1fr 1fr}.hero{padding:40px 20px 50px}.fbtns{max-width:560px;margin:auto}}
-@media(max-width:480px){nav .nb span{display:none}.hero .side{opacity:.35;max-width:46%}}
+
+/* Approved additions */
+.book-scroll{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 12px;scroll-snap-type:x mandatory}
+.book-option{flex:0 0 190px;scroll-snap-align:start;background:#071b0d;border:1px solid var(--gd);border-radius:10px;padding:10px;text-align:center}
+.book-option h4{font:800 13px var(--head);color:var(--gold);min-height:38px}
+.book-option p{font-size:11px;min-height:34px}
+.book-option .btn{display:block;margin-top:7px;padding:8px 7px;font-size:11px}
+.locked{opacity:.72}
+.locked .btn{background:#555;color:#ddd;box-shadow:none}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.shop-grid .btn{display:block;text-align:center;padding:10px 5px;font-size:12px}
+.email-form{max-width:480px;margin:10px auto 0}
+.email-form input{margin-bottom:8px}
+.review-stars{display:flex;gap:6px;justify-content:center;margin:8px 0 12px}
+.review-stars button{background:none;border:0;color:#777;font-size:28px;cursor:pointer;padding:0 3px}
+.review-stars button.selected{color:var(--gold)}
+.review-form{max-width:600px;margin:10px auto}
+.review-form textarea{min-height:100px}
+.review-note{border:1px dashed var(--gd);padding:10px;border-radius:8px;color:#c8d9ce;font-size:12px;margin-top:10px}
+.ad-menu{margin-top:12px}
+.ad-menu summary{display:inline-block;background:linear-gradient(180deg,#ffe58a,#d9a321 55%,#a8761a);color:#1a1200;border-radius:99px;padding:10px 18px;font-weight:800}
+.ad-menu .ad-content{max-width:600px;margin:10px auto 0;text-align:left;background:#03120a;border:1px solid var(--gd);border-radius:12px;padding:14px}
+.ad-content h3{color:var(--gold);margin:8px 0 3px}
+.ad-content p{margin-bottom:8px}
+.fx-note{font-size:11px;color:#b8c4cd;text-align:center;margin-top:8px}
+@media(min-width:760px){
+ .tiles{grid-template-columns:repeat(3,1fr)}
+ .cards.c3{grid-template-columns:1fr 1fr 1fr}
+ .hero{padding:40px 20px 50px}
+ .fbtns{max-width:560px;margin:auto}
+}
+@media(max-width:480px){
+ nav .nb span{display:none}
+ .hero .side{opacity:.35;max-width:46%}
+ .shop-grid{grid-template-columns:1fr 1fr}
+ .book-option{flex-basis:175px}
+}
 </style>
 </head>
+
 <body>
 <nav>
 <a class="nb" href="#top"><img src="assets/nr-wealth-empire-logo.png" data-srcs="assets/nr-wealth-empire-logo.png|nr-wealth-empire-logo.png|assets/logo.png|logo.png" data-fb="crown" alt="NR logo"><span>NR WEALTH EMPIRE</span></a>
-<a href="#top" class="act">🏠 Home</a><a onclick="openP('p-vision')">👁 Vision ▾</a><a href="#business">💼 Business</a><a href="#markets">📈 Markets</a><a href="#follow">👥 Follow</a><a onclick="openP('p-contact')">✉️ Contact ▾</a>
+<a href="#top" class="act">🏠 Home</a>
+<a onclick="openP('p-vision')">👁 Vision ▾</a>
+<a href="#business">💼 Business</a>
+<a href="#markets">📈 Markets</a>
+<a href="#follow">👥 Follow</a>
+<a onclick="openP('p-contact')">✉️ Contact ▾</a>
 </nav>
 
 <header class="hero" id="top">
@@ -134,89 +207,137 @@ footer img{width:60px;margin-bottom:6px}footer .crown{display:block;font-size:44
 
 <h2 class="sect" id="business"><span>Our <span class="goldtxt">Business</span> Empire</span></h2>
 <div class="tiles">
-<button class="tile" data-p="p-nrfx"><div class="ic">📈</div><h3>NRFX Trading</h3><p>Trade Smarter. Think Bigger.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
+<button class="tile" data-p="p-nrfx"><div class="ic">📈</div><h3>NAWTY ROMEO FX🇿🇦</h3><p>Brokers and Tools</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
 <button class="tile" data-p="p-books"><div class="ic">📚</div><h3>NRFX Trading Books</h3><p>Learn. Read. Grow.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
-<button class="tile" data-p="p-zm"><div class="ic">🛒</div><h3>Zalemart</h3><p>Shop. Earn. Grow Together.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
+<button class="tile" data-p="p-zm"><div class="ic">🛒</div><h3>Wealth Empire Shopping</h3><p>Shop Earn Enjoy</p><span class="btn sm">Shop Now <span class="arr">▼</span></span></button>
 <button class="tile" data-p="p-digital"><div class="ic">💻</div><h3>Digital Business</h3><p>Work Online. Earn More.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
 <button class="tile" data-p="p-ai"><div class="ic">🤖</div><h3>AI Tools</h3><p>Create Faster. Work Smarter.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
 <button class="tile" data-p="p-wealth"><div class="ic">💰</div><h3>Wealth Building</h3><p>Build Assets. Create Freedom.</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
 </div>
 
 <div id="panels">
-<section class="panel box" id="p-nrfx"><button class="x" onclick="closeP()">Close ✕</button>
-<h2 class="goldtxt">NRFX Trading</h2>
+<section class="panel box" id="p-nrfx">
+<button class="x" onclick="closeP()">Close ✕</button>
+<h2 class="goldtxt">NAWTY ROMEO FX🇿🇦</h2>
 <p>Start with trading basics, chart reading, risk management and educational market resources for Gold (XAUUSD), US30 and NAS100. Bitcoin content is intended for weekends. Trading is risky and education cannot guarantee profits.</p>
+
+<details open><summary>🏦 Choose your broker: Exness</summary>
+<div class="bk"><h3>EXNESS</h3><p>Explore Exness accounts and MT4/MT5 platforms, then decide whether the broker suits you. Account types, fees, payment methods and support vary by region.</p>
+<p class="note"><b>Affiliate link.</b> NR Wealth Empire may earn a commission if you sign up, at no extra cost to you. CFDs and Forex carry a high risk of loss. Check Exness's current terms, fees and regulation first. Not financial advice.</p>
+<a class="btn" href="https://one.toexness.com/a/8a0kfhl07g" target="_blank" rel="noopener noreferrer sponsored">OPEN YOUR EXNESS ACCOUNT ➤</a></div>
+</details>
+
+<details open><summary>📊 Charts: TradingView</summary>
+<div class="bk tvb"><h3>TRADINGVIEW</h3><p>Analyse charts, monitor markets and explore trading tools.</p>
+<p class="note"><b>Referral link.</b> NR Wealth Empire may earn a reward if you sign up, at no extra cost to you. Check TradingView's current plans and terms first. Not financial advice.</p>
+<a class="btn" href="https://www.tradingview.com/pricing/?share_your_love=reuben34forex&source=android_app&feature=refer_friend" target="_blank" rel="noopener noreferrer sponsored">OPEN TRADINGVIEW ACCOUNT ➤</a></div>
+</details>
+
+<details open><summary>₿ Crypto: Binance</summary>
+<div class="bk bn"><h3>BINANCE</h3><p>Explore crypto, including Bitcoin, on Binance.</p>
+<p class="note"><b>Referral link.</b> NR Wealth Empire may earn a reward if you sign up. Crypto is volatile and you can lose money. Check Binance's terms and availability in your country. Not financial advice.</p>
+<a class="btn" href="https://www.binance.com/referral/mystery-box/r4africdecmb/claim?ref=GRO_100048331_CGJJI" target="_blank" rel="noopener noreferrer sponsored">JOIN BINANCE ➤</a></div>
+</details>
+
 <details><summary>🧮 Risk calculator</summary>
 <div class="cur" style="margin-top:8px"><button type="button" class="on" data-c="USD">USD</button><button type="button" data-c="ZAR">ZAR</button></div>
 <label for="bal">Account balance (<span class="cs">USD</span>)</label><input id="bal" type="number" value="1000">
 <div class="row"><div><label for="rp">Risk %</label><input id="rp" type="number" value="1" step="0.1"></div><div><label for="sl">Stop loss (price distance, USD)</label><input id="sl" type="number" value="5" step="0.1"></div></div>
 <button type="button" class="btn sm" onclick="calc()">Calculate</button><div class="out" id="rout">Enter your numbers.</div>
 </details>
-<details open><summary>🏦 Choose your broker: Exness</summary>
-<div class="bk"><h3>EXNESS</h3><p>Explore Exness accounts and MT4/MT5 platforms, then decide whether the broker suits you. Account types, fees, payment methods and support vary by region.</p>
-<p class="note"><b>Affiliate link.</b> NR Wealth Empire may earn a commission if you sign up, at no extra cost to you. CFDs and Forex carry a high risk of loss. Check Exness's current terms, fees and regulation first. Not financial advice.</p>
-<a class="btn" href="https://one.toexness.com/a/8a0kfhl07g" target="_blank" rel="noopener noreferrer sponsored">OPEN YOUR EXNESS ACCOUNT ➤</a></div>
-</details>
-<details open><summary>📊 Charts: TradingView</summary>
-<div class="bk tvb"><h3>TRADINGVIEW</h3><p>Analyse charts, monitor markets and explore trading tools.</p>
-<p class="note"><b>Referral link.</b> NR Wealth Empire may earn a reward if you sign up, at no extra cost to you. Check TradingView's current plans and terms first. Not financial advice.</p>
-<a class="btn" href="https://www.tradingview.com/pricing/?share_your_love=reuben34forex&source=android_app&feature=refer_friend" target="_blank" rel="noopener noreferrer sponsored">OPEN TRADINGVIEW ACCOUNT ➤</a></div>
-</details>
-<details open><summary>₿ Crypto: Binance</summary>
-<div class="bk bn"><h3>BINANCE</h3><p>Explore crypto, including Bitcoin, on Binance.</p>
-<p class="note"><b>Referral link.</b> NR Wealth Empire may earn a reward if you sign up. Crypto is volatile and you can lose money. Check Binance's terms and availability in your country. Not financial advice.</p>
-<a class="btn" href="https://www.binance.com/referral/mystery-box/r4africdecmb/claim?ref=GRO_100048331_CGJJI" target="_blank" rel="noopener noreferrer sponsored">JOIN BINANCE ➤</a></div>
+
+<details><summary>💱 Currency converter</summary>
+<div class="row" style="margin-top:8px"><div><label for="amt">Amount</label><input id="amt" type="number" value="1"></div><div><label for="from">From</label><select id="from"></select></div></div>
+<label for="to">To</label><select id="to"></select>
+<button type="button" class="btn sm" onclick="conv()">Convert</button><div class="out" id="cout">Loading live rates…</div>
 </details>
 </section>
 
-<section class="panel box" id="p-books"><button class="x" onclick="closeP()">Close ✕</button>
+<section class="panel box" id="p-books">
+<button class="x" onclick="closeP()">Close ✕</button>
 <h2 class="goldtxt">NRFX Trading Books</h2>
 <p>Beginner-friendly books and guides that explain trading concepts, risk awareness and learning steps clearly and practically.</p>
-<div class="card"><h3>NawtyRomeoFX beginner trading book</h3>
-<div class="cur"><button type="button" class="on" data-c="USD">USD</button><button type="button" data-c="ZAR">ZAR</button></div>
-<div class="price" id="price">$9.95 USD</div><a class="btn" id="buybook" href="#" style="margin-top:8px">Get the book ➤</a></div>
-<div class="card"><h3>Free books</h3><p>Download free books to start learning.</p><a class="btn sm" id="freebooks" href="#">Get free books ➤</a></div>
+
+<div class="card">
+<h3>Paid Book Collection</h3>
+<p>Choose a book to view its price. Prices are in USD; rand amounts are indicative conversions using the latest available exchange rate. Checkout currency remains USD.</p>
+<div class="book-scroll">
+<article class="book-option"><h4>THE TRADER'S MINDSET</h4><p>Master Your Mind. Master Your Money.</p><strong>$9.95 USD</strong><div class="zar-price" data-usd="9.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,1)">Buy Book 1 ➤</a></article>
+<article class="book-option"><h4>THE MARKET MASTERY BLUEPRINT</h4><p>Build Your Strategy. Trade With Precision.</p><strong>$14.95 USD</strong><div class="zar-price" data-usd="14.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,2)">Buy Book 2 ➤</a></article>
+<article class="book-option"><h4>PROTECT THE CAPITAL</h4><p>The Wealth Preservation Code.</p><strong>$19.95 USD</strong><div class="zar-price" data-usd="19.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,3)">Buy Book 3 ➤</a></article>
+<article class="book-option"><h4>THE PROFESSIONAL TRADER</h4><p>From Random Trades to Repeatable Results.</p><strong>$24.95 USD</strong><div class="zar-price" data-usd="24.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,4)">Buy Book 4 ➤</a></article>
+<article class="book-option"><h4>THE WEALTH BUILDER'S CODE</h4><p>Think Bigger. Trade Smarter. Build Your Empire.</p><strong>$29.95 USD</strong><div class="zar-price" data-usd="29.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,5)">Buy Book 5 ➤</a></article>
+</div>
+<p class="note">Secure payment and purchase verification will be connected before paid downloads are activated.</p>
+</div>
+
+<div class="card">
+<h3>Free Books</h3>
+<p>Download free books to start learning.</p>
+<div class="book-scroll">
+<article class="book-option"><h4>FREE BOOK 1</h4><p>Available to everyone.</p><a class="btn" id="freebook1" href="#" onclick="freeBookComingSoon(event)">Download Free Book 1 ➤</a></article>
+<article class="book-option locked"><h4>🔒 FREE BOOK 2</h4><p>Unlock by purchasing Paid Book 2.</p><a class="btn" href="#" onclick="lockedBook(event,2)">🔒 Locked</a></article>
+<article class="book-option locked"><h4>🔒 FREE BOOK 3</h4><p>Unlock by purchasing Paid Book 3.</p><a class="btn" href="#" onclick="lockedBook(event,3)">🔒 Locked</a></article>
+<article class="book-option locked"><h4>🔒 FREE BOOK 4</h4><p>Unlock by purchasing Paid Book 4.</p><a class="btn" href="#" onclick="lockedBook(event,4)">🔒 Locked</a></article>
+<article class="book-option locked"><h4>🔒 FREE BOOK 5</h4><p>Unlock by purchasing Paid Book 5.</p><a class="btn" href="#" onclick="lockedBook(event,5)">🔒 Locked</a></article>
+</div>
+<p class="note">Free Book 1's download link and secure paid-book unlock verification still need to be connected. The locks shown here are display-only until purchase verification is installed.</p>
+</div>
 </section>
 
-<section class="panel box" id="p-zm"><button class="x" onclick="closeP()">Close ✕</button>
-<h2 class="goldtxt">Zalemart</h2>
-<p>Explore recommended products, useful gadgets and online shopping opportunities. Product availability and seller terms may vary.</p>
-<a class="btn" href="https://www.zalemart.co.za/" target="_blank" rel="noopener noreferrer">Visit Zalemart ➤</a>
+<section class="panel box" id="p-zm">
+<button class="x" onclick="closeP()">Close ✕</button>
+<h2 class="goldtxt">Wealth Empire Shopping</h2>
+<p>Shop Earn Enjoy. Explore our selected online shopping destinations.</p>
+<div class="shop-grid">
+<a class="btn" href="https://www.zalemart.co.za/" target="_blank" rel="noopener noreferrer">Zalemart ➤</a>
+<a class="btn" href="https://www.temu.com/za" target="_blank" rel="noopener noreferrer">Temu ➤</a>
+<a class="btn" href="https://www.takealot.com/" target="_blank" rel="noopener noreferrer">Takealot ➤</a>
+<a class="btn" href="https://za.shein.com/" target="_blank" rel="noopener noreferrer">SHEIN ➤</a>
+<a class="btn" href="https://www.amazon.co.za/" target="_blank" rel="noopener noreferrer">Amazon ➤</a>
+<a class="btn" href="https://kdp.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon KDP ➤</a>
+<a class="btn" href="https://www.bobshop.co.za/" target="_blank" rel="noopener noreferrer">Bob Shop ➤</a>
+<a class="btn" href="https://www.makro.co.za/" target="_blank" rel="noopener noreferrer">Makro ➤</a>
+<a class="btn" href="https://bash.com/" target="_blank" rel="noopener noreferrer">Bash ➤</a>
+</div>
 </section>
 
-<section class="panel box" id="p-digital"><button class="x" onclick="closeP()">Close ✕</button>
+<section class="panel box" id="p-digital">
+<button class="x" onclick="closeP()">Close ✕</button>
 <h2 class="goldtxt">Digital Business 💻</h2>
 <p>Work online and earn more. Explore online entrepreneurship, digital products and new income ideas. More digital business content is coming soon.</p>
+<span class="tg">Coming Soon</span>
 </section>
 
-<section class="panel box" id="p-ai"><button class="x" onclick="closeP()">Close ✕</button>
+<section class="panel box" id="p-ai">
+<button class="x" onclick="closeP()">Close ✕</button>
 <h2 class="goldtxt">AI Tools 🤖</h2>
 <p>Useful AI platforms for creating content, building a business and saving time. Tool features, pricing and free limits change, so check each official site.</p>
 <div class="cards c3" id="aigrid"></div>
 <p class="note" id="aidisc">Some links may become affiliate links in future; if so, they will be clearly marked.</p>
 </section>
 
-<section class="panel box" id="p-wealth"><button class="x" onclick="closeP()">Close ✕</button>
+<section class="panel box" id="p-wealth">
+<button class="x" onclick="closeP()">Close ✕</button>
 <h2 class="goldtxt">Wealth Building</h2>
 <p>Learn skills, grow income streams and keep moving toward your goals.</p>
-<details><summary>💱 Currency converter</summary>
-<div class="row" style="margin-top:8px"><div><label for="amt">Amount</label><input id="amt" type="number" value="1"></div><div><label for="from">From</label><select id="from"></select></div></div>
-<label for="to">To</label><select id="to"></select>
-<button type="button" class="btn sm" onclick="conv()">Convert</button><div class="out" id="cout">Loading live rates…</div>
-</details>
-<details><summary>❓ FAQ</summary>
-<p><b>Is the education suitable for beginners?</b> It is designed to explain trading step by step. Learn risk management before trading with real money.</p>
-<p><b>Do you guarantee profits?</b> No. Trading Forex and CFDs carries substantial risk and you can lose money.</p>
-</details>
+<div class="cards">
+<article class="card"><h3>Mind My Money by Liberty</h3><p>Free money education and learning resources.</p><a class="btn sm" href="https://mindmymoney.co.za/" target="_blank" rel="noopener noreferrer">Visit Course ➤</a></article>
+<article class="card"><h3>Truth About Money by 1Life</h3><p>Learn about personal finance and money matters.</p><a class="btn sm" href="https://www.1life.co.za/truth-about-money/" target="_blank" rel="noopener noreferrer">Visit Course ➤</a></article>
+<article class="card"><h3>MoneyUp Academy by Capitec</h3><p>Explore free financial learning resources.</p><a class="btn sm" href="https://www.capitecbank.co.za/link/7622b4bdd05f4f27becad6def9f472f8.aspx/" target="_blank" rel="noopener noreferrer">Visit Course ➤</a></article>
+<article class="card"><h3>Fido Academy</h3><p>Explore financial education and learning resources.</p><a class="btn sm" href="https://academy.fido.money/" target="_blank" rel="noopener noreferrer">Visit Course ➤</a></article>
+</div>
 </section>
 
-<section class="panel box" id="p-vision"><button class="x" onclick="closeP()">Close ✕</button>
+<section class="panel box" id="p-vision">
+<button class="x" onclick="closeP()">Close ✕</button>
 <h2 class="goldtxt">Our Vision</h2>
 <p>NR Wealth Empire is a South African brand founded by Reuben Nariansamy and associated with NawtyRomeoFX. Our mission is to make learning, personal growth, trading education and online income opportunities more accessible. <b>Dream Big. Work Smart. Build Wealth.</b></p>
 <p>Everything here is educational and informational, not personalised financial advice or a promise of income.</p>
 </section>
 
-<section class="panel box" id="p-contact"><button class="x" onclick="closeP()">Close ✕</button>
+<section class="panel box" id="p-contact">
+<button class="x" onclick="closeP()">Close ✕</button>
 <h2 class="goldtxt">Contact</h2>
 <p>Message us on YouTube or TikTok.</p>
 <a class="btn sm" href="https://www.youtube.com/@NawtyRomeoFX" target="_blank" rel="noopener noreferrer">YouTube</a>
@@ -226,12 +347,16 @@ footer img{width:60px;margin-bottom:6px}footer .crown{display:block;font-size:44
 
 <h2 class="sect" id="markets"><span class="goldtxt">Live Markets</span></h2>
 <div class="mgrid">
-<div class="mt" data-s="OANDA:XAUUSD"><h3>GOLD</h3><small>XAUUSD</small><div class="px">…</div><div class="sig">Loading</div></div>
-<div class="mt" data-s="OANDA:US30USD"><h3>US30</h3><small>Dow Jones</small><div class="px">…</div><div class="sig">Loading</div></div>
-<div class="mt" data-s="OANDA:NAS100USD"><h3>NAS100</h3><small>US Tech 100</small><div class="px">…</div><div class="sig">Loading</div></div>
-<div class="mt" data-s="BINANCE:BTCUSDT"><h3>BTC</h3><small>Bitcoin</small><div class="px">…</div><div class="sig">Loading</div></div>
+<div class="mt" data-s="OANDA:XAUUSD" data-fallbacks="FOREXCOM:XAUUSD|FX_IDC:XAUUSD"><h3>GOLD</h3><small>XAUUSD</small><div class="px">…</div><div class="sig">Loading</div></div>
+<div class="mt" data-s="OANDA:US30USD" data-fallbacks="PEPPERSTONE:US30|CAPITALCOM:US30"><h3>US30</h3><small>Dow Jones</small><div class="px">…</div><div class="sig">Loading</div></div>
+<div class="mt" data-s="OANDA:NAS100USD" data-fallbacks="PEPPERSTONE:NAS100|CAPITALCOM:US100|FOREXCOM:NAS100"><h3>NAS100</h3><small>US Tech 100</small><div class="px">…</div><div class="sig">Loading</div></div>
+<div class="mt" data-s="BINANCE:BTCUSDT" data-fallbacks="COINBASE:BTCUSD"><h3>BTC</h3><small>Bitcoin</small><div class="px">…</div><div class="sig">Loading</div></div>
+<div class="mt" data-s="OANDA:EURUSD" data-fallbacks="FX_IDC:EURUSD"><h3>EUR/USD</h3><small>Euro / US Dollar</small><div class="px">…</div><div class="sig">Loading</div></div>
+<div class="mt" data-s="OANDA:GBPUSD" data-fallbacks="FX_IDC:GBPUSD"><h3>GBP/USD</h3><small>Pound / US Dollar</small><div class="px">…</div><div class="sig">Loading</div></div>
+<div class="mt" data-s="OANDA:USDJPY" data-fallbacks="FX_IDC:USDJPY"><h3>USD/JPY</h3><small>US Dollar / Yen</small><div class="px">…</div><div class="sig">Loading</div></div>
+<div class="mt" data-s="OANDA:AUDUSD" data-fallbacks="FX_IDC:AUDUSD"><h3>AUD/USD</h3><small>Aussie / US Dollar</small><div class="px">…</div><div class="sig">Loading</div></div>
 </div>
-<p class="note" style="text-align:center">Signals are based on 1-hour moving averages and indicators, updated every minute. Education only, not financial advice.</p>
+<p class="note" style="text-align:center">Signals are based on 1-hour moving averages and indicators, updated every minute where data is available. Education only, not financial advice. Market data availability depends on the selected data provider.</p>
 
 <div class="box news">
 <div class="tabs"><button type="button" class="on" data-t="news">📰 Market News</button><button type="button" data-t="cal">📅 Calendar</button></div>
@@ -245,10 +370,52 @@ footer img{width:60px;margin-bottom:6px}footer .crown{display:block;font-size:44
 <a class="btn" href="https://www.youtube.com/@NawtyRomeoFX" target="_blank" rel="noopener noreferrer">▶ SUBSCRIBE ON YOUTUBE</a>
 <a class="btn" href="https://www.tiktok.com/@nawtyromeofx" target="_blank" rel="noopener noreferrer">♪ FOLLOW ON TIKTOK</a>
 </div>
-<div class="card tips"><h3>Free tips by email</h3><p>Get new lessons and trading tips.</p><a class="btn sm" id="signup" href="#">Sign up free ➤</a></div>
+
+<div class="card tips">
+<h3>Free tips by email</h3>
+<p>Get new lessons and trading tips.</p>
+<form class="email-form" onsubmit="emailComingSoon(event)">
+<label for="signup-email">Your email address</label>
+<input type="email" id="signup-email" placeholder="Enter your email address" required>
+<button class="btn sm" type="submit">Sign Up Free ➤</button>
+</form>
+<p class="note">Email subscriptions will be activated when the mailing-list service is connected.</p>
+</div>
 </div>
 
-<div class="cta"><p>LEARN • TRADE • INVEST • ACHIEVE</p><h2 class="goldtxt">BUILD YOUR FINANCIAL EMPIRE</h2><small>FREEDOM IS POSSIBLE</small></div>
+<section class="box" id="faq-home" style="margin-top:14px">
+<h2 class="goldtxt" style="font:800 22px var(--head);margin-bottom:8px">Frequently Asked Questions</h2>
+<details><summary>Is the education suitable for beginners?</summary><p>It is designed to explain trading step by step. Learn risk management before trading with real money.</p></details>
+<details><summary>Do you guarantee profits?</summary><p>No. Trading Forex and CFDs carries substantial risk and you can lose money.</p></details>
+</section>
+
+<div class="cta">
+<p>LEARN • TRADE • INVEST • ACHIEVE</p>
+<h2 class="goldtxt">BUILD YOUR FINANCIAL EMPIRE</h2>
+<small>FREEDOM IS POSSIBLE</small>
+</div>
+
+<section class="box" id="reviews" style="margin-top:14px">
+<h2 class="goldtxt" style="font:800 22px var(--head);text-align:center">Customer Reviews</h2>
+<p style="text-align:center">Share your experience with NR Wealth Empire.</p>
+<form class="review-form" onsubmit="reviewComingSoon(event)">
+<label>Your rating</label>
+<div class="review-stars" aria-label="Choose a star rating">
+<button type="button" data-star="1" aria-label="1 star">★</button>
+<button type="button" data-star="2" aria-label="2 stars">★</button>
+<button type="button" data-star="3" aria-label="3 stars">★</button>
+<button type="button" data-star="4" aria-label="4 stars">★</button>
+<button type="button" data-star="5" aria-label="5 stars">★</button>
+</div>
+<input type="hidden" id="review-rating" value="">
+<label for="review-name">Your name</label>
+<input id="review-name" type="text" maxlength="80" placeholder="Enter your name" required>
+<label for="review-message">Your feedback</label>
+<textarea id="review-message" maxlength="1000" placeholder="Write your review here..." required></textarea>
+<button class="btn" type="submit">Submit Review ➤</button>
+<div class="review-note">Reviews will be stored securely and checked by the website owner before they appear publicly. Review submission is not active until a secure review database and moderation system are connected.</div>
+</form>
+</section>
 </div>
 
 <footer>
@@ -256,96 +423,455 @@ footer img{width:60px;margin-bottom:6px}footer .crown{display:block;font-size:44
 <div class="trust"><span>🛡 Secure &amp; Trusted</span><span>🤝 Community Driven</span><span>🏆 Achieve More</span><span>♾ Financial Freedom</span></div>
 <p>Trading involves risk. You can lose some or all of your money. Content on this website is for education only and is not financial advice. External links may earn us a commission at no extra cost to you, where applicable.</p>
 <p>Dream Big. Work Smart. Build Wealth. © 2026 NR Wealth Empire. All Rights Reserved.</p>
+
+<details class="ad-menu">
+<summary>Advertise Your Business Here</summary>
+<div class="ad-content">
+<h3>Advertise Your Business</h3>
+<p>Promote your business, product or service to the NR Wealth Empire community.</p>
+<h3>Advertising Packages</h3>
+<p>Advertising options and package details will be published here soon.</p>
+<h3>Enquire Now</h3>
+<p>Our advertising enquiry form and contact arrangements are coming soon.</p>
+<span class="tg">Coming Soon</span>
+</div>
+</details>
 </footer>
 
 <script>
-// ===== PUT YOUR OWN LINKS HERE =====
+  // ===== YOUR LINKS: ADD SECURE PAYMENT / DOWNLOAD / EMAIL LINKS WHEN READY =====
 var LINKS={book:"",freebooks:"",signup:""};
-var BOOK_USD=9.95;
-// Paste affiliate links between the quotes when approved. Empty = normal website link.
 var AFF={pixverse:"",easypeasy:"",magicai:"",writesonic:"",apify:""};
-// ====================================
+
+// ===== AI TOOLS: APOFY MOVED TO THE TOP AS REQUESTED =====
 var AI=[
+{k:"apify",i:"⚙️",n:"Apify",d:"Web data collection and workflow automation. Follow site rules and privacy laws.",t:"Automation & Data",u:"https://apify.com/"},
 {k:"pixverse",i:"🎬",n:"PixVerse",d:"Turn text prompts or images into AI video clips for TikTok, Reels and Shorts.",t:"AI Video",u:"https://pixverse.ai/"},
 {k:"easypeasy",i:"✍️",n:"Easy-Peasy.AI",d:"AI writing and content tools to draft copy, brainstorm ideas and create images.",t:"Writing & Content",u:"https://easy-peasy.ai/"},
 {k:"magicai",i:"✨",n:"Magic AI",d:"AI creative assistance for generating content and digital tasks. Check the site for current features.",t:"Creative AI",u:"https://magicai.co/"},
-{k:"writesonic",i:"📝",n:"Writesonic",d:"AI writing for article drafts, website copy and product descriptions.",t:"AI Writing",u:"https://writesonic.com/"},
-{k:"apify",i:"⚙️",n:"Apify",d:"Web data collection and workflow automation. Follow site rules and privacy laws.",t:"Automation & Data",u:"https://apify.com/"}];
-var anyAff=false,g=document.getElementById("aigrid");
-AI.forEach(function(a){var aff=AFF[a.k],url=aff||a.u;if(aff)anyAff=true;
-g.insertAdjacentHTML("beforeend",'<article class="card"><div style="font-size:26px">'+a.i+'</div><h3>'+a.n+'</h3><span class="tg">'+a.t+'</span>'+(aff?'<span class="tg">Affiliate link</span>':'')+'<p>'+a.d+'</p><a class="btn sm" href="'+url+'" target="_blank" rel="noopener noreferrer'+(aff?' sponsored':'')+'">Explore '+a.n+' ➤</a></article>')});
-if(anyAff)document.getElementById("aidisc").innerHTML="<b>Affiliate disclosure:</b> links marked “Affiliate link” may earn NR Wealth Empire a commission if you sign up, at no extra cost to you.";
+{k:"writesonic",i:"📝",n:"Writesonic",d:"AI writing for article drafts, website copy and product descriptions.",t:"AI Writing",u:"https://writesonic.com/"}
+];
 
-function link(id,u){var e=document.getElementById(id);if(u){e.href=u;e.target="_blank";e.rel="noopener noreferrer"}else{e.onclick=function(x){x.preventDefault();alert("Link coming soon")}}}
-link("buybook",LINKS.book);link("freebooks",LINKS.freebooks);link("signup",LINKS.signup);
+var anyAff=false;
+var aigrid=document.getElementById("aigrid");
+
+AI.forEach(function(a){
+ var aff=AFF[a.k],url=aff||a.u;
+ if(aff)anyAff=true;
+ aigrid.insertAdjacentHTML("beforeend",
+ '<article class="card"><div style="font-size:26px">'+a.i+'</div><h3>'+a.n+'</h3><span class="tg">'+a.t+'</span>'+
+ (aff?'<span class="tg">Affiliate link</span>':'')+
+ '<p>'+a.d+'</p><a class="btn sm" href="'+url+'" target="_blank" rel="noopener noreferrer'+(aff?' sponsored':'')+'">Explore '+a.n+' ➤</a></article>');
+});
+if(anyAff){
+ document.getElementById("aidisc").innerHTML="<b>Affiliate disclosure:</b> links marked “Affiliate link” may earn NR Wealth Empire a commission if you sign up, at no extra cost to you.";
+}
+
+// ===== PLACEHOLDER LINK HANDLING =====
+function link(id,url){
+ var el=document.getElementById(id);
+ if(!el)return;
+ if(url){
+  el.href=url;
+  el.target="_blank";
+  el.rel="noopener noreferrer";
+ }else{
+  el.onclick=function(e){
+   e.preventDefault();
+   alert("This link will be activated when the secure destination is connected.");
+  };
+ }
+}
+link("buybook",LINKS.book);
+link("freebooks",LINKS.freebooks);
+link("signup",LINKS.signup);
+
+// ===== BOOK BUTTONS / ACCESS NOTICE =====
+function bookComingSoon(e,number){
+ e.preventDefault();
+ alert("Paid Book "+number+" checkout is not active yet. Secure payment verification must be connected before purchases and downloads can be enabled.");
+}
+function freeBookComingSoon(e){
+ e.preventDefault();
+ if(LINKS.freebooks){
+  window.open(LINKS.freebooks,"_blank","noopener");
+ }else{
+  alert("Free Book 1 download link still needs to be added.");
+ }
+}
+function lockedBook(e,number){
+ e.preventDefault();
+ alert("Free Book "+number+" is locked. It will become available after the matching paid book has been purchased and securely verified.");
+}
+
+// ===== EMAIL AND CUSTOMER REVIEW PLACEHOLDERS =====
+function emailComingSoon(e){
+ e.preventDefault();
+ alert("Thank you for your interest. Email sign-up will be activated when the mailing-list service is connected. Your details have not been submitted or stored.");
+}
+function reviewComingSoon(e){
+ e.preventDefault();
+ var rating=document.getElementById("review-rating").value;
+ if(!rating){
+  alert("Please choose a star rating first.");
+  return;
+ }
+ alert("Thank you for preparing your review. Secure review submission and owner moderation must be connected before reviews can be stored or published. Your review has not been submitted.");
+}
+
+// Star rating interaction
+document.querySelectorAll(".review-stars button").forEach(function(button){
+ button.addEventListener("click",function(){
+  var chosen=Number(button.dataset.star);
+  document.getElementById("review-rating").value=chosen;
+  document.querySelectorAll(".review-stars button").forEach(function(star){
+   star.classList.toggle("selected",Number(star.dataset.star)<=chosen);
+  });
+ });
+});
 
 // ===== LOGO / IMAGE FALLBACKS =====
-function chain(img){var list=img.dataset.srcs.split("|"),i=0;
-function fail(){if(img.dataset.fb=="crown"){var s=document.createElement("span");s.className="crown";s.textContent="♛";img.replaceWith(s)}else img.remove()}
-function next(){i++;if(i<list.length){img.src=list[i]}else{img.onerror=null;fail()}}
-img.onerror=next;
-if(img.complete&&img.naturalWidth===0)next()}
+function chain(img){
+ var list=(img.dataset.srcs||"").split("|"),i=0;
+ function fail(){
+  if(img.dataset.fb=="crown"){
+   var span=document.createElement("span");
+   span.className="crown";
+   span.textContent="♛";
+   img.replaceWith(span);
+  }else{
+   img.remove();
+  }
+ }
+ function next(){
+  i++;
+  if(i<list.length){
+   img.src=list[i];
+  }else{
+   img.onerror=null;
+   fail();
+  }
+ }
+ img.onerror=next;
+ if(img.complete&&img.naturalWidth===0)next();
+}
 document.querySelectorAll("img[data-srcs]").forEach(chain);
 
-function openP(id){var el=document.getElementById(id),wasOn=el.classList.contains("on");
-document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
-document.querySelectorAll(".tile").forEach(function(t){t.classList.remove("on")});
-if(!wasOn){el.classList.add("on");document.querySelectorAll(".tile").forEach(function(t){if(t.dataset.p==id)t.classList.add("on")});document.getElementById("panels").scrollIntoView({behavior:"smooth",block:"start"})}}
-function closeP(){document.querySelectorAll(".panel,.tile").forEach(function(p){p.classList.remove("on")})}
-document.querySelectorAll(".tile").forEach(function(t){t.onclick=function(){openP(t.dataset.p)}});
+// ===== BUSINESS EMPIRE PANELS =====
+function openP(id){
+ var el=document.getElementById(id);
+ if(!el)return;
+ var wasOn=el.classList.contains("on");
+ document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
+ document.querySelectorAll(".tile").forEach(function(t){t.classList.remove("on")});
+ if(!wasOn){
+  el.classList.add("on");
+  document.querySelectorAll(".tile").forEach(function(t){
+   if(t.dataset.p==id)t.classList.add("on");
+  });
+  document.getElementById("panels").scrollIntoView({behavior:"smooth",block:"start"});
+ }
+}
+function closeP(){
+ document.querySelectorAll(".panel,.tile").forEach(function(p){p.classList.remove("on")});
+}
+document.querySelectorAll(".tile").forEach(function(tile){
+ tile.onclick=function(){openP(tile.dataset.p)};
+});
 
-function tv(el,src,cfg){var w=document.createElement("div");w.className="tradingview-widget-container";var s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/"+src;s.async=true;s.text=JSON.stringify(cfg);w.appendChild(s);el.appendChild(w)}
-tv(document.getElementById("tape"),"embed-widget-ticker-tape.js",{symbols:[{proName:"OANDA:XAUUSD",title:"Gold"},{proName:"OANDA:US30USD",title:"US30"},{proName:"OANDA:NAS100USD",title:"NAS100"},{proName:"BINANCE:BTCUSDT",title:"Bitcoin"},{proName:"FX_IDC:USDZAR",title:"USD/ZAR"}],colorTheme:"dark",isTransparent:true,displayMode:"adaptive",locale:"en"});
+// ===== TRADINGVIEW WIDGET HELPER =====
+function tv(el,src,cfg){
+ var widget=document.createElement("div");
+ widget.className="tradingview-widget-container";
+ var script=document.createElement("script");
+ script.src="https://s3.tradingview.com/external-embedding/"+src;
+ script.async=true;
+ script.text=JSON.stringify(cfg);
+ widget.appendChild(script);
+ el.appendChild(widget);
+}
 
-// ===== MARKET NEWS & CALENDAR TABS =====
+// Ticker tape
+tv(document.getElementById("tape"),"embed-widget-ticker-tape.js",{
+ symbols:[
+  {proName:"OANDA:XAUUSD",title:"Gold"},
+  {proName:"OANDA:US30USD",title:"US30"},
+  {proName:"OANDA:NAS100USD",title:"NAS100"},
+  {proName:"BINANCE:BTCUSDT",title:"Bitcoin"},
+  {proName:"FX_IDC:USDZAR",title:"USD/ZAR"},
+  {proName:"OANDA:EURUSD",title:"EUR/USD"},
+  {proName:"OANDA:GBPUSD",title:"GBP/USD"},
+  {proName:"OANDA:USDJPY",title:"USD/JPY"},
+  {proName:"OANDA:AUDUSD",title:"AUD/USD"}
+ ],
+ colorTheme:"dark",
+ isTransparent:true,
+ displayMode:"adaptive",
+ locale:"en"
+});
+
+// ===== MARKET NEWS AND ECONOMIC CALENDAR =====
 var loaded={};
-function loadPane(n){if(loaded[n])return;loaded[n]=true;
-if(n=="news")tv(document.getElementById("pane-news"),"embed-widget-timeline.js",{feedMode:"market",market:"forex",colorTheme:"dark",isTransparent:true,displayMode:"regular",width:"100%",height:400,locale:"en"});
-else tv(document.getElementById("pane-cal"),"embed-widget-events.js",{colorTheme:"dark",isTransparent:true,width:"100%",height:400,locale:"en",importanceFilter:"-1,0,1",countryFilter:"us,eu,gb,za",currencyFilter:"USD,EUR,GBP,ZAR"})}
-document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){
-document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x==b)});
-document.getElementById("pane-news").classList.toggle("on",b.dataset.t=="news");
-document.getElementById("pane-cal").classList.toggle("on",b.dataset.t=="cal");
-loadPane(b.dataset.t)}});
+function loadPane(name){
+ if(loaded[name])return;
+ loaded[name]=true;
+ if(name=="news"){
+  tv(document.getElementById("pane-news"),"embed-widget-timeline.js",{
+   feedMode:"market",market:"forex",colorTheme:"dark",isTransparent:true,
+   displayMode:"regular",width:"100%",height:320,locale:"en"
+  });
+ }else{
+  tv(document.getElementById("pane-cal"),"embed-widget-events.js",{
+   colorTheme:"dark",isTransparent:true,width:"100%",height:320,locale:"en",
+   importanceFilter:"-1,0,1",countryFilter:"us,eu,gb,za",
+   currencyFilter:"USD,EUR,GBP,ZAR"
+  });
+ }
+}
+document.querySelectorAll(".tabs button").forEach(function(button){
+ button.onclick=function(){
+  document.querySelectorAll(".tabs button").forEach(function(other){
+   other.classList.toggle("on",other==button);
+  });
+  document.getElementById("pane-news").classList.toggle("on",button.dataset.t=="news");
+  document.getElementById("pane-cal").classList.toggle("on",button.dataset.t=="cal");
+  loadPane(button.dataset.t);
+ };
+});
 loadPane("news");
 
-// ===== LIVE MARKET TILES (price + signal) =====
+// ===== LIVE MARKET TILES: PRICE + 1-HOUR SIGNAL =====
 var MA=["EMA10","EMA20","EMA30","EMA50","EMA100","EMA200","SMA10","SMA20","SMA30","SMA50","SMA100","SMA200"];
 var OS=["RSI","Stoch.K","CCI20","AO","Mom","MACD.macd","MACD.signal","W.R"];
-var COLS=["close","change"].concat(MA.map(function(c){return c+"|60"}),OS.map(function(c){return c+"|60"}));
-var tiles=document.querySelectorAll(".mt");
-function calcSig(d){var p=d[0],b=0,s=0,n=0;
-d.slice(2,14).forEach(function(m){if(m==null)return;p>m?b++:p<m?s++:n++});
-var o=d.slice(14);
-function v(c,bu,se){if(c==null)return;bu?b++:se?s++:n++}
-v(o[0],o[0]<30,o[0]>70);v(o[1],o[1]<20,o[1]>80);v(o[2],o[2]<-100,o[2]>100);v(o[3],o[3]>0,o[3]<0);v(o[4],o[4]>0,o[4]<0);v(o[5],o[5]>o[6],o[5]<o[6]);v(o[7],o[7]<-80,o[7]>-20);
-var t=b+s+n||1,sc=(b-s)/t;
-return sc>0.15?"buy":sc<-0.15?"sell":"neutral"}
-function unavailable(){tiles.forEach(function(t){if(!t.dataset.ok){t.querySelector(".px").textContent="—";var sg=t.querySelector(".sig");sg.textContent="Unavailable";sg.className="sig"}})}
-function load(){
-fetch("https://scanner.tradingview.com/global/scan",{method:"POST",body:JSON.stringify({symbols:{tickers:Array.prototype.map.call(tiles,function(t){return t.dataset.s})},columns:COLS})})
-.then(function(r){return r.json()}).then(function(j){if(!j.data||!j.data.length)throw 0;
-j.data.forEach(function(row){var t=document.querySelector('.mt[data-s="'+row.s+'"]');if(!t||row.d[0]==null)return;
-var lab=calcSig(row.d),px=row.d[0],dec=px>=10000?0:2;
-t.dataset.ok="1";
-t.querySelector(".px").textContent=px.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
-var sg=t.querySelector(".sig");sg.textContent=lab=="buy"?"Buy":lab=="sell"?"Sell":"Neutral";sg.className="sig "+lab});
-unavailable()}).catch(unavailable)}
-load();setInterval(load,60000);
+var COLS=["close","change"].concat(
+ MA.map(function(column){return column+"|60";}),
+ OS.map(function(column){return column+"|60";})
+);
+var marketTiles=Array.prototype.slice.call(document.querySelectorAll(".mt"));
 
-// ===== CURRENCY, CALCULATOR, CONVERTER =====
-var cur="USD",rates={USD:1,ZAR:18};
-function setCur(c){var old=cur;cur=c;
-document.querySelectorAll(".cs").forEach(function(e){e.textContent=c});
-document.querySelectorAll(".cur button").forEach(function(b){b.classList.toggle("on",b.dataset.c==c)});
-document.getElementById("price").textContent=(c=="ZAR"?"R":"$")+(BOOK_USD*(rates[c]||1)).toFixed(2)+" "+c;
-if(old!=c){var bv=+bal.value;if(bv)bal.value=Math.round(bv/(rates[old]||1)*(rates[c]||1)*100)/100;rout.textContent="Enter your numbers."}}
-document.querySelectorAll(".cur button").forEach(function(b){b.onclick=function(){setCur(b.dataset.c)}});
-function calc(){var b=+bal.value,r=+rp.value,s=+sl.value;
-if(!b||!r||!s){rout.textContent="Fill in all fields.";return}
-var sym=cur=="ZAR"?"R":"$",rate=rates[cur]||1,k=b*r/100,kUSD=k/rate;
-rout.textContent="Risk per trade: "+sym+k.toFixed(2)+(cur=="ZAR"?" (about $"+kUSD.toFixed(2)+")":"")+" · Position size: "+(kUSD/s).toFixed(3)+" units per 1.00 price move"}
-function conv(){var a=+amt.value,f=from.value,t=to.value;if(rates[f]&&rates[t])cout.textContent=a+" "+f+" = "+(a/rates[f]*rates[t]).toFixed(2)+" "+t}
-fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json()}).then(function(d){rates=d.rates;["USD","ZAR","EUR","GBP","JPY","AUD","CAD","CHF","NGN","KES","BWP"].forEach(function(c){["from","to"].forEach(function(id){var o=document.createElement("option");o.value=o.text=c;document.getElementById(id).appendChild(o)})});from.value="USD";to.value="ZAR";conv();setCur(cur)}).catch(function(){cout.textContent="Live rates unavailable right now."});
-</script>
-</body></html>
+function calcSig(data){
+ var price=data[0],buy=0,sell=0,neutral=0;
+ data.slice(2,14).forEach(function(value){
+  if(value==null)return;
+  if(price>value)buy++;
+  else if(price<value)sell++;
+  else neutral++;
+ });
+ var o=data.slice(14);
+ function vote(value,buyCondition,sellCondition){
+  if(value==null)return;
+  if(buyCondition)buy++;
+  else if(sellCondition)sell++;
+  else neutral++;
+ }
+ vote(o[0],o[0]<30,o[0]>70);
+ vote(o[1],o[1]<20,o[1]>80);
+ vote(o[2],o[2]<-100,o[2]>100);
+ vote(o[3],o[3]>0,o[3]<0);
+ vote(o[4],o[4]>0,o[4]<0);
+ vote(o[5]!=null&&o[6]!=null?o[5]-o[6]:null,
+      o[5]>o[6],o[5]<o[6]);
+ vote(o[7],o[7]<-80,o[7]>-20);
+ var total=buy+sell+neutral||1;
+ var score=(buy-sell)/total;
+ return score>0.15?"buy":score<-0.15?"sell":"neutral";
+}
+
+function setUnavailable(tile){
+ tile.querySelector(".px").textContent="—";
+ var signal=tile.querySelector(".sig");
+ signal.textContent="Unavailable";
+ signal.className="sig";
+ tile.dataset.ok="";
+}
+
+function paintMarket(tile,row){
+ if(!row||!row.d||row.d[0]==null)return false;
+ var price=row.d[0];
+ var signalName=calcSig(row.d);
+ var decimals=price>=10000?0:price>=100?2:price>=1?4:6;
+ tile.dataset.ok="1";
+ tile.querySelector(".px").textContent=price.toLocaleString("en-US",{
+  minimumFractionDigits:decimals,
+  maximumFractionDigits:decimals
+ });
+ var signal=tile.querySelector(".sig");
+ signal.textContent=signalName=="buy"?"Buy":signalName=="sell"?"Sell":"Neutral";
+ signal.className="sig "+signalName;
+ return true;
+}
+
+function scannerRequest(symbols){
+ return fetch("https://scanner.tradingview.com/global/scan",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({
+   symbols:{tickers:symbols,query:{types:[]}},
+   columns:COLS
+  })
+ }).then(function(response){
+  if(!response.ok)throw new Error("Market data request failed");
+  return response.json();
+ });
+}
+
+function loadMarkets(){
+ marketTiles.forEach(function(tile){
+  tile.dataset.ok="";
+  tile.dataset.tried="";
+ });
+
+ var primarySymbols=marketTiles.map(function(tile){return tile.dataset.s});
+ scannerRequest(primarySymbols).then(function(result){
+  var returned={};
+  (result.data||[]).forEach(function(row){returned[row.s]=row});
+
+  var needsFallback=[];
+  marketTiles.forEach(function(tile){
+   var row=returned[tile.dataset.s];
+   if(!paintMarket(tile,row))needsFallback.push(tile);
+  });
+
+  // Retry symbols with alternate providers when a primary symbol has no data.
+  var tasks=needsFallback.map(function(tile){
+   var candidates=(tile.dataset.fallbacks||"").split("|").filter(Boolean);
+   return tryFallback(tile,candidates,0);
+  });
+  return Promise.all(tasks);
+ }).catch(function(){
+  marketTiles.forEach(function(tile){
+   if(!tile.dataset.ok){
+    var candidates=(tile.dataset.fallbacks||"").split("|").filter(Boolean);
+    tryFallback(tile,candidates,0);
+   }
+  });
+ });
+}
+
+function tryFallback(tile,candidates,index){
+ if(tile.dataset.ok)return Promise.resolve(true);
+ if(index>=candidates.length){
+  setUnavailable(tile);
+  return Promise.resolve(false);
+ }
+ return scannerRequest([candidates[index]]).then(function(result){
+  var row=(result.data||[]).find(function(item){return item.s==candidates[index]});
+  if(paintMarket(tile,row))return true;
+  return tryFallback(tile,candidates,index+1);
+ }).catch(function(){
+  return tryFallback(tile,candidates,index+1);
+ });
+}
+
+loadMarkets();
+setInterval(loadMarkets,60000);
+
+// ===== CURRENCY RATES, BOOK PRICE CONVERSIONS AND CALCULATOR =====
+var cur="USD";
+var rates={USD:1,ZAR:18};
+var currencyList=["USD","ZAR","EUR","GBP","JPY","AUD","CAD","CHF","NGN","KES","BWP"];
+
+function updateBookZar(){
+ document.querySelectorAll(".zar-price").forEach(function(el){
+  var usd=Number(el.dataset.usd);
+  if(rates.ZAR){
+   el.textContent="Approx. R"+(usd*rates.ZAR).toFixed(2);
+  }else{
+   el.textContent="ZAR conversion unavailable";
+  }
+ });
+}
+
+function setCur(currency){
+ var old=cur;
+ cur=currency;
+ document.querySelectorAll(".cs").forEach(function(el){el.textContent=currency});
+ document.querySelectorAll(".cur button").forEach(function(button){
+  button.classList.toggle("on",button.dataset.c==currency);
+ });
+ if(old!=currency){
+  var balance=document.getElementById("bal");
+  var balanceValue=Number(balance.value);
+  if(balanceValue){
+   balance.value=(balanceValue/(rates[old]||1)*(rates[currency]||1)).toFixed(2);
+  }
+  document.getElementById("rout").textContent="Enter your numbers.";
+ }
+}
+
+document.querySelectorAll(".cur button").forEach(function(button){
+ button.onclick=function(){setCur(button.dataset.c)};
+});
+
+function calc(){
+ var balance=Number(document.getElementById("bal").value);
+ var risk=Number(document.getElementById("rp").value);
+ var stop=Number(document.getElementById("sl").value);
+ var output=document.getElementById("rout");
+ if(!balance||!risk||!stop||risk<=0||stop<=0){
+  output.textContent="Fill in all fields using values greater than zero.";
+  return;
+ }
+ var currencyRate=rates[cur]||1;
+ var riskCash=balance*risk/100;
+ var riskUSD=riskCash/currencyRate;
+ var symbol=cur=="ZAR"?"R":"$";
+ output.textContent="Risk per trade: "+symbol+riskCash.toFixed(2)+
+  (cur=="ZAR"?" (about $"+riskUSD.toFixed(2)+")":"")+
+  " · Position size estimate: "+(riskUSD/stop).toFixed(3)+
+  " units per 1.00 price move. Check the instrument's contract size and tick value before trading.";
+}
+
+function conv(){
+ var amount=Number(document.getElementById("amt").value);
+ var from=document.getElementById("from").value;
+ var to=document.getElementById("to").value;
+ var output=document.getElementById("cout");
+ if(!Number.isFinite(amount)||!rates[from]||!rates[to]){
+  output.textContent="Enter an amount and select supported currencies.";
+  return;
+ }
+ output.textContent=amount.toLocaleString()+" "+from+" = "+
+  (amount/rates[from]*rates[to]).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+to;
+}
+
+function populateCurrencies(){
+ ["from","to"].forEach(function(id){
+  var select=document.getElementById(id);
+  select.innerHTML="";
+  currencyList.forEach(function(currency){
+   var option=document.createElement("option");
+   option.value=currency;
+   option.textContent=currency;
+   select.appendChild(option);
+  });
+ });
+ document.getElementById("from").value="USD";
+ document.getElementById("to").value="ZAR";
+}
+
+populateCurrencies();
+
+fetch("https://open.er-api.com/v6/latest/USD")
+.then(function(response){
+ if(!response.ok)throw new Error("Exchange rate request failed");
+ return response.json();
+})
+.then(function(data){
+ if(!data.rates)throw new Error("No exchange rates returned");
+ rates=data.rates;
+ rates.USD=1;
+ updateBookZar();
+ conv();
+})
+.catch(function(){
+ document.getElementById("cout").textContent="Live rates unavailable right now. Please try again later.";
+ document.querySelectorAll(".zar-price").forEach(function(el){
+  el.textContent="Live ZAR rate unavailable";
+ });
+});
+
+// ===== END OF WEBSITE SCRIPTS =====
+  </script>
+</body>
+</html>
