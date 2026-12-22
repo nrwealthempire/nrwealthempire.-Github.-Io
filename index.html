@@ -34,6 +34,8 @@ nav a:not(.nb):hover,nav a.act{background:linear-gradient(#f4c542,#b8861b);color
 .hero .bear{right:0;filter:drop-shadow(0 0 18px #ff2a2a)}
 .hero .in{position:relative;z-index:2;max-width:760px;margin:auto}
 .hero .logo{width:170px;max-width:46%;filter:drop-shadow(0 0 16px #f4c54299)}
+.hero .crown-img{display:block;width:88px;height:70px;object-fit:contain;margin:0 auto 5px;filter:drop-shadow(0 0 12px #f4c542bb)}
+@media(max-width:480px){.hero .crown-img{width:72px;height:58px}}
 .hero .crown{display:block;font-size:84px}
 .pill{display:inline-block;border:2px solid var(--gold);border-radius:99px;padding:3px 18px;font:italic 800 clamp(20px,5vw,32px) var(--head);background:#000c;color:var(--gold);margin:6px 0;text-shadow:0 0 12px #f4c54288}
 .hero h1{font:800 clamp(34px,9vw,64px)/1 var(--head);text-transform:uppercase;text-shadow:0 0 22px #22ff5588}
@@ -194,7 +196,7 @@ footer p{max-width:70ch;margin:4px auto}
 <img class="side bear" src="assets/bear.png" data-srcs="assets/bear.png|bear.png" data-fb="remove" alt="">
 <div class="in">
 <img class="logo" src="assets/nr-wealth-empire-logo.png" data-srcs="assets/nr-wealth-empire-logo.png|nr-wealth-empire-logo.png|assets/logo.png|logo.png" data-fb="crown" alt="NR Wealth Empire logo">
-<div class="pill">NawtyRomeoFX 🇿🇦</div>
+<img class="crown crown-img" src="assets/diamond-crown.svg" alt="Diamond crown"><div class="pill">NAWTY ROMEO FX 🇿🇦</div>
 <h1><span class="goldtxt">Wealth</span> <b>Empire</b></h1>
 <div class="tag3">DREAM BIG • WORK SMART • BUILD WEALTH</div>
 <div class="quote goldtxt">“Your Journey to Financial Freedom Starts Here!”</div>
@@ -535,9 +537,10 @@ function chain(img){
  var list=(img.dataset.srcs||"").split("|"),i=0;
  function fail(){
   if(img.dataset.fb=="crown"){
-   var span=document.createElement("span");
-   span.className="crown";
-   span.textContent="♛";
+   var span=document.createElement("img");
+   span.className="crown crown-img";
+   span.src="assets/diamond-crown.svg";
+   span.alt="Diamond crown";
    img.replaceWith(span);
   }else{
    img.remove();
