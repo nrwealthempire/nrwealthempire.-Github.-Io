@@ -196,7 +196,21 @@ footer p{max-width:70ch;margin:4px auto}
  .shop-grid{grid-template-columns:1fr 1fr}
  .book-option{flex-basis:175px}
 }
+
+/* Live chart repairs: responsive Gold and Binance panels */
+.market-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.chart-card{min-width:0;background:linear-gradient(145deg,#04140a,#020805);border:1px solid var(--gd);border-radius:14px;padding:12px;box-shadow:0 0 18px #22ff5522}
+.chart-card h3{font:800 18px var(--head);color:var(--gold);margin:0 0 5px}
+.chart-status{font-size:11px;color:#b8c4cd;min-height:18px;margin:3px 0 7px}
+.chart-frame{width:100%;height:320px;min-height:260px;overflow:hidden;border-radius:8px;background:#020805}
+.chart-frame .tradingview-widget-container,.chart-frame .tradingview-widget-container__widget{width:100%;height:100%}
+.chart-tools{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}
+.chart-tools button{background:#0a2a16;color:var(--gold);border:1px solid var(--gd);padding:5px 10px;border-radius:99px;font:800 11px var(--body);cursor:pointer}
+.chart-tools button.on{background:var(--gold);color:#1a1200}
+.chart-credit{font-size:10px;color:#9fb8a8;margin-top:6px}
+@media(max-width:700px){.market-charts{grid-template-columns:1fr}.chart-frame{height:300px}}
 </style>
+<script src="https://unpkg.com/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 
 <body>
@@ -376,6 +390,12 @@ footer p{max-width:70ch;margin:4px auto}
 <div class="mt" data-s="OANDA:GBPUSD" data-fallbacks="FX_IDC:GBPUSD"><div class="market-icon" aria-hidden="true">🇬🇧</div><h3>GBP/USD</h3><small>Pound / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
 <div class="mt" data-s="OANDA:USDJPY" data-fallbacks="FX_IDC:USDJPY"><div class="market-icon" aria-hidden="true">🇯🇵</div><h3>USD/JPY</h3><small>US Dollar / Yen</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
 <div class="mt" data-s="OANDA:AUDUSD" data-fallbacks="FX_IDC:AUDUSD"><div class="market-icon" aria-hidden="true">🇦🇺</div><h3>AUD/USD</h3><small>Aussie / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+</div>
+<div class="market-charts" aria-label="Live market charts">
+ <section class="chart-card"><h3>🥇 XAUUSD · GOLD</h3><p class="chart-status" id="gold-chart-status" role="status">Loading TradingView Gold chart…</p><div class="chart-frame" id="gold-tv-chart"></div><p class="chart-credit">TradingView chart · OANDA XAUUSD feed. Provider pricing may differ from your broker.</p></section>
+ <section class="chart-card"><h3>₿ BITCOIN · BINANCE BTC/USDT</h3><p class="chart-status" id="btc-chart-status" role="status">Connecting to Binance public market data…</p>
+ <div class="chart-tools" aria-label="Bitcoin chart interval"><button type="button" data-btc-interval="1m" class="on">1m</button><button type="button" data-btc-interval="5m">5m</button><button type="button" data-btc-interval="15m">15m</button><button type="button" data-btc-interval="1h">1h</button></div>
+ <div class="chart-frame" id="btc-binance-chart"></div><p class="chart-credit">Direct Binance public Spot market data · Charts by TradingView Lightweight Charts.</p></section>
 </div>
 <p class="note" style="text-align:center">Live prices and technical signals use 10-minute (M10) TradingView data where available. BUY/SELL are indicator-based signals, not guarantees. WAIT means no clear directional signal or data is unavailable. Education only, not financial advice.</p>
 
@@ -560,8 +580,11 @@ function chain(img){
  var list=(img.dataset.srcs||"").split("|"),i=0;
  function fail(){
   if(img.dataset.fb=="crown"){
-   img.remove();
-
+   var fallback=document.createElement("span");
+   fallback.className="crown";
+   fallback.textContent="♛";
+   img.replaceWith(fallback);
+  }else{
    img.remove();
   }
  }
@@ -745,37 +768,25 @@ function scannerRequest(symbols){
  });
 }
 
+var marketLoadInProgress=false;
 function loadMarkets(){
- marketTiles.forEach(function(tile){
-  tile.dataset.ok="";
-  tile.dataset.tried="";
- });
-
+ if(marketLoadInProgress)return;
+ marketLoadInProgress=true;
+ marketTiles.forEach(function(tile){tile.dataset.ok="";});
  var primarySymbols=marketTiles.map(function(tile){return tile.dataset.s});
  scannerRequest(primarySymbols).then(function(result){
   var returned={};
   (result.data||[]).forEach(function(row){returned[row.s]=row});
-
-  var needsFallback=[];
-  marketTiles.forEach(function(tile){
+  return Promise.all(marketTiles.map(function(tile){
    var row=returned[tile.dataset.s];
-   if(!paintMarket(tile,row))needsFallback.push(tile);
-  });
-
-  // Retry symbols with alternate providers when a primary symbol has no data.
-  var tasks=needsFallback.map(function(tile){
-   var candidates=(tile.dataset.fallbacks||"").split("|").filter(Boolean);
-   return tryFallback(tile,candidates,0);
-  });
-  return Promise.all(tasks);
+   if(paintMarket(tile,row))return Promise.resolve(true);
+   return tryFallback(tile,(tile.dataset.fallbacks||"").split("|").filter(Boolean),0);
+  }));
  }).catch(function(){
-  marketTiles.forEach(function(tile){
-   if(!tile.dataset.ok){
-    var candidates=(tile.dataset.fallbacks||"").split("|").filter(Boolean);
-    tryFallback(tile,candidates,0);
-   }
-  });
- });
+  return Promise.all(marketTiles.map(function(tile){
+   return tryFallback(tile,(tile.dataset.fallbacks||"").split("|").filter(Boolean),0);
+  }));
+ }).finally(function(){marketLoadInProgress=false;});
 }
 
 function tryFallback(tile,candidates,index){
@@ -900,6 +911,83 @@ fetch("https://open.er-api.com/v6/latest/USD")
   el.textContent="Live ZAR rate unavailable";
  });
 });
+
+
+/* ===== LIVE GOLD + DIRECT BINANCE BITCOIN CHARTS ===== */
+(function(){
+ var goldHost=document.getElementById("gold-tv-chart"),goldStatus=document.getElementById("gold-chart-status");
+ if(goldHost&&goldStatus){
+  try{
+   var widget=document.createElement("div"),script=document.createElement("script");
+   widget.className="tradingview-widget-container";
+   script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+   script.async=true;
+   script.text=JSON.stringify({autosize:true,symbol:"OANDA:XAUUSD",interval:"10",timezone:"Africa/Johannesburg",theme:"dark",style:"1",locale:"en",allow_symbol_change:false,calendar:false,hide_side_toolbar:false,withdateranges:true,details:false,hotlist:false,save_image:false,studies:[],support_host:"https://www.tradingview.com"});
+   widget.appendChild(script);goldHost.appendChild(widget);
+   goldStatus.textContent="TradingView Gold chart requested · M10 timeframe.";
+  }catch(error){goldStatus.textContent="Gold chart could not be started. Please refresh.";}
+ }
+ var host=document.getElementById("btc-binance-chart"),status=document.getElementById("btc-chart-status");
+ var tile=document.querySelector('.mt[data-s="BINANCE:BTCUSDT"]');
+ if(!host||!status)return;
+ if(!window.LightweightCharts||!window.LightweightCharts.CandlestickSeries){status.textContent="Bitcoin chart library did not load. Check your connection and refresh.";return;}
+ var interval="1m",chart=LightweightCharts.createChart(host,{width:host.clientWidth||600,height:320,layout:{background:{type:"solid",color:"#020805"},textColor:"#dce8df",attributionLogo:true},grid:{vertLines:{color:"#153321"},horzLines:{color:"#153321"}},rightPriceScale:{borderColor:"#42634c"},timeScale:{borderColor:"#42634c",timeVisible:true,secondsVisible:false},crosshair:{mode:LightweightCharts.CrosshairMode.Normal}});
+ var series=chart.addSeries(LightweightCharts.CandlestickSeries,{upColor:"#22c55e",downColor:"#ef4444",borderUpColor:"#22c55e",borderDownColor:"#ef4444",wickUpColor:"#22c55e",wickDownColor:"#ef4444"});
+ var socket=null,retryTimer=null,retryDelay=2000,failed=0,hostIndex=0;
+ var hosts=["wss://data-stream.binance.vision:443/stream","wss://stream.binance.com:9443/stream"];
+ if(window.ResizeObserver)new ResizeObserver(function(entries){if(entries[0]&&entries[0].contentRect.width>0)chart.applyOptions({width:entries[0].contentRect.width});}).observe(host);
+ else window.addEventListener("resize",function(){chart.applyOptions({width:host.clientWidth||600});});
+ function setStatus(s){status.textContent=s;}
+ function setTilePrice(price){
+  if(!tile)return;
+  var p=tile.querySelector(".px"),u=tile.querySelector(".updated");
+  if(p)p.textContent=Number(price).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(u)u.textContent="Binance live · "+new Date().toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ }
+ function stopSocket(){if(socket){socket.onopen=socket.onmessage=socket.onerror=socket.onclose=null;socket.close();socket=null;}}
+ function reconnect(){
+  if(retryTimer)clearTimeout(retryTimer);
+  var wait=Math.min(retryDelay,30000);
+  setStatus("Binance feed disconnected · reconnecting in "+Math.round(wait/1000)+"s…");
+  retryTimer=setTimeout(connect,wait);retryDelay=Math.min(retryDelay*2,30000);
+ }
+ function connect(){
+  stopSocket();
+  var streams="btcusdt@ticker/btcusdt@kline_"+interval;
+  try{socket=new WebSocket(hosts[hostIndex]+"?streams="+streams);}catch(e){failed++;reconnect();return;}
+  socket.onopen=function(){failed=0;retryDelay=2000;setStatus("Connected to Binance · BTC/USDT · "+interval+" candles · live updates.");};
+  socket.onmessage=function(event){
+   try{
+    var packet=JSON.parse(event.data),data=packet.data||packet;
+    if(data.s==="BTCUSDT"&&data.c&&!data.k){var p=Number(data.c);if(p>0)setTilePrice(p);}
+    if(data.e==="kline"&&data.k){
+     var k=data.k,c={time:Math.floor(Number(k.t)/1000),open:Number(k.o),high:Number(k.h),low:Number(k.l),close:Number(k.c)};
+     if(c.close>0){series.update(c);setTilePrice(c.close);}
+    }
+   }catch(e){}
+  };
+  socket.onerror=function(){setStatus("Binance connection issue · attempting automatic recovery…");};
+  socket.onclose=function(){failed++;if(failed>=2)hostIndex=1-hostIndex;reconnect();};
+ }
+ function loadHistory(){
+  setStatus("Loading Binance BTC/USDT "+interval+" candles…");
+  fetch("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval="+interval+"&limit=500",{cache:"no-store"})
+  .then(function(r){if(!r.ok)throw Error("Binance returned HTTP "+r.status);return r.json();})
+  .then(function(rows){
+   if(!Array.isArray(rows)||!rows.length)throw Error("No candle history returned");
+   var data=rows.map(function(r){return {time:Math.floor(Number(r[0])/1000),open:Number(r[1]),high:Number(r[2]),low:Number(r[3]),close:Number(r[4])};}).filter(function(c){return Number.isFinite(c.close)&&c.close>0;});
+   series.setData(data);chart.timeScale().fitContent();setTilePrice(data[data.length-1].close);
+   setStatus("Binance history loaded · waiting for live "+interval+" updates…");connect();
+  }).catch(function(e){setStatus("Binance history unavailable ("+e.message+"). Trying live feed…");connect();});
+ }
+ document.querySelectorAll("[data-btc-interval]").forEach(function(b){b.addEventListener("click",function(){
+  interval=b.dataset.btcInterval;
+  document.querySelectorAll("[data-btc-interval]").forEach(function(x){x.classList.toggle("on",x===b);});
+  stopSocket();if(retryTimer)clearTimeout(retryTimer);retryDelay=2000;failed=0;hostIndex=0;loadHistory();
+ });});
+ loadHistory();
+ document.addEventListener("visibilitychange",function(){if(!document.hidden&&(!socket||socket.readyState===WebSocket.CLOSED)){if(retryTimer)clearTimeout(retryTimer);loadHistory();}});
+})();
 
 // ===== END OF WEBSITE SCRIPTS =====
   </script>
