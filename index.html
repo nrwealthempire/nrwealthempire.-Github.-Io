@@ -920,6 +920,9 @@ fetch("https://open.er-api.com/v6/latest/USD")
   try{
    var widget=document.createElement("div"),script=document.createElement("script");
    widget.className="tradingview-widget-container";
+   var widgetBody=document.createElement("div");
+   widgetBody.className="tradingview-widget-container__widget";
+   widget.appendChild(widgetBody);
    script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
    script.async=true;
    script.text=JSON.stringify({autosize:true,symbol:"OANDA:XAUUSD",interval:"10",timezone:"Africa/Johannesburg",theme:"dark",style:"1",locale:"en",allow_symbol_change:false,calendar:false,hide_side_toolbar:false,withdateranges:true,details:false,hotlist:false,save_image:false,studies:[],support_host:"https://www.tradingview.com"});
