@@ -397,6 +397,20 @@ footer p{max-width:70ch;margin:4px auto}
 <div class="mt" data-s="OANDA:NAS100USD" data-fallbacks="PEPPERSTONE:NAS100|CAPITALCOM:US100|FOREXCOM:NAS100"><div class="market-icon" aria-hidden="true">💻</div><h3>NAS100</h3><small>US Tech 100</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
 <div class="mt" data-s="BINANCE:BTCUSDT" data-fallbacks="COINBASE:BTCUSD"><div class="market-icon" aria-hidden="true">₿</div><h3>BITCOIN</h3><small>BTCUSDT</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
 </div>
+<div class="forex-heading">CRYPTO & AI MARKET TILES</div>
+<div class="swipe forex-swipe">⬅ Swipe Left for More</div>
+<div class="forex-scroll" aria-label="Swipe horizontally to view live crypto and AI company market tiles">
+<div class="mt forex-tile" data-s="biquote:BTCUSD"><div class="market-icon" aria-hidden="true">₿</div><h3>BITCOIN</h3><small>BTC/USD</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for live data…</small></div>
+<div class="mt forex-tile" data-s="biquote:XRPUSD"><div class="market-icon" aria-hidden="true">✕</div><h3>XRP</h3><small>XRP/USD</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for live data…</small></div>
+<div class="mt forex-tile" data-s="biquote:BTTUSD"><div class="market-icon" aria-hidden="true">🌀</div><h3>BITTORRENT</h3><small>BTT/USD</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for live data…</small></div>
+<div class="mt forex-tile" data-s="biquote:NVDA"><div class="market-icon" aria-hidden="true">🟩</div><h3>NVIDIA</h3><small>NVDA · AI Chips</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for live data…</small></div>
+<div class="mt forex-tile" data-s="biquote:MSFT"><div class="market-icon" aria-hidden="true">🪟</div><h3>MICROSOFT</h3><small>MSFT · AI & Cloud</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for live data…</small></div>
+<div class="mt forex-tile" data-s="biquote:GOOGL"><div class="market-icon" aria-hidden="true">🔎</div><h3>ALPHABET</h3><small>GOOGL · Google AI</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for live data…</small></div>
+<div class="mt forex-tile" data-s="biquote:META"><div class="market-icon" aria-hidden="true">∞</div><h3>META</h3><small>META · AI & Social</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for live data…</small></div>
+<div class="mt forex-tile" data-s="biquote:AMZN"><div class="market-icon" aria-hidden="true">📦</div><h3>AMAZON</h3><small>AMZN · AWS AI</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for live data…</small></div>
+<div class="mt forex-tile" data-s="biquote:PLTR"><div class="market-icon" aria-hidden="true">🛰️</div><h3>PALANTIR</h3><small>PLTR · AI Software</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for live data…</small></div>
+<div class="mt forex-tile" data-s="biquote:AMD"><div class="market-icon" aria-hidden="true">💠</div><h3>AMD</h3><small>AMD · AI Chips</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for live data…</small></div>
+</div>
 <div class="forex-heading">FOREX CURRENCY PAIRS</div>
 <div class="swipe forex-swipe">⬅ Swipe Left for More</div>
 <div class="forex-scroll" aria-label="Swipe horizontally to view live Forex currency pairs">
@@ -717,6 +731,16 @@ var marketAssets=[
  {tile:'.mt[data-s="OANDA:US30USD"]',symbol:"US30"},
  {tile:'.mt[data-s="OANDA:NAS100USD"]',symbol:"USTEC"},
  {tile:'.mt[data-s="BINANCE:BTCUSDT"]',symbol:"BTCUSD"},
+ {tile:'.mt[data-s="biquote:BTCUSD"]',symbol:"BTCUSD"},
+ {tile:'.mt[data-s="biquote:XRPUSD"]',symbol:"XRPUSD"},
+ {tile:'.mt[data-s="biquote:BTTUSD"]',symbol:"BTTUSD"},
+ {tile:'.mt[data-s="biquote:NVDA"]',symbol:"NVDA"},
+ {tile:'.mt[data-s="biquote:MSFT"]',symbol:"MSFT"},
+ {tile:'.mt[data-s="biquote:GOOGL"]',symbol:"GOOGL"},
+ {tile:'.mt[data-s="biquote:META"]',symbol:"META"},
+ {tile:'.mt[data-s="biquote:AMZN"]',symbol:"AMZN"},
+ {tile:'.mt[data-s="biquote:PLTR"]',symbol:"PLTR"},
+ {tile:'.mt[data-s="biquote:AMD"]',symbol:"AMD"},
  {tile:'.mt[data-s="OANDA:EURUSD"]',symbol:"EURUSD"},
  {tile:'.mt[data-s="OANDA:GBPUSD"]',symbol:"GBPUSD"},
  {tile:'.mt[data-s="OANDA:USDJPY"]',symbol:"USDJPY"},
