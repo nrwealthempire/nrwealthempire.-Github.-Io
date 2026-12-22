@@ -55,6 +55,11 @@ nav a:not(.nb):hover,nav a.act{background:linear-gradient(#f4c542,#b8861b);color
 .sect:after{transform:scaleX(-1)}
 .box{background:linear-gradient(145deg,#04140a,#020805);border:1px solid var(--gd);border-radius:14px;padding:14px;box-shadow:0 0 18px #22ff5522,inset 0 0 22px #22ff5510}
 .mgrid{display:grid;gap:6px;grid-template-columns:repeat(4,1fr)}
+.forex-heading{text-align:left;color:var(--gold);font:800 13px var(--head);letter-spacing:.12em;margin:14px 0 3px}
+.forex-scroll{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.forex-scroll .forex-tile{flex:0 0 155px;scroll-snap-align:start}
+.forex-swipe{text-align:left;margin:0 0 5px}
+.forex-scroll .mt{min-height:155px}
 .mt{border:1px solid var(--g);border-radius:10px;padding:8px 2px;background:linear-gradient(160deg,#052612,#020805);box-shadow:0 0 14px #22ff5530;text-align:center;min-width:0}
 .mt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:164px;padding:12px 7px;transition:background .2s,border-color .2s,box-shadow .2s}
 .mt .market-icon{font-size:25px;line-height:1.1;margin-bottom:2px}
@@ -134,6 +139,11 @@ summary{cursor:pointer;font-weight:800;color:var(--gold)}
 details p{margin-top:6px}
 footer{margin-top:26px;border-top:2px solid var(--gd);background:#000;padding:20px 14px;font-size:12.5px;color:#9fb8a8;text-align:center}
 footer img{width:60px;margin-bottom:6px}
+.footer-brand-row{display:flex;align-items:center;justify-content:flex-end;gap:12px;max-width:900px;margin:0 auto 8px}
+.footer-brand-row img{margin:0}
+.visitor-counter{border:1px solid var(--gd);border-radius:99px;padding:7px 12px;color:var(--gold);font-weight:800;font-size:12px;white-space:nowrap}
+.visitor-counter small{display:block;color:#9fb8a8;font-size:9px;font-weight:600}
+@media(max-width:480px){.footer-brand-row{justify-content:center;gap:8px}.visitor-counter{font-size:11px;padding:6px 9px}}
 footer .crown{display:block;font-size:44px;margin-bottom:6px}
 footer p{max-width:70ch;margin:4px auto}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin:10px 0;color:#e9f3ec;font-weight:700;font-size:13px}
@@ -386,10 +396,20 @@ footer p{max-width:70ch;margin:4px auto}
 <div class="mt" data-s="OANDA:US30USD" data-fallbacks="PEPPERSTONE:US30|CAPITALCOM:US30"><div class="market-icon" aria-hidden="true">📊</div><h3>US30</h3><small>Dow Jones</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
 <div class="mt" data-s="OANDA:NAS100USD" data-fallbacks="PEPPERSTONE:NAS100|CAPITALCOM:US100|FOREXCOM:NAS100"><div class="market-icon" aria-hidden="true">💻</div><h3>NAS100</h3><small>US Tech 100</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
 <div class="mt" data-s="BINANCE:BTCUSDT" data-fallbacks="COINBASE:BTCUSD"><div class="market-icon" aria-hidden="true">₿</div><h3>BITCOIN</h3><small>BTCUSDT</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
-<div class="mt" data-s="OANDA:EURUSD" data-fallbacks="FX_IDC:EURUSD"><div class="market-icon" aria-hidden="true">🇪🇺</div><h3>EUR/USD</h3><small>Euro / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
-<div class="mt" data-s="OANDA:GBPUSD" data-fallbacks="FX_IDC:GBPUSD"><div class="market-icon" aria-hidden="true">🇬🇧</div><h3>GBP/USD</h3><small>Pound / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
-<div class="mt" data-s="OANDA:USDJPY" data-fallbacks="FX_IDC:USDJPY"><div class="market-icon" aria-hidden="true">🇯🇵</div><h3>USD/JPY</h3><small>US Dollar / Yen</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
-<div class="mt" data-s="OANDA:AUDUSD" data-fallbacks="FX_IDC:AUDUSD"><div class="market-icon" aria-hidden="true">🇦🇺</div><h3>AUD/USD</h3><small>Aussie / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="forex-heading">FOREX CURRENCY PAIRS</div>
+<div class="swipe forex-swipe">⬅ Swipe Left for More</div>
+<div class="forex-scroll" aria-label="Swipe horizontally to view live Forex currency pairs">
+<div class="mt forex-tile" data-s="OANDA:EURUSD" data-fallbacks="FX_IDC:EURUSD"><div class="market-icon" aria-hidden="true">🇪🇺</div><h3>EUR/USD</h3><small>Euro / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt forex-tile" data-s="OANDA:GBPUSD" data-fallbacks="FX_IDC:GBPUSD"><div class="market-icon" aria-hidden="true">🇬🇧</div><h3>GBP/USD</h3><small>Pound / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt forex-tile" data-s="OANDA:USDJPY" data-fallbacks="FX_IDC:USDJPY"><div class="market-icon" aria-hidden="true">🇯🇵</div><h3>USD/JPY</h3><small>US Dollar / Yen</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt forex-tile" data-s="OANDA:AUDUSD" data-fallbacks="FX_IDC:AUDUSD"><div class="market-icon" aria-hidden="true">🇦🇺</div><h3>AUD/USD</h3><small>Aussie / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt forex-tile" data-s="OANDA:USDCAD" data-fallbacks="FX_IDC:USDCAD"><div class="market-icon" aria-hidden="true">🇨🇦</div><h3>USD/CAD</h3><small>US Dollar / Canadian Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt forex-tile" data-s="OANDA:USDCHF" data-fallbacks="FX_IDC:USDCHF"><div class="market-icon" aria-hidden="true">🇨🇭</div><h3>USD/CHF</h3><small>US Dollar / Swiss Franc</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt forex-tile" data-s="OANDA:NZDUSD" data-fallbacks="FX_IDC:NZDUSD"><div class="market-icon" aria-hidden="true">🇳🇿</div><h3>NZD/USD</h3><small>New Zealand Dollar / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt forex-tile" data-s="OANDA:EURGBP" data-fallbacks="FX_IDC:EURGBP"><div class="market-icon" aria-hidden="true">🇪🇺🇬🇧</div><h3>EUR/GBP</h3><small>Euro / Pound</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt forex-tile" data-s="OANDA:EURJPY" data-fallbacks="FX_IDC:EURJPY"><div class="market-icon" aria-hidden="true">🇪🇺🇯🇵</div><h3>EUR/JPY</h3><small>Euro / Yen</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt forex-tile" data-s="OANDA:GBPJPY" data-fallbacks="FX_IDC:GBPJPY"><div class="market-icon" aria-hidden="true">🇬🇧🇯🇵</div><h3>GBP/JPY</h3><small>Pound / Yen</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+</div>
 </div>
 <div class="market-charts" aria-label="Live market charts">
  <section class="chart-card"><h3>🥇 XAUUSD · GOLD</h3><p class="chart-status" id="gold-chart-status" role="status">Loading TradingView Gold chart…</p><div class="chart-frame" id="gold-tv-chart"></div><p class="chart-credit">TradingView chart · OANDA XAUUSD feed. Provider pricing may differ from your broker.</p></section>
@@ -464,7 +484,10 @@ footer p{max-width:70ch;margin:4px auto}
 </div>
 
 <footer>
+<div class="footer-brand-row">
 <img src="assets/nr-neon-gold-logo.svg" data-srcs="assets/nr-neon-gold-logo.svg|nr-neon-gold-logo.svg|assets/logo.png|logo.png" data-fb="remove" alt="NR Wealth Empire">
+<div class="visitor-counter" id="visitor-counter">👥 Online visitors <span id="visitor-count">—</span><small>Live count requires connected tracking service</small></div>
+</div>
 <div class="trust"><span>🛡 Secure &amp; Trusted</span><span>🤝 Community Driven</span><span>🏆 Achieve More</span><span>♾ Financial Freedom</span></div>
 <p>Trading involves risk. You can lose some or all of your money. Content on this website is for education only and is not financial advice. External links may earn us a commission at no extra cost to you, where applicable.</p>
 <p>Dream Big. Work Smart. Build Wealth. © 2026 NR Wealth Empire. All Rights Reserved.</p>
@@ -655,6 +678,9 @@ tv(document.getElementById("tape"),"embed-widget-ticker-tape.js",{
  locale:"en"
 });
 
+// Visitor counter presentation is present; accurate live presence requires a configured
+// realtime backend (e.g. Supabase presence or a dedicated visitor-count service).
+// Do not display a fabricated online-user number.
 // ===== MARKET NEWS AND ECONOMIC CALENDAR =====
 var loaded={};
 function loadPane(name){
@@ -694,7 +720,13 @@ var marketAssets=[
  {tile:'.mt[data-s="OANDA:EURUSD"]',symbol:"EURUSD"},
  {tile:'.mt[data-s="OANDA:GBPUSD"]',symbol:"GBPUSD"},
  {tile:'.mt[data-s="OANDA:USDJPY"]',symbol:"USDJPY"},
- {tile:'.mt[data-s="OANDA:AUDUSD"]',symbol:"AUDUSD"}
+ {tile:'.mt[data-s="OANDA:AUDUSD"]',symbol:"AUDUSD"},
+ {tile:'.mt[data-s="OANDA:USDCAD"]',symbol:"USDCAD"},
+ {tile:'.mt[data-s="OANDA:USDCHF"]',symbol:"USDCHF"},
+ {tile:'.mt[data-s="OANDA:NZDUSD"]',symbol:"NZDUSD"},
+ {tile:'.mt[data-s="OANDA:EURGBP"]',symbol:"EURGBP"},
+ {tile:'.mt[data-s="OANDA:EURJPY"]',symbol:"EURJPY"},
+ {tile:'.mt[data-s="OANDA:GBPJPY"]',symbol:"GBPJPY"}
 ];
 var marketTiles=marketAssets.map(function(a){return document.querySelector(a.tile);}).filter(Boolean);
 
@@ -983,7 +1015,11 @@ fetch("https://open.er-api.com/v6/latest/USD")
 .drop>summary::after{content:" ▼"}
 .drop[open]>summary::after{content:" ▲"}
 .drop details{text-align:left}
-#adbox{margin-top:14px;padding:40px 14px;text-align:center}
+#adbox{margin-top:14px;padding:48px 14px;text-align:center;position:relative;overflow:hidden}
+#adbox:before{content:"ADVERTISE YOUR BUSINESS HERE • COMING SOON";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f4c542;opacity:.055;font:800 clamp(22px,6vw,48px)/1.25 var(--head);letter-spacing:.08em;pointer-events:none;z-index:0}
+#adbox>*{position:relative;z-index:1}
+#adbox .ad-menu{width:100%}
+#adbox summary{margin:auto}
 #adbox .ad-menu{margin:0;border:0;background:none;padding:0;font-size:12.5px;color:#9fb8a8}
 #adbox summary{list-style:none;font-size:17px;padding:14px 24px}
 #adbox summary::after{content:" ▼"}
