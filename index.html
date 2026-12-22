@@ -757,7 +757,7 @@ function paintMarket(tile,row){
 function scannerRequest(symbols){
  return fetch("https://scanner.tradingview.com/global/scan",{
   method:"POST",
-  headers:{"Content-Type":"application/json"},
+  headers:{"Accept":"text/plain, */*","Content-Type":"text/plain;charset=UTF-8"},
   body:JSON.stringify({
    symbols:{tickers:symbols,query:{types:[]}},
    columns:COLS
