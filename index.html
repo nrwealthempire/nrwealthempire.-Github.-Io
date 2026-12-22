@@ -182,7 +182,7 @@ footer p{max-width:70ch;margin:4px auto}
 
 <body>
 <nav>
-<a class="nb" href="#top"><img src="assets/nr-wealth-empire-logo.png" data-srcs="assets/nr-wealth-empire-logo.png|nr-wealth-empire-logo.png|assets/logo.png|logo.png" data-fb="crown" alt="NR logo"><span>NR WEALTH EMPIRE</span></a>
+<a class="nb" href="#top"><img src="assets/nr-wealth-empire-logo.png" data-srcs="assets/nr-wealth-empire-logo.png|nr-wealth-empire-logo.png|assets/logo.png|logo.png" data-fb="remove" alt="NR logo"><span>NR WEALTH EMPIRE</span></a>
 <a href="#top" class="act">🏠 Home</a>
 <a onclick="openP('p-vision')">👁 Vision ▾</a>
 <a href="#business">💼 Business</a>
@@ -196,7 +196,7 @@ footer p{max-width:70ch;margin:4px auto}
 <img class="side bear" src="assets/bear.png" data-srcs="assets/bear.png|bear.png" data-fb="remove" alt="">
 <div class="in">
 <img class="logo" src="assets/nr-wealth-empire-logo.png" data-srcs="assets/nr-wealth-empire-logo.png|nr-wealth-empire-logo.png|assets/logo.png|logo.png" data-fb="remove" alt="NR Wealth Empire logo">
-<img class="crown crown-img" src="assets/diamond-crown.svg" alt="Diamond crown"><div class="pill">NAWTY ROMEO FX 🇿🇦</div>
+<div class="pill">NAWTY ROMEO FX 🇿🇦</div>
 <h1><span class="goldtxt">Wealth</span> <b>Empire</b></h1>
 <div class="tag3">DREAM BIG • WORK SMART • BUILD WEALTH</div>
 <div class="quote goldtxt">“Your Journey to Financial Freedom Starts Here!”</div>
@@ -421,7 +421,7 @@ footer p{max-width:70ch;margin:4px auto}
 </div>
 
 <footer>
-<img src="assets/nr-wealth-empire-logo.png" data-srcs="assets/nr-wealth-empire-logo.png|nr-wealth-empire-logo.png|assets/logo.png|logo.png" data-fb="crown" alt="NR Wealth Empire">
+<img src="assets/nr-wealth-empire-logo.png" data-srcs="assets/nr-wealth-empire-logo.png|nr-wealth-empire-logo.png|assets/logo.png|logo.png" data-fb="remove" alt="NR Wealth Empire">
 <div class="trust"><span>🛡 Secure &amp; Trusted</span><span>🤝 Community Driven</span><span>🏆 Achieve More</span><span>♾ Financial Freedom</span></div>
 <p>Trading involves risk. You can lose some or all of your money. Content on this website is for education only and is not financial advice. External links may earn us a commission at no extra cost to you, where applicable.</p>
 <p>Dream Big. Work Smart. Build Wealth. © 2026 NR Wealth Empire. All Rights Reserved.</p>
@@ -537,12 +537,8 @@ function chain(img){
  var list=(img.dataset.srcs||"").split("|"),i=0;
  function fail(){
   if(img.dataset.fb=="crown"){
-   var span=document.createElement("img");
-   span.className="crown crown-img";
-   span.src="assets/diamond-crown.svg";
-   span.alt="Diamond crown";
-   img.replaceWith(span);
-  }else{
+   img.remove();
+
    img.remove();
   }
  }
