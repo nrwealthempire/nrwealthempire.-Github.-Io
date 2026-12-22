@@ -688,125 +688,99 @@ loadPane("news");
 // ===== LIVE MARKET TILES: PRICE + 10-MINUTE (M10) SIGNAL =====
 var MA=["EMA10","EMA20","EMA30","EMA50","EMA100","EMA200","SMA10","SMA20","SMA30","SMA50","SMA100","SMA200"];
 var OS=["RSI","Stoch.K","CCI20","AO","Mom","MACD.macd","MACD.signal","W.R"];
-var COLS=["close","change"].concat(
- MA.map(function(column){return column+"|10";}),
- OS.map(function(column){return column+"|10";})
-);
+var COLS=["close","change"].concat(MA.map(function(column){return column+"|10";}),OS.map(function(column){return column+"|10";}));
 var marketTiles=Array.prototype.slice.call(document.querySelectorAll(".mt"));
 
 function calcSig(data){
- var price=data[0],buy=0,sell=0,neutral=0;
+ var buy=0,sell=0,neutral=0,valid=0,price=data[0];
  data.slice(2,14).forEach(function(value){
-  if(value==null)return;
-  if(price>value)buy++;
-  else if(price<value)sell++;
-  else neutral++;
+  if(typeof value!=="number"||!isFinite(value))return;
+  valid++; if(price>value)buy++;else if(price<value)sell++;else neutral++;
  });
  var o=data.slice(14);
  function vote(value,buyCondition,sellCondition){
-  if(value==null)return;
-  if(buyCondition)buy++;
-  else if(sellCondition)sell++;
-  else neutral++;
+  if(typeof value!=="number"||!isFinite(value))return;
+  valid++;if(buyCondition)buy++;else if(sellCondition)sell++;else neutral++;
  }
  vote(o[0],o[0]<30,o[0]>70);
  vote(o[1],o[1]<20,o[1]>80);
  vote(o[2],o[2]<-100,o[2]>100);
  vote(o[3],o[3]>0,o[3]<0);
  vote(o[4],o[4]>0,o[4]<0);
- vote(o[5]!=null&&o[6]!=null?o[5]-o[6]:null,
-      o[5]>o[6],o[5]<o[6]);
+ vote(o[5]!=null&&o[6]!=null?o[5]-o[6]:null,o[5]>o[6],o[5]<o[6]);
  vote(o[7],o[7]<-80,o[7]>-20);
- var total=buy+sell+neutral||1;
- var score=(buy-sell)/total;
+ if(valid<6)return "wait";
+ var score=(buy-sell)/(buy+sell+neutral||1);
  return score>0.15?"buy":score<-0.15?"sell":"wait";
 }
 
-function setUnavailable(tile){
- tile.querySelector(".px").textContent="—";
+function setUnavailable(tile,reason){
  var signal=tile.querySelector(".sig");
- signal.textContent="WAIT";
- signal.className="sig wait";
- tile.classList.remove("buy-tile","sell-tile");
- tile.classList.add("wait-tile");
+ signal.textContent="WAIT";signal.className="sig wait";
+ tile.classList.remove("buy-tile","sell-tile");tile.classList.add("wait-tile");
  var updated=tile.querySelector(".updated");
- if(updated)updated.textContent="M10 data unavailable";
+ if(updated)updated.textContent=reason||"Signal data unavailable · retrying";
  tile.dataset.ok="";
 }
 
 function paintMarket(tile,row){
- if(!row||!row.d||row.d[0]==null)return false;
- var price=row.d[0];
- var signalName=calcSig(row.d);
+ if(!row||!row.d||typeof row.d[0]!=="number"||!isFinite(row.d[0]))return false;
+ var price=row.d[0],indicatorCount=row.d.slice(2).filter(function(v){return typeof v==="number"&&isFinite(v);}).length;
  var decimals=price>=10000?0:price>=100?2:price>=1?4:6;
- tile.dataset.ok="1";
- tile.querySelector(".px").textContent=price.toLocaleString("en-US",{
-  minimumFractionDigits:decimals,
-  maximumFractionDigits:decimals
- });
- var signal=tile.querySelector(".sig");
+ tile.querySelector(".px").textContent=price.toLocaleString("en-US",{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+ tile.dataset.priceLoaded="1";
+ if(indicatorCount<6){setUnavailable(tile,"Price received · indicators missing");return false;}
+ var signalName=calcSig(row.d),signal=tile.querySelector(".sig");
  signal.textContent=signalName=="buy"?"BUY":signalName=="sell"?"SELL":"WAIT";
  signal.className="sig "+signalName;
  tile.classList.remove("buy-tile","sell-tile","wait-tile");
  tile.classList.add(signalName=="buy"?"buy-tile":signalName=="sell"?"sell-tile":"wait-tile");
+ tile.dataset.ok="1";
  var updated=tile.querySelector(".updated");
  if(updated)updated.textContent="M10 · Updated "+new Date().toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
  return true;
 }
 
 function scannerRequest(symbols){
- return fetch("https://scanner.tradingview.com/global/scan",{
-  method:"POST",
-  headers:{"Accept":"text/plain, */*","Content-Type":"text/plain;charset=UTF-8"},
-  body:JSON.stringify({
-   symbols:{tickers:symbols,query:{types:[]}},
-   columns:COLS
-  })
- }).then(function(response){
-  if(!response.ok)throw new Error("Market data request failed");
-  return response.json();
- });
+ var request=fetch("https://scanner.tradingview.com/global/scan",{
+  method:"POST",headers:{"Accept":"application/json","Content-Type":"text/plain;charset=UTF-8"},
+  body:JSON.stringify({symbols:{tickers:symbols,query:{types:[]}},columns:COLS}),cache:"no-store"
+ }).then(function(response){if(!response.ok)throw new Error("TradingView scanner HTTP "+response.status);return response.json();});
+ var timeout=new Promise(function(_,reject){setTimeout(function(){reject(new Error("TradingView scanner timeout"));},12000);});
+ return Promise.race([request,timeout]);
 }
 
 var marketLoadInProgress=false;
 function loadMarkets(){
  if(marketLoadInProgress)return;
  marketLoadInProgress=true;
- marketTiles.forEach(function(tile){tile.dataset.ok="";});
- var primarySymbols=marketTiles.map(function(tile){return tile.dataset.s});
+ marketTiles.forEach(function(tile){tile.dataset.ok="";var updated=tile.querySelector(".updated");if(updated)updated.textContent="Checking M10 technical data…";});
+ var primarySymbols=marketTiles.map(function(tile){return tile.dataset.s;});
  scannerRequest(primarySymbols).then(function(result){
-  var returned={};
-  (result.data||[]).forEach(function(row){returned[row.s]=row});
+  var returned={};(result.data||[]).forEach(function(row){returned[row.s]=row;});
   return Promise.all(marketTiles.map(function(tile){
-   var row=returned[tile.dataset.s];
-   if(paintMarket(tile,row))return Promise.resolve(true);
+   var row=returned[tile.dataset.s];if(paintMarket(tile,row))return true;
    return tryFallback(tile,(tile.dataset.fallbacks||"").split("|").filter(Boolean),0);
   }));
  }).catch(function(){
-  return Promise.all(marketTiles.map(function(tile){
-   return tryFallback(tile,(tile.dataset.fallbacks||"").split("|").filter(Boolean),0);
-  }));
+  return Promise.all(marketTiles.map(function(tile){return tryFallback(tile,(tile.dataset.fallbacks||"").split("|").filter(Boolean),0);}));
  }).finally(function(){marketLoadInProgress=false;});
 }
 
 function tryFallback(tile,candidates,index){
  if(tile.dataset.ok)return Promise.resolve(true);
- if(index>=candidates.length){
-  setUnavailable(tile);
-  return Promise.resolve(false);
- }
+ if(index>=candidates.length){setUnavailable(tile,"Signal feed unavailable · retrying in 60s");return Promise.resolve(false);}
  return scannerRequest([candidates[index]]).then(function(result){
-  var row=(result.data||[]).find(function(item){return item.s==candidates[index]});
+  var row=(result.data||[]).find(function(item){return item.s==candidates[index];});
   if(paintMarket(tile,row))return true;
   return tryFallback(tile,candidates,index+1);
- }).catch(function(){
-  return tryFallback(tile,candidates,index+1);
- });
+ }).catch(function(){return tryFallback(tile,candidates,index+1);});
 }
 
 loadMarkets();
 setInterval(loadMarkets,60000);
 
+// ===== CURRENCY RATES, BOOK PRICE CONVERSIONS AND CALCULATOR =====
 // ===== CURRENCY RATES, BOOK PRICE CONVERSIONS AND CALCULATOR =====
 var cur="USD";
 var rates={USD:1,ZAR:18};
