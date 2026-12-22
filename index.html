@@ -756,10 +756,22 @@ function loadMarkets(){
  var url=new URL("https://biquote.io/api/latest");
  marketAssets.forEach(function(a){url.searchParams.append("symbols",a.symbol);});
  fetchJson(url.toString()).then(function(result){
-  var ticks=Array.isArray(result)?result:(result.items||result.ticks||result.data||[]);
-  var bySymbol={};ticks.forEach(function(t){if(t&&t.symbol)bySymbol[t.symbol]=t;});
+  // biquote /api/latest returns a SYMBOL-KEYED object, not an array.
+  // Accept both that documented format and alternate array wrappers.
+  var ticks=Array.isArray(result)?result:(result.items||result.ticks||result.data||result.quotes||result);
+  var bySymbol={};
+  if(Array.isArray(ticks)){
+   ticks.forEach(function(t){if(t&&t.symbol)bySymbol[String(t.symbol).toUpperCase()]=t;});
+  }else if(ticks&&typeof ticks==="object"){
+   Object.keys(ticks).forEach(function(key){
+    var t=ticks[key];if(t&&typeof t==="object"){
+     if(!t.symbol)t.symbol=key;
+     bySymbol[String(t.symbol||key).toUpperCase()]=t;
+    }
+   });
+  }
   return Promise.all(marketAssets.map(function(a){
-   var tile=document.querySelector(a.tile),tick=bySymbol[a.symbol];
+   var tile=document.querySelector(a.tile),tick=bySymbol[a.symbol.toUpperCase()];
    if(!tick){setMarketStatus(tile,"wait","biquote quote unavailable · retrying");return Promise.resolve();}
    return refreshMarketTile({tile:tile,symbol:a.symbol},tick);
   }));
