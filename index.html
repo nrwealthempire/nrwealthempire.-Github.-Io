@@ -833,14 +833,19 @@ function refreshMarketTile(asset,tick){
   return Promise.resolve();
  }
  return fetchJson("https://biquote.io/api/"+asset.symbol+"/ohlc?interval=15m&limit=100").then(function(candleData){
-  var bars=(candleData.bars||[]).filter(function(b){return !b.isOpen&&typeof b.close==="number";});
-  var closes=bars.map(function(b){return b.close;});
-  var fast=ema(closes,9),slow=ema(closes,21),momentum=rsi(closes,14),sig="wait";
-  if(fast!==null&&slow!==null&&momentum!==null){
-   if(fast>slow&&closes[closes.length-1]>fast&&momentum>=50&&momentum<70)sig="buy";
-   else if(fast<slow&&closes[closes.length-1]<fast&&momentum<=50&&momentum>30)sig="sell";
+  // Normalize candle values defensively: some feed wrappers serialize numeric
+  // OHLC values as strings, and the forming candle must not affect the signal.
+  var rawBars=Array.isArray(candleData)?candleData:(candleData&&Array.isArray(candleData.bars)?candleData.bars:[]);
+  var bars=rawBars.filter(function(b){return b&&b.isOpen!==true&&b.close!==null&&b.close!==undefined&&isFinite(Number(b.close));});
+  var closes=bars.map(function(b){return Number(b.close);});
+  var fast=ema(closes,9),slow=ema(closes,21),momentum=rsi(closes,14),last=closes[closes.length-1],sig="wait";
+  // Trend-following signal: EMA alignment + price confirmation + RSI side.
+  // Previous 30–70 RSI caps blocked otherwise valid strong momentum signals.
+  if(fast!==null&&slow!==null&&momentum!==null&&isFinite(last)){
+   if(fast>slow&&last>fast&&momentum>50)sig="buy";
+   else if(fast<slow&&last<fast&&momentum<50)sig="sell";
   }
-  setMarketStatus(tile,sig,"biquote · M15 EMA9/21 + RSI14 · "+changeText+" · "+quoteTime.toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit"}));
+  setMarketStatus(tile,sig,"biquote · M15 EMA9/21 trend + RSI14 filter · "+changeText+" · "+quoteTime.toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit"}));
  }).catch(function(){
   setMarketStatus(tile,"wait","Price live · technical candles unavailable · retrying");
  });
