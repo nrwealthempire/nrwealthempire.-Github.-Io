@@ -56,6 +56,21 @@ nav a:not(.nb):hover,nav a.act{background:linear-gradient(#f4c542,#b8861b);color
 .box{background:linear-gradient(145deg,#04140a,#020805);border:1px solid var(--gd);border-radius:14px;padding:14px;box-shadow:0 0 18px #22ff5522,inset 0 0 22px #22ff5510}
 .mgrid{display:grid;gap:6px;grid-template-columns:repeat(4,1fr)}
 .mt{border:1px solid var(--g);border-radius:10px;padding:8px 2px;background:linear-gradient(160deg,#052612,#020805);box-shadow:0 0 14px #22ff5530;text-align:center;min-width:0}
+.mt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:164px;padding:12px 7px;transition:background .2s,border-color .2s,box-shadow .2s}
+.mt .market-icon{font-size:25px;line-height:1.1;margin-bottom:2px}
+.mt .px{font-size:clamp(14px,3.2vw,20px);margin:7px 0 5px}
+.mt .sig{display:block;width:100%;max-width:150px;padding:6px 8px;font-size:12px;letter-spacing:.06em}
+.mt .updated{font-size:9px;color:inherit;opacity:.78;margin-top:3px}
+.mt.buy-tile{background:linear-gradient(145deg,#087c31,#06421e);border:1px solid #36ff79;box-shadow:0 0 18px #22ff5570;color:#fff}
+.mt.sell-tile{background:linear-gradient(145deg,#a31313,#4a0808);border:1px solid #ff5555;box-shadow:0 0 18px #ff303060;color:#fff}
+.mt.wait-tile{background:linear-gradient(160deg,#052612,#020805);border:1px solid var(--g);box-shadow:0 0 14px #22ff5530;color:#e9f3ec}
+.mt.buy-tile h3,.mt.sell-tile h3{color:#fff}
+.mt.buy-tile small,.mt.sell-tile small{color:#fff;opacity:.9}
+.mt .sig.buy{background:#fff;color:#075b27}
+.mt .sig.sell{background:#fff;color:#8b1010}
+.mt .sig.wait{background:#f4c54233;color:var(--gold)}
+@media(max-width:600px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .mt h3{font:800 clamp(11px,3vw,15px) var(--head);color:var(--gold)}
 .mt small{display:block;color:#9fb8a8;font-size:clamp(8.5px,2.3vw,12px)}
 .mt .px{font:800 clamp(11px,3.1vw,19px) var(--head);margin:5px 0;color:#fff;white-space:nowrap}
@@ -353,16 +368,16 @@ footer p{max-width:70ch;margin:4px auto}
 
 <h2 class="sect" id="markets"><span class="goldtxt">Live Markets</span></h2>
 <div class="mgrid">
-<div class="mt" data-s="OANDA:XAUUSD" data-fallbacks="FOREXCOM:XAUUSD|FX_IDC:XAUUSD"><h3>GOLD</h3><small>XAUUSD</small><div class="px">…</div><div class="sig">Loading</div></div>
-<div class="mt" data-s="OANDA:US30USD" data-fallbacks="PEPPERSTONE:US30|CAPITALCOM:US30"><h3>US30</h3><small>Dow Jones</small><div class="px">…</div><div class="sig">Loading</div></div>
-<div class="mt" data-s="OANDA:NAS100USD" data-fallbacks="PEPPERSTONE:NAS100|CAPITALCOM:US100|FOREXCOM:NAS100"><h3>NAS100</h3><small>US Tech 100</small><div class="px">…</div><div class="sig">Loading</div></div>
-<div class="mt" data-s="BINANCE:BTCUSDT" data-fallbacks="COINBASE:BTCUSD"><h3>BTC</h3><small>Bitcoin</small><div class="px">…</div><div class="sig">Loading</div></div>
-<div class="mt" data-s="OANDA:EURUSD" data-fallbacks="FX_IDC:EURUSD"><h3>EUR/USD</h3><small>Euro / US Dollar</small><div class="px">…</div><div class="sig">Loading</div></div>
-<div class="mt" data-s="OANDA:GBPUSD" data-fallbacks="FX_IDC:GBPUSD"><h3>GBP/USD</h3><small>Pound / US Dollar</small><div class="px">…</div><div class="sig">Loading</div></div>
-<div class="mt" data-s="OANDA:USDJPY" data-fallbacks="FX_IDC:USDJPY"><h3>USD/JPY</h3><small>US Dollar / Yen</small><div class="px">…</div><div class="sig">Loading</div></div>
-<div class="mt" data-s="OANDA:AUDUSD" data-fallbacks="FX_IDC:AUDUSD"><h3>AUD/USD</h3><small>Aussie / US Dollar</small><div class="px">…</div><div class="sig">Loading</div></div>
+<div class="mt" data-s="OANDA:XAUUSD" data-fallbacks="FOREXCOM:XAUUSD|FX_IDC:XAUUSD"><div class="market-icon" aria-hidden="true">🥇</div><h3>GOLD</h3><small>XAUUSD</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt" data-s="OANDA:US30USD" data-fallbacks="PEPPERSTONE:US30|CAPITALCOM:US30"><div class="market-icon" aria-hidden="true">📊</div><h3>US30</h3><small>Dow Jones</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt" data-s="OANDA:NAS100USD" data-fallbacks="PEPPERSTONE:NAS100|CAPITALCOM:US100|FOREXCOM:NAS100"><div class="market-icon" aria-hidden="true">💻</div><h3>NAS100</h3><small>US Tech 100</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt" data-s="BINANCE:BTCUSDT" data-fallbacks="COINBASE:BTCUSD"><div class="market-icon" aria-hidden="true">₿</div><h3>BITCOIN</h3><small>BTCUSDT</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt" data-s="OANDA:EURUSD" data-fallbacks="FX_IDC:EURUSD"><div class="market-icon" aria-hidden="true">🇪🇺</div><h3>EUR/USD</h3><small>Euro / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt" data-s="OANDA:GBPUSD" data-fallbacks="FX_IDC:GBPUSD"><div class="market-icon" aria-hidden="true">🇬🇧</div><h3>GBP/USD</h3><small>Pound / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt" data-s="OANDA:USDJPY" data-fallbacks="FX_IDC:USDJPY"><div class="market-icon" aria-hidden="true">🇯🇵</div><h3>USD/JPY</h3><small>US Dollar / Yen</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
+<div class="mt" data-s="OANDA:AUDUSD" data-fallbacks="FX_IDC:AUDUSD"><div class="market-icon" aria-hidden="true">🇦🇺</div><h3>AUD/USD</h3><small>Aussie / US Dollar</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
 </div>
-<p class="note" style="text-align:center">Signals are based on 1-hour moving averages and indicators, updated every minute where data is available. Education only, not financial advice. Market data availability depends on the selected data provider.</p>
+<p class="note" style="text-align:center">Live prices and technical signals use 10-minute (M10) TradingView data where available. BUY/SELL are indicator-based signals, not guarantees. WAIT means no clear directional signal or data is unavailable. Education only, not financial advice.</p>
 
 <div class="box news">
 <div class="tabs"><button type="button" class="on" data-t="news">📰 Market News</button><button type="button" data-t="cal">📅 Calendar</button></div>
@@ -647,12 +662,12 @@ document.querySelectorAll(".tabs button").forEach(function(button){
 });
 loadPane("news");
 
-// ===== LIVE MARKET TILES: PRICE + 1-HOUR SIGNAL =====
+// ===== LIVE MARKET TILES: PRICE + 10-MINUTE (M10) SIGNAL =====
 var MA=["EMA10","EMA20","EMA30","EMA50","EMA100","EMA200","SMA10","SMA20","SMA30","SMA50","SMA100","SMA200"];
 var OS=["RSI","Stoch.K","CCI20","AO","Mom","MACD.macd","MACD.signal","W.R"];
 var COLS=["close","change"].concat(
- MA.map(function(column){return column+"|60";}),
- OS.map(function(column){return column+"|60";})
+ MA.map(function(column){return column+"|10";}),
+ OS.map(function(column){return column+"|10";})
 );
 var marketTiles=Array.prototype.slice.call(document.querySelectorAll(".mt"));
 
@@ -681,14 +696,18 @@ function calcSig(data){
  vote(o[7],o[7]<-80,o[7]>-20);
  var total=buy+sell+neutral||1;
  var score=(buy-sell)/total;
- return score>0.15?"buy":score<-0.15?"sell":"neutral";
+ return score>0.15?"buy":score<-0.15?"sell":"wait";
 }
 
 function setUnavailable(tile){
  tile.querySelector(".px").textContent="—";
  var signal=tile.querySelector(".sig");
- signal.textContent="Unavailable";
- signal.className="sig";
+ signal.textContent="WAIT";
+ signal.className="sig wait";
+ tile.classList.remove("buy-tile","sell-tile");
+ tile.classList.add("wait-tile");
+ var updated=tile.querySelector(".updated");
+ if(updated)updated.textContent="M10 data unavailable";
  tile.dataset.ok="";
 }
 
@@ -703,8 +722,12 @@ function paintMarket(tile,row){
   maximumFractionDigits:decimals
  });
  var signal=tile.querySelector(".sig");
- signal.textContent=signalName=="buy"?"Buy":signalName=="sell"?"Sell":"Neutral";
+ signal.textContent=signalName=="buy"?"BUY":signalName=="sell"?"SELL":"WAIT";
  signal.className="sig "+signalName;
+ tile.classList.remove("buy-tile","sell-tile","wait-tile");
+ tile.classList.add(signalName=="buy"?"buy-tile":signalName=="sell"?"sell-tile":"wait-tile");
+ var updated=tile.querySelector(".updated");
+ if(updated)updated.textContent="M10 · Updated "+new Date().toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
  return true;
 }
 
@@ -901,19 +924,7 @@ fetch("https://open.er-api.com/v6/latest/USD")
 
 <script>
 (function(){
-// Live market tiles
-var old=document.querySelector(".mgrid");
-var grid=document.createElement("div");
-grid.className="tvgrid";
-var note=old.nextElementSibling;
-old.replaceWith(grid);
-note.textContent="Prices by TradingView. Education only, not financial advice.";
-["OANDA:XAUUSD","FOREXCOM:DJI","FOREXCOM:NSXUSD","BINANCE:BTCUSDT",
-"FX:EURUSD","FX:GBPUSD","FX:USDJPY","FX:AUDUSD"].forEach(function(s){
- var box=document.createElement("div");
- grid.appendChild(box);
- tv(box,"embed-widget-single-quote.js",{symbol:s,width:"100%",colorTheme:"dark",isTransparent:true,locale:"en"});
-});
+// Keep the eight custom M10 market tiles; do not replace them with quote widgets.
 
 // Swipe message on both book rows
 document.querySelectorAll(".book-scroll").forEach(function(row){
