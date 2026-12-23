@@ -197,6 +197,22 @@ footer p{max-width:70ch;margin:4px auto}
 .review-form{max-width:600px;margin:10px auto}
 .review-form textarea{min-height:100px}
 .review-note{border:1px dashed var(--gd);padding:10px;border-radius:8px;color:#c8d9ce;font-size:12px;margin-top:10px}
+.ad-menu .ad-content{max-width:760px}
+.ad-hero{text-align:center;padding:8px 4px 14px}
+.ad-kicker{font:800 10px var(--body);letter-spacing:.15em;color:var(--g)}
+.ad-hero h3{font:900 24px var(--head);color:var(--gold);margin:9px 0}
+.ad-packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ad-package{background:linear-gradient(145deg,#071c0d,#020805);border:1px solid var(--gd);border-radius:12px;padding:13px}
+.ad-package h3{font:900 23px var(--head);color:var(--g);margin:8px 0}
+.ad-package h3 small{font:600 11px var(--body);color:#b8c4bd}
+.ad-tier{font:800 10px var(--body);letter-spacing:.12em;color:var(--gold)}
+.ad-package p{font-size:12px;color:#d1ded5;margin:0}
+.ad-exclusive{border-color:#f4c542;box-shadow:0 0 18px #f4c54220}
+.ad-disclaimer{font-size:10px;color:#aab8ad;text-align:center;margin:12px 0}
+.ad-steps,.ad-contact{border:1px solid var(--gd);border-radius:12px;padding:12px;margin-top:12px}
+.ad-steps ol{padding-left:20px;font-size:12px;color:#d1ded5}
+.ad-contact{text-align:center;background:#06160b}
+@media(max-width:480px){.ad-packages{grid-template-columns:1fr}.ad-hero h3{font-size:20px}}
 .ad-menu{margin-top:12px}
 .ad-menu summary{display:inline-block;background:linear-gradient(180deg,#ffe58a,#d9a321 55%,#a8761a);color:#1a1200;border-radius:99px;padding:10px 18px;font-weight:800}
 .ad-menu .ad-content{max-width:600px;margin:10px auto 0;text-align:left;background:#03120a;border:1px solid var(--gd);border-radius:12px;padding:14px}
@@ -557,15 +573,22 @@ footer p{max-width:70ch;margin:4px auto}
 <p>Dream Big. Work Smart. Build Wealth. © 2026 NR Wealth Empire. All Rights Reserved.</p>
 
 <details class="ad-menu">
-<summary>Advertise Your Business Here</summary>
+<summary>📣 Advertise Your Business Here</summary>
 <div class="ad-content">
-<h3>Advertise Your Business</h3>
-<p>Promote your business, product or service to the NR Wealth Empire community.</p>
-<h3>Advertising Packages</h3>
-<p>Advertising options and package details will be published here soon.</p>
-<h3>Enquire Now</h3>
-<p>Our advertising enquiry form and contact arrangements are coming soon.</p>
-<span class="tg">Coming Soon</span>
+<div class="ad-hero">
+<span class="ad-kicker">NR WEALTH EMPIRE • BUSINESS PROMOTION</span>
+<h3>Put Your Business in the Spotlight</h3>
+<p>Reach our growing community of traders, entrepreneurs and wealth builders. Choose a promotion package and enquire to get started.</p>
+</div>
+<div class="ad-packages">
+<article class="ad-package"><span class="ad-tier">STARTER</span><h3>R99 <small>/ month</small></h3><p>Business name, short listing and clickable website or social link.</p></article>
+<article class="ad-package"><span class="ad-tier">FEATURED</span><h3>R249 <small>/ month</small></h3><p>Logo, business description, clickable link and highlighted listing.</p></article>
+<article class="ad-package"><span class="ad-tier">PREMIUM</span><h3>R499 <small>/ month</small></h3><p>Prominent featured placement, larger promotional card and spotlight visibility.</p></article>
+<article class="ad-package ad-exclusive"><span class="ad-tier">EXCLUSIVE SPONSOR</span><h3>R999 <small>/ month</small></h3><p>Main sponsor banner and premium visibility. Limited availability.</p></article>
+</div>
+<p class="ad-disclaimer">Launch package prices are proposed and subject to confirmation, advertising review and available placement. Payment and publication are arranged directly after approval.</p>
+<div class="ad-steps"><h3>How to Advertise</h3><ol><li>Choose your preferred package.</li><li>Prepare your business name, logo, short description and website/social link.</li><li>Contact NR Wealth Empire to enquire and submit your details.</li></ol></div>
+<div class="ad-contact"><h3>Ready to Promote Your Business?</h3><p>Send us a message on our social channels and mention <strong>“Business Advertising”</strong> plus your preferred package.</p><a class="btn sm" href="https://www.youtube.com/@nawtyromeofx" target="_blank" rel="noopener">YouTube Contact</a> <a class="btn sm" href="https://www.tiktok.com/@nawtyromeo35" target="_blank" rel="noopener">TikTok Contact</a></div>
 </div>
 </details>
 </footer>
