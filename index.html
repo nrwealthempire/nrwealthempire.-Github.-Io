@@ -171,6 +171,9 @@ footer p{max-width:70ch;margin:4px auto}
 .panel .cur button{font-size:11px;padding:5px 10px}
 .panel .out{font-size:12.5px;padding:8px}
 
+/* AI tool cards: brand favicons/logos, consistent sizing on dark luxury cards */
+.ai-tool-card .ai-logo-wrap{height:62px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.ai-tool-card .ai-brand-logo{width:54px;height:54px;object-fit:contain;border-radius:12px;background:#fff;padding:5px;box-shadow:0 0 14px #f4c54230}
 /* Approved additions */
 .book-scroll{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 12px;scroll-snap-type:x mandatory}
 .book-option{flex:0 0 190px;scroll-snap-align:start;background:#071b0d;border:1px solid var(--gd);border-radius:10px;padding:10px;text-align:center}
@@ -636,13 +639,13 @@ footer p{max-width:70ch;margin:4px auto}
 var LINKS={book:"",freebooks:"",signup:""};
 var AFF={pixverse:"",easypeasy:"",magicai:"",writesonic:"",apify:""};
 
-// ===== AI TOOLS: APOFY MOVED TO THE TOP AS REQUESTED =====
+// ===== AI TOOLS: Apify stays first; brand icons load from each official site =====
 var AI=[
-{k:"apify",i:"⚙️",n:"Apify",d:"Web data collection and workflow automation. Follow site rules and privacy laws.",t:"Automation & Data",u:"https://apify.com/"},
-{k:"pixverse",i:"🎬",n:"PixVerse",d:"Turn text prompts or images into AI video clips for TikTok, Reels and Shorts.",t:"AI Video",u:"https://pixverse.ai/"},
-{k:"easypeasy",i:"✍️",n:"Easy-Peasy.AI",d:"AI writing and content tools to draft copy, brainstorm ideas and create images.",t:"Writing & Content",u:"https://easy-peasy.ai/"},
-{k:"magicai",i:"✨",n:"Magic AI",d:"AI creative assistance for generating content and digital tasks. Check the site for current features.",t:"Creative AI",u:"https://magicai.co/"},
-{k:"writesonic",i:"📝",n:"Writesonic",d:"AI writing for article drafts, website copy and product descriptions.",t:"AI Writing",u:"https://writesonic.com/"}
+{k:"apify",logo:"https://www.google.com/s2/favicons?domain=apify.com&sz=128",n:"Apify",d:"Web data collection and workflow automation. Follow site rules and privacy laws.",t:"Automation & Data",u:"https://apify.com/"},
+{k:"pixverse",logo:"https://www.google.com/s2/favicons?domain=pixverse.ai&sz=128",n:"PixVerse",d:"Turn text prompts or images into AI video clips for TikTok, Reels and Shorts.",t:"AI Video",u:"https://pixverse.ai/"},
+{k:"easypeasy",logo:"https://www.google.com/s2/favicons?domain=easy-peasy.ai&sz=128",n:"Easy-Peasy.AI",d:"AI writing and content tools to draft copy, brainstorm ideas and create images.",t:"Writing & Content",u:"https://easy-peasy.ai/"},
+{k:"magicai",logo:"https://www.google.com/s2/favicons?domain=magicai.co&sz=128",n:"Magic AI",d:"AI creative assistance for generating content and digital tasks. Check the site for current features.",t:"Creative AI",u:"https://magicai.co/"},
+{k:"writesonic",logo:"https://www.google.com/s2/favicons?domain=writesonic.com&sz=128",n:"Writesonic",d:"AI writing for article drafts, website copy and product descriptions.",t:"AI Writing",u:"https://writesonic.com/"}
 ];
 
 var anyAff=false;
@@ -652,7 +655,7 @@ AI.forEach(function(a){
  var aff=AFF[a.k],url=aff||a.u;
  if(aff)anyAff=true;
  aigrid.insertAdjacentHTML("beforeend",
- '<article class="card"><div style="font-size:26px">'+a.i+'</div><h3>'+a.n+'</h3><span class="tg">'+a.t+'</span>'+
+ '<article class="card ai-tool-card"><div class="ai-logo-wrap"><img class="ai-brand-logo" src="'+a.logo+'" alt="'+a.n+' official website logo" loading="lazy" onerror="this.style.display=\'none\'"></div><h3>'+a.n+'</h3><span class="tg">'+a.t+'</span>'+
  (aff?'<span class="tg">Affiliate link</span>':'')+
  '<p>'+a.d+'</p><a class="btn sm" href="'+url+'" target="_blank" rel="noopener noreferrer'+(aff?' sponsored':'')+'">Explore '+a.n+' ➤</a></article>');
 });
