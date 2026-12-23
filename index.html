@@ -820,7 +820,8 @@ function fetchJson(url){
  return fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
 }
 function refreshMarketTile(asset,tick){
- var tile=asset.tile,price=Number(tick.mid||tick.bid||tick.ask),change=Number(tick.dayDiffPercent||0);\n if(!tile)return Promise.resolve();
+ var tile=asset.tile,price=Number(tick.mid||tick.bid||tick.ask),change=Number(tick.dayDiffPercent||0);
+ if(!tile)return Promise.resolve();
  if(!isFinite(price)){setMarketStatus(tile,"wait","Price data missing · retrying");return Promise.resolve();}
  var decimals=price>=10000?2:price>=100?2:price>=1?4:6;
  tile.querySelector(".px").textContent=price.toLocaleString("en-US",{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
