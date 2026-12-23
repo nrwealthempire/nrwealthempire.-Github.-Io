@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nrwealthempire.github.io/nrwealthempire.-Github.-Io/sitemap.xml
