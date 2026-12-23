@@ -373,13 +373,13 @@ footer p{max-width:70ch;margin:4px auto}
 <h3>Paid Book Collection</h3>
 <p>Choose a book to view its price. Prices are in USD; rand amounts are indicative conversions using the latest available exchange rate. Checkout currency remains USD.</p>
 <div class="book-scroll">
-<article class="book-option"><h4>THE TRADER'S MINDSET</h4><p>Master Your Mind. Master Your Money.</p><strong>$9.95 USD</strong><div class="zar-price" data-usd="9.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,1)">Buy Book 1 ➤</a></article>
-<article class="book-option"><h4>THE MARKET MASTERY BLUEPRINT</h4><p>Build Your Strategy. Trade With Precision.</p><strong>$14.95 USD</strong><div class="zar-price" data-usd="14.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,2)">Buy Book 2 ➤</a></article>
-<article class="book-option"><h4>PROTECT THE CAPITAL</h4><p>The Wealth Preservation Code.</p><strong>$19.95 USD</strong><div class="zar-price" data-usd="19.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,3)">Buy Book 3 ➤</a></article>
-<article class="book-option"><h4>THE PROFESSIONAL TRADER</h4><p>From Random Trades to Repeatable Results.</p><strong>$24.95 USD</strong><div class="zar-price" data-usd="24.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,4)">Buy Book 4 ➤</a></article>
-<article class="book-option"><h4>THE WEALTH BUILDER'S CODE</h4><p>Think Bigger. Trade Smarter. Build Your Empire.</p><strong>$29.95 USD</strong><div class="zar-price" data-usd="29.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,5)">Buy Book 5 ➤</a></article>
+<article class="book-option locked"><h4>🔒 THE TRADER'S MINDSET</h4><p>Master Your Mind. Master Your Money.</p><strong>$9.95 USD</strong><div class="zar-price" data-usd="9.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,1)">🔒 Temporarily Locked</a></article>
+<article class="book-option locked"><h4>🔒 THE MARKET MASTERY BLUEPRINT</h4><p>Build Your Strategy. Trade With Precision.</p><strong>$14.95 USD</strong><div class="zar-price" data-usd="14.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,2)">🔒 Temporarily Locked</a></article>
+<article class="book-option locked"><h4>🔒 PROTECT THE CAPITAL</h4><p>The Wealth Preservation Code.</p><strong>$19.95 USD</strong><div class="zar-price" data-usd="19.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,3)">🔒 Temporarily Locked</a></article>
+<article class="book-option locked"><h4>🔒 THE PROFESSIONAL TRADER</h4><p>From Random Trades to Repeatable Results.</p><strong>$24.95 USD</strong><div class="zar-price" data-usd="24.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,4)">🔒 Temporarily Locked</a></article>
+<article class="book-option locked"><h4>🔒 THE WEALTH BUILDER'S CODE</h4><p>Think Bigger. Trade Smarter. Build Your Empire.</p><strong>$29.95 USD</strong><div class="zar-price" data-usd="29.95">ZAR rate loading…</div><a class="btn" href="#" onclick="bookComingSoon(event,5)">🔒 Temporarily Locked</a></article>
 </div>
-<p class="note">Secure payment and purchase verification will be connected before paid downloads are activated.</p>
+<p class="note">All paid books are temporarily locked until further notice. Prices are displayed for reference only; checkout and downloads are unavailable.</p>
 </div>
 
 <div class="card">
@@ -667,7 +667,7 @@ link("signup",LINKS.signup);
 // ===== BOOK BUTTONS / ACCESS NOTICE =====
 function bookComingSoon(e,number){
  e.preventDefault();
- alert("Paid Book "+number+" checkout is not active yet. Secure payment verification must be connected before purchases and downloads can be enabled.");
+ alert("Paid Book "+number+" is temporarily locked until further notice. Checkout and downloads are currently unavailable.");
 }
 function freeBookComingSoon(e){
  e.preventDefault();
