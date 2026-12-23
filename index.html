@@ -281,6 +281,18 @@ footer p{max-width:70ch;margin:4px auto}
 .selected-levels .tp{color:#22ff55}.selected-levels .sl{color:#ff6262;margin-top:8px}
 .selected-level-note{font-size:10px;color:#9fb8a8;margin-top:8px}
 @media(max-width:700px){.chart-card.selected-chart{grid-template-columns:1fr}.chart-card.selected-chart .chart-frame{grid-column:1;grid-row:auto;height:300px;min-height:280px}.selected-market-panel{grid-column:1;grid-row:auto}.selected-price{font-size:26px}}
+/* Collapsible Live Markets groups: closed by default */
+.market-folder{border:1px solid var(--gd);border-radius:12px;margin:10px 0;background:linear-gradient(145deg,#04140a,#020805);box-shadow:0 0 14px #22ff5520;overflow:hidden}
+.market-folder>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;color:var(--gold);font:800 clamp(14px,3.5vw,18px) var(--head);letter-spacing:.06em;cursor:pointer;text-align:left}
+.market-folder>summary::-webkit-details-marker{display:none}
+.market-folder>summary:after{content:'＋';color:var(--g);font-size:22px;line-height:1}
+.market-folder[open]>summary:after{content:'－'}
+.market-folder[open]>summary{border-bottom:1px solid #1d6b34}
+.market-folder .swipe{padding:0 12px}
+.market-folder .forex-scroll{padding:8px 12px 12px}
+.market-folder[open] .forex-scroll{animation:marketSlide .28s ease-out}
+@keyframes marketSlide{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.market-folder[open] .forex-scroll{animation:none}}
 </style>
 <script src="https://unpkg.com/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js"></script>
 <link rel="canonical" href="https://nrwealthempire.github.io/nrwealthempire.-Github.-Io/">
@@ -1252,5 +1264,27 @@ document.getElementById("reviews").before(ad);
 </script>
 
 
+<script>
+/* Convert market headings and their swipe rows into compact dropdown folders. */
+(function(){
+ var heading=document.querySelector('#markets');
+ if(!heading)return;
+ var current=heading.nextElementSibling;
+ while(current){
+  if(current.classList&&current.classList.contains('forex-heading')){
+   var folder=document.createElement('details');folder.className='market-folder';
+   var summary=document.createElement('summary');summary.textContent=current.textContent.trim();
+   current.parentNode.insertBefore(folder,current);
+   folder.appendChild(summary);
+   var next=current.nextElementSibling;
+   folder.appendChild(current);current.style.display='none';
+   while(next&&!(next.classList&&next.classList.contains('forex-heading'))){
+    var following=next.nextElementSibling;folder.appendChild(next);next=following;
+   }
+   current=next;
+  }else{current=current.nextElementSibling;}
+ }
+})();
+</script>
 </body>
 </html>
