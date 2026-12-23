@@ -219,6 +219,24 @@ footer p{max-width:70ch;margin:4px auto}
 .chart-tools button.on{background:var(--gold);color:#1a1200}
 .chart-credit{font-size:10px;color:#9fb8a8;margin-top:6px}
 @media(max-width:700px){.market-charts{grid-template-columns:1fr}.chart-frame{height:300px}}
+/* Selected market chart + signal panel */
+.chart-card.selected-chart{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:10px;align-items:start}
+.chart-card.selected-chart h3,.chart-card.selected-chart .chart-status,.chart-card.selected-chart .chart-tools,.chart-card.selected-chart .chart-credit{grid-column:1/-1}
+.chart-card.selected-chart .chart-frame{grid-column:1;grid-row:5;min-height:340px;height:340px}
+.selected-market-panel{grid-column:2;grid-row:5;background:#020805;border:1px solid var(--gd);border-radius:12px;padding:12px;box-shadow:0 0 15px #22ff5520}
+.selected-signal{font:800 25px var(--head);text-align:center;border:1px solid var(--g);border-radius:10px;padding:10px;margin-bottom:14px;color:var(--gold);background:#09200f}
+.selected-signal.buy{color:#22ff55;border-color:#22ff55;background:#063319}
+.selected-signal.sell{color:#ff6262;border-color:#ff6262;background:#310808}
+.selected-signal.wait{color:var(--gold);border-color:var(--gd);background:#201b08}
+.selected-price-label{font-size:12px;color:#b8c4cd}
+.selected-price{font:800 clamp(22px,4vw,30px) var(--head);color:var(--g);overflow-wrap:anywhere;margin-bottom:12px}
+.selected-detail{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #21432b;padding:10px 0;font-size:13px}
+.selected-detail strong{color:var(--gold)}
+.selected-levels{border:1px solid var(--gold);border-radius:10px;padding:10px;margin-top:12px}
+.selected-levels>div{display:flex;justify-content:space-between;gap:5px;font-weight:800;font-size:13px}
+.selected-levels .tp{color:#22ff55}.selected-levels .sl{color:#ff6262;margin-top:8px}
+.selected-level-note{font-size:10px;color:#9fb8a8;margin-top:8px}
+@media(max-width:700px){.chart-card.selected-chart{grid-template-columns:1fr}.chart-card.selected-chart .chart-frame{grid-column:1;grid-row:auto;height:300px;min-height:280px}.selected-market-panel{grid-column:1;grid-row:auto}.selected-price{font-size:26px}}
 </style>
 <script src="https://unpkg.com/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
@@ -452,7 +470,7 @@ footer p{max-width:70ch;margin:4px auto}
  
  <section class="chart-card"><h3>₿ BITCOIN · BINANCE BTC/USDT</h3><p class="chart-status" id="btc-chart-status" role="status">Connecting to Binance public market data…</p>
  <div class="chart-tools" aria-label="Bitcoin chart interval"><button type="button" data-btc-interval="1m" class="on">1m</button><button type="button" data-btc-interval="5m">5m</button><button type="button" data-btc-interval="15m">15m</button><button type="button" data-btc-interval="1h">1h</button></div>
- <div class="chart-frame" id="btc-binance-chart"></div><p class="chart-credit">Direct Binance public Spot market data · Charts by TradingView Lightweight Charts.</p></section>
+ <div class="chart-frame" id="btc-binance-chart"></div><aside class="selected-market-panel" id="selected-market-panel" aria-live="polite"><div class="selected-signal wait" id="selected-market-signal">WAIT</div><div class="selected-price-label">Current Price</div><div class="selected-price" id="selected-market-price">—</div><div class="selected-detail"><span>Signal</span><strong id="selected-market-signal-text">WAIT</strong></div><div class="selected-detail"><span>Timeframe</span><strong>10m</strong></div><div class="selected-levels"><div class="tp"><span>🎯 TP</span><strong id="selected-market-tp">—</strong></div><div class="sl"><span>🛡 SL</span><strong id="selected-market-sl">—</strong></div></div><p class="selected-level-note">Illustrative levels only (±0.5% from displayed price), not trade instructions.</p></aside><p class="chart-credit">TradingView chart for selected market · Provider prices may differ from your broker.</p></section>
 </div>
 <p class="note" style="text-align:center">Live prices and technical signals use 10-minute (M10) TradingView data where available. BUY/SELL are indicator-based signals, not guarantees. WAIT means no clear directional signal or data is unavailable. Education only, not financial advice.</p>
 
@@ -1131,7 +1149,11 @@ document.getElementById("reviews").after(ad);
   tile.style.cursor="pointer";tile.setAttribute("role","button");tile.setAttribute("tabindex","0");tile.setAttribute("aria-label","Open chart for "+label);
   function openChart(){
    var symbol=symbols[raw]||raw;if(symbol.indexOf(":")<0){symbol=raw.replace(/^biquote:/,"");if(/^[A-Z]{6}$/.test(symbol))symbol="OANDA:"+symbol;}
-   title.textContent="📊 "+label+" · LIVE CHART";status.textContent="Loading selected market chart · "+symbol+" …";host.innerHTML="";host.style.height="320px";
+   title.textContent="📊 "+label+" · LIVE CHART";status.textContent="Loading selected market chart · "+symbol+" …";host.innerHTML="";host.style.height="340px";card.classList.add("selected-chart");
+   var signalEl=tile.querySelector(".sig"),priceEl=tile.querySelector(".px"),signal=(signalEl?signalEl.textContent:"WAIT").trim().toUpperCase(),price=Number((priceEl?priceEl.textContent:"").replace(/,/g,"")),signalClass=signal.toLowerCase();
+   var signalBox=document.getElementById("selected-market-signal"),signalText=document.getElementById("selected-market-signal-text"),priceBox=document.getElementById("selected-market-price"),tpBox=document.getElementById("selected-market-tp"),slBox=document.getElementById("selected-market-sl");
+   signalBox.textContent=signal;signalBox.className="selected-signal "+signalClass;signalText.textContent=signal;priceBox.textContent=isFinite(price)&&price>0?price.toLocaleString("en-US",{maximumFractionDigits:6}):"Price unavailable";
+   if(isFinite(price)&&price>0&&(signal==="BUY"||signal==="SELL")){var tp=price*(signal==="BUY"?1.005:0.995),sl=price*(signal==="BUY"?0.995:1.005);tpBox.textContent=tp.toLocaleString("en-US",{maximumFractionDigits:6});slBox.textContent=sl.toLocaleString("en-US",{maximumFractionDigits:6});}else{tpBox.textContent="—";slBox.textContent="—";}
    var widget=document.createElement("div");widget.className="tradingview-widget-container";widget.style.cssText="width:100%;height:100%";
    var inner=document.createElement("div");inner.className="tradingview-widget-container__widget";inner.style.cssText="width:100%;height:100%";
    var script=document.createElement("script");script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";script.async=true;
