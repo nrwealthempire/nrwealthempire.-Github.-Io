@@ -1265,7 +1265,9 @@ document.getElementById("reviews").before(ad);
 
 
 <script>
-/* Convert market headings and their swipe rows into compact dropdown folders. */
+/* Convert only each market heading, swipe hint and market tile row into a dropdown.
+   All following page sections (social links, email tips, FAQ, CTA, reviews and ads)
+   remain outside the folders and visible on the main page. */
 (function(){
  var heading=document.querySelector('#markets');
  if(!heading)return;
@@ -1278,8 +1280,11 @@ document.getElementById("reviews").before(ad);
    folder.appendChild(summary);
    var next=current.nextElementSibling;
    folder.appendChild(current);current.style.display='none';
-   while(next&&!(next.classList&&next.classList.contains('forex-heading'))){
-    var following=next.nextElementSibling;folder.appendChild(next);next=following;
+   while(next){
+    var following=next.nextElementSibling;
+    folder.appendChild(next);
+    if(next.classList&&next.classList.contains('forex-scroll')){next=following;break;}
+    next=following;
    }
    current=next;
   }else{current=current.nextElementSibling;}
