@@ -751,9 +751,8 @@ loadPane("news");
 // ===== LIVE MARKET TILES: BIQUOTE LIVE PRICE + 15-MINUTE TECHNICAL SIGNAL TEST =====
 var marketAssets=[
  {tile:'.mt[data-s="biquote:XAUUSD"]',symbol:"XAUUSD"},
- {tile:'.mt[data-s="biquote:US30"]',symbol:"US30"},
- {tile:'.mt[data-s="biquote:NAS100"]',symbol:"NAS100"},
- {tile:'.mt[data-s="BINANCE:BTCUSDT"]',symbol:"BTCUSD"},
+ {tile:'.mt[data-s="biquote:US30"]',symbol:"US30_X10"},
+ {tile:'.mt[data-s="biquote:NAS100"]',symbol:"USTEC"},
  {tile:'.mt[data-s="biquote:BTCUSD"]',symbol:"BTCUSD"},
  {tile:'.mt[data-s="biquote:XRPUSD"]',symbol:"XRPUSD"},
  {tile:'.mt[data-s="biquote:BTTUSD"]',symbol:"BTTUSD"},
@@ -810,6 +809,7 @@ function rsi(values,period){
  var rs=(gain/period)/(loss/period);return 100-(100/(1+rs));
 }
 function setMarketStatus(tile,signalName,message){
+ if(!tile)return;
  var signal=tile.querySelector(".sig");
  signal.textContent=signalName.toUpperCase();signal.className="sig "+signalName;
  tile.classList.remove("buy-tile","sell-tile","wait-tile");
