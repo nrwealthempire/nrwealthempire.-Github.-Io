@@ -1115,5 +1115,35 @@ ad.appendChild(document.querySelector(".ad-menu"));
 document.getElementById("reviews").after(ad);
 })();
 </script>
+
+<script>
+/* Live market tile -> selected market chart navigation */
+(function(){
+ var host=document.getElementById("btc-binance-chart"),status=document.getElementById("btc-chart-status"),title=document.querySelector(".chart-card h3"),card=document.querySelector(".chart-card");
+ if(!host||!status||!title||!card)return;
+ var symbols={
+ "biquote:NAS100":"OANDA:NAS100USD","biquote:US30":"OANDA:US30USD","biquote:US500":"OANDA:SPX500USD","biquote:FR40":"OANDA:FR40EUR","biquote:AUS200":"OANDA:AU200AUD","biquote:DE30":"OANDA:DE30EUR","biquote:UK100":"OANDA:UK100GBP","biquote:JP225":"OANDA:JP225USD","biquote:HK50":"OANDA:HK50HKD","biquote:STOXX50":"OANDA:EU50EUR",
+ "biquote:XAUUSD":"OANDA:XAUUSD","biquote:XAGUSD":"OANDA:XAGUSD","biquote:XPTUSD":"OANDA:XPTUSD","biquote:XPDUSD":"OANDA:XPDUSD","biquote:XCUUSD":"OANDA:XCUUSD","biquote:XALUSD":"OANDA:ALIUSD","biquote:XZNUSD":"OANDA:ZNCUSD","biquote:USOIL":"OANDA:WTICOUSD","biquote:UKOIL":"OANDA:BCOUSD","biquote:NATGAS":"OANDA:NATGASUSD",
+ "biquote:BTCUSD":"BINANCE:BTCUSDT","biquote:XRPUSD":"BINANCE:XRPUSDT","biquote:BTTUSD":"BINANCE:BTTUSDT","biquote:NVDA":"NASDAQ:NVDA","biquote:MSFT":"NASDAQ:MSFT","biquote:GOOGL":"NASDAQ:GOOGL","biquote:META":"NASDAQ:META","biquote:AMZN":"NASDAQ:AMZN","biquote:PLTR":"NASDAQ:PLTR","biquote:AMD":"NASDAQ:AMD"
+ };
+ document.querySelectorAll(".mt.forex-tile").forEach(function(tile){
+  var raw=tile.dataset.s||"",h=tile.querySelector("h3"),small=tile.querySelector("small"),label=(h?h.textContent.trim():"Market")+(small?" · "+small.textContent.trim():"");
+  tile.style.cursor="pointer";tile.setAttribute("role","button");tile.setAttribute("tabindex","0");tile.setAttribute("aria-label","Open chart for "+label);
+  function openChart(){
+   var symbol=symbols[raw]||raw;if(symbol.indexOf(":")<0){symbol=raw.replace(/^biquote:/,"");if(/^[A-Z]{6}$/.test(symbol))symbol="OANDA:"+symbol;}
+   title.textContent="📊 "+label+" · LIVE CHART";status.textContent="Loading selected market chart · "+symbol+" …";host.innerHTML="";host.style.height="320px";
+   var widget=document.createElement("div");widget.className="tradingview-widget-container";widget.style.cssText="width:100%;height:100%";
+   var inner=document.createElement("div");inner.className="tradingview-widget-container__widget";inner.style.cssText="width:100%;height:100%";
+   var script=document.createElement("script");script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";script.async=true;
+   script.text=JSON.stringify({autosize:true,symbol:symbol,interval:"10",timezone:"Africa/Johannesburg",theme:"dark",style:"1",locale:"en",allow_symbol_change:true,calendar:false,hide_side_toolbar:false,withdateranges:true,details:false,hotlist:false,save_image:false,studies:[]});
+   widget.appendChild(inner);widget.appendChild(script);host.appendChild(widget);
+   status.textContent="Selected market: "+symbol+" · 10-minute chart. Provider feed availability may vary.";
+   var credit=card.querySelector(".chart-credit");if(credit)credit.textContent="TradingView chart for "+symbol+" · Provider prices may differ from your broker.";
+   card.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  tile.addEventListener("click",openChart);tile.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openChart();}});
+ });
+})();
+</script>
 </body>
 </html>
