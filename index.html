@@ -1131,6 +1131,15 @@ fetch("https://open.er-api.com/v6/latest/USD")
 #adbox summary::after{content:" ▼"}
 #adbox [open] summary::after{content:" ▲"}
 
+
+/* WhatsApp button: gentle neon-green attention pulse */
+@keyframes whatsappPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 12px #25d36655,0 0 0 0 #25d36633}
+  50%{transform:scale(1.035);box-shadow:0 0 24px #25d366bb,0 0 0 7px #25d36600}
+}
+a[href*="wa.me"]{animation:whatsappPulse 1.8s ease-in-out infinite;transform-origin:center}
+a[href*="wa.me"]:hover{animation-duration:1s;filter:brightness(1.12)}
+@media(prefers-reduced-motion:reduce){a[href*="wa.me"]{animation:none}}
 </style>
 
 <script>
