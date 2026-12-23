@@ -585,27 +585,7 @@ footer p{max-width:70ch;margin:4px auto}
 <small>FREEDOM IS POSSIBLE</small>
 </div>
 
-<section class="box" id="reviews" style="margin-top:14px">
-<h2 class="goldtxt" style="font:800 22px var(--head);text-align:center">Customer Reviews</h2>
-<p style="text-align:center">Share your experience with NR Wealth Empire.</p>
-<form class="review-form" onsubmit="reviewComingSoon(event)">
-<label>Your rating</label>
-<div class="review-stars" aria-label="Choose a star rating">
-<button type="button" data-star="1" aria-label="1 star">★</button>
-<button type="button" data-star="2" aria-label="2 stars">★</button>
-<button type="button" data-star="3" aria-label="3 stars">★</button>
-<button type="button" data-star="4" aria-label="4 stars">★</button>
-<button type="button" data-star="5" aria-label="5 stars">★</button>
-</div>
-<input type="hidden" id="review-rating" value="">
-<label for="review-name">Your name</label>
-<input id="review-name" type="text" maxlength="80" placeholder="Enter your name" required>
-<label for="review-message">Your feedback</label>
-<textarea id="review-message" maxlength="1000" placeholder="Write your review here..." required></textarea>
-<button class="btn" type="submit">Submit Review ➤</button>
-<div class="review-note">Reviews will be stored securely and checked by the website owner before they appear publicly. Review submission is not active until a secure review database and moderation system are connected.</div>
-</form>
-</section>
+
 </div>
 
 <footer>
@@ -1101,7 +1081,7 @@ fetch("https://open.er-api.com/v6/latest/USD")
 .drop>summary::after{content:" ▼"}
 .drop[open]>summary::after{content:" ▲"}
 .drop details{text-align:left}
-#adbox{margin-top:14px;padding:48px 14px;text-align:center;position:relative;overflow:hidden}
+#adbox{margin-top:14px;min-height:420px;padding:78px 20px;text-align:center;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #adbox:before{content:"ADVERTISE YOUR BUSINESS HERE • COMING SOON";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f4c542;opacity:.055;font:800 clamp(22px,6vw,48px)/1.25 var(--head);letter-spacing:.08em;pointer-events:none;z-index:0}
 #adbox>*{position:relative;z-index:1}
 #adbox .ad-menu{width:100%}
@@ -1153,7 +1133,7 @@ var ad=document.createElement("section");
 ad.className="box";
 ad.id="adbox";
 ad.appendChild(document.querySelector(".ad-menu"));
-document.getElementById("reviews").before(ad);
+document.querySelector(".cta").after(ad);
 })();
 </script>
 
