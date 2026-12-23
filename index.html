@@ -291,6 +291,9 @@ footer p{max-width:70ch;margin:4px auto}
 .market-folder .swipe{padding:0 12px}
 .market-folder .forex-scroll{padding:8px 12px 12px}
 .market-folder[open] .forex-scroll{animation:marketSlide .28s ease-out}
+.market-detail-content{display:none;margin:12px}
+.market-detail-content.active{display:block}
+.market-detail-content .news{margin-top:12px}
 @keyframes marketSlide{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.market-folder[open] .forex-scroll{animation:none}}
 </style>
@@ -544,18 +547,16 @@ footer p{max-width:70ch;margin:4px auto}
 <div class="mt forex-tile" data-s="OANDA:EURJPY" data-fallbacks="FX_IDC:EURJPY"><div class="market-icon" aria-hidden="true">🇪🇺🇯🇵</div><h3>EUR/JPY</h3><small>Euro / Yen</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
 <div class="mt forex-tile" data-s="OANDA:GBPJPY" data-fallbacks="FX_IDC:GBPJPY"><div class="market-icon" aria-hidden="true">🇬🇧🇯🇵</div><h3>GBP/JPY</h3><small>Pound / Yen</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
 </div>
-<div class="market-charts" aria-label="Live market charts">
- 
- <section class="chart-card"><h3>₿ BITCOIN · BINANCE BTC/USDT</h3><p class="chart-status" id="btc-chart-status" role="status">Connecting to Binance public market data…</p>
- <div class="chart-tools" aria-label="Bitcoin chart interval"><button type="button" data-btc-interval="1m" class="on">1m</button><button type="button" data-btc-interval="5m">5m</button><button type="button" data-btc-interval="15m">15m</button><button type="button" data-btc-interval="1h">1h</button></div>
- <div class="chart-frame" id="btc-binance-chart"></div><aside class="selected-market-panel" id="selected-market-panel" aria-live="polite"><div class="selected-signal wait" id="selected-market-signal">WAIT</div><div class="selected-price-label">Current Price</div><div class="selected-price" id="selected-market-price">—</div><div class="selected-detail"><span>Signal</span><strong id="selected-market-signal-text">WAIT</strong></div><div class="selected-detail"><span>Timeframe</span><strong>10m</strong></div><div class="selected-levels"><div class="tp"><span>🎯 TP</span><strong id="selected-market-tp">—</strong></div><div class="sl"><span>🛡 SL</span><strong id="selected-market-sl">—</strong></div></div><p class="selected-level-note">Illustrative levels only (±0.5% from displayed price), not trade instructions.</p></aside><p class="chart-credit">TradingView chart for selected market · Provider prices may differ from your broker.</p></section>
-</div>
-<p class="note" style="text-align:center">Live prices and technical signals use 10-minute (M10) TradingView data where available. BUY/SELL are indicator-based signals, not guarantees. WAIT means no clear directional signal or data is unavailable. Education only, not financial advice.</p>
-
-<div class="box news">
-<div class="tabs"><button type="button" class="on" data-t="news">📰 Market News</button><button type="button" data-t="cal">📅 Calendar</button></div>
-<div class="pane on" id="pane-news"></div>
-<div class="pane" id="pane-cal"></div>
+<div class="market-detail-content" aria-label="Selected market chart, news and calendar">
+ <div class="market-charts">
+  <section class="chart-card"><h3>📊 SELECTED MARKET · LIVE CHART</h3><p class="chart-status" id="btc-chart-status" role="status">Tap any market tile above to load its live chart and signal details here.</p>
+  <div class="chart-frame" id="btc-binance-chart"></div><aside class="selected-market-panel" id="selected-market-panel" aria-live="polite"><div class="selected-signal wait" id="selected-market-signal">WAIT</div><div class="selected-price-label">Current Price</div><div class="selected-price" id="selected-market-price">—</div><div class="selected-detail"><span>Signal</span><strong id="selected-market-signal-text">WAIT</strong></div><div class="selected-detail"><span>Timeframe</span><strong>10m</strong></div><div class="selected-levels"><div class="tp"><span>🎯 TP</span><strong id="selected-market-tp">—</strong></div><div class="sl"><span>🛡 SL</span><strong id="selected-market-sl">—</strong></div></div><p class="selected-level-note">Illustrative levels only (±0.5% from displayed price), not trade instructions.</p></aside><p class="chart-credit">TradingView chart for selected market · Provider prices may differ from your broker.</p></section>
+ </div>
+ <p class="note" style="text-align:center">Live prices and technical signals use 10-minute (M10) TradingView data where available. BUY/SELL are indicator-based signals, not guarantees. WAIT means no clear directional signal or data is unavailable. Education only, not financial advice.</p>
+ <div class="box news">
+  <div class="tabs"><button type="button" class="on" data-t="news">📰 Market News</button><button type="button" data-t="cal">📅 Calendar</button></div>
+  <div class="pane on" id="pane-news"></div><div class="pane" id="pane-cal"></div>
+ </div>
 </div>
 
 <div class="follow" id="follow">
@@ -1095,70 +1096,6 @@ fetch("https://open.er-api.com/v6/latest/USD")
 });
 
 
-/* ===== LIVE GOLD + DIRECT BINANCE BITCOIN CHARTS ===== */
-(function(){
- var host=document.getElementById("btc-binance-chart"),status=document.getElementById("btc-chart-status");
- var tile=document.querySelector('.mt[data-s="BINANCE:BTCUSDT"]');
- if(!host||!status)return;
- if(!window.LightweightCharts||!window.LightweightCharts.CandlestickSeries){status.textContent="Bitcoin chart library did not load. Check your connection and refresh.";return;}
- var interval="1m",chart=LightweightCharts.createChart(host,{width:host.clientWidth||600,height:320,layout:{background:{type:"solid",color:"#020805"},textColor:"#dce8df",attributionLogo:true},grid:{vertLines:{color:"#153321"},horzLines:{color:"#153321"}},rightPriceScale:{borderColor:"#42634c"},timeScale:{borderColor:"#42634c",timeVisible:true,secondsVisible:false},crosshair:{mode:LightweightCharts.CrosshairMode.Normal}});
- var series=chart.addSeries(LightweightCharts.CandlestickSeries,{upColor:"#22c55e",downColor:"#ef4444",borderUpColor:"#22c55e",borderDownColor:"#ef4444",wickUpColor:"#22c55e",wickDownColor:"#ef4444"});
- var socket=null,retryTimer=null,retryDelay=2000,failed=0,hostIndex=0;
- var hosts=["wss://data-stream.binance.vision:443/stream","wss://stream.binance.com:9443/stream"];
- if(window.ResizeObserver)new ResizeObserver(function(entries){if(entries[0]&&entries[0].contentRect.width>0)chart.applyOptions({width:entries[0].contentRect.width});}).observe(host);
- else window.addEventListener("resize",function(){chart.applyOptions({width:host.clientWidth||600});});
- function setStatus(s){status.textContent=s;}
- function setTilePrice(price){
-  if(!tile)return;
-  var p=tile.querySelector(".px"),u=tile.querySelector(".updated");
-  if(p)p.textContent=Number(price).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-  if(u)u.textContent="Binance live · "+new Date().toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
- }
- function stopSocket(){if(socket){socket.onopen=socket.onmessage=socket.onerror=socket.onclose=null;socket.close();socket=null;}}
- function reconnect(){
-  if(retryTimer)clearTimeout(retryTimer);
-  var wait=Math.min(retryDelay,30000);
-  setStatus("Binance feed disconnected · reconnecting in "+Math.round(wait/1000)+"s…");
-  retryTimer=setTimeout(connect,wait);retryDelay=Math.min(retryDelay*2,30000);
- }
- function connect(){
-  stopSocket();
-  var streams="btcusdt@ticker/btcusdt@kline_"+interval;
-  try{socket=new WebSocket(hosts[hostIndex]+"?streams="+streams);}catch(e){failed++;reconnect();return;}
-  socket.onopen=function(){failed=0;retryDelay=2000;setStatus("Connected to Binance · BTC/USDT · "+interval+" candles · live updates.");};
-  socket.onmessage=function(event){
-   try{
-    var packet=JSON.parse(event.data),data=packet.data||packet;
-    if(data.s==="BTCUSDT"&&data.c&&!data.k){var p=Number(data.c);if(p>0)setTilePrice(p);}
-    if(data.e==="kline"&&data.k){
-     var k=data.k,c={time:Math.floor(Number(k.t)/1000),open:Number(k.o),high:Number(k.h),low:Number(k.l),close:Number(k.c)};
-     if(c.close>0){series.update(c);setTilePrice(c.close);}
-    }
-   }catch(e){}
-  };
-  socket.onerror=function(){setStatus("Binance connection issue · attempting automatic recovery…");};
-  socket.onclose=function(){failed++;if(failed>=2)hostIndex=1-hostIndex;reconnect();};
- }
- function loadHistory(){
-  setStatus("Loading Binance BTC/USDT "+interval+" candles…");
-  fetch("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval="+interval+"&limit=500",{cache:"no-store"})
-  .then(function(r){if(!r.ok)throw Error("Binance returned HTTP "+r.status);return r.json();})
-  .then(function(rows){
-   if(!Array.isArray(rows)||!rows.length)throw Error("No candle history returned");
-   var data=rows.map(function(r){return {time:Math.floor(Number(r[0])/1000),open:Number(r[1]),high:Number(r[2]),low:Number(r[3]),close:Number(r[4])};}).filter(function(c){return Number.isFinite(c.close)&&c.close>0;});
-   series.setData(data);chart.timeScale().fitContent();setTilePrice(data[data.length-1].close);
-   setStatus("Binance history loaded · waiting for live "+interval+" updates…");connect();
-  }).catch(function(e){setStatus("Binance history unavailable ("+e.message+"). Trying live feed…");connect();});
- }
- document.querySelectorAll("[data-btc-interval]").forEach(function(b){b.addEventListener("click",function(){
-  interval=b.dataset.btcInterval;
-  document.querySelectorAll("[data-btc-interval]").forEach(function(x){x.classList.toggle("on",x===b);});
-  stopSocket();if(retryTimer)clearTimeout(retryTimer);retryDelay=2000;failed=0;hostIndex=0;loadHistory();
- });});
- loadHistory();
- document.addEventListener("visibilitychange",function(){if(!document.hidden&&(!socket||socket.readyState===WebSocket.CLOSED)){if(retryTimer)clearTimeout(retryTimer);loadHistory();}});
-})();
-
 // ===== END OF WEBSITE SCRIPTS =====
   </script>
  <style>
@@ -1259,6 +1196,13 @@ document.getElementById("reviews").before(ad);
    card.scrollIntoView({behavior:"smooth",block:"start"});
   }
   tile.addEventListener("click",openChart);tile.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openChart();}});
+  function placeMarketDetails(){
+   var details=document.querySelector(".market-detail-content"),folder=tile.closest(".market-folder");
+   if(details&&folder){folder.appendChild(details);details.classList.add("active");}
+  }
+  tile.addEventListener("click",placeMarketDetails);
+  tile.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){placeMarketDetails();}});
+
  });
 })();
 </script>
