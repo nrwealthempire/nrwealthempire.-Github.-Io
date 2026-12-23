@@ -449,7 +449,7 @@ footer p{max-width:70ch;margin:4px auto}
 <div class="mt forex-tile" data-s="OANDA:GBPJPY" data-fallbacks="FX_IDC:GBPJPY"><div class="market-icon" aria-hidden="true">🇬🇧🇯🇵</div><h3>GBP/JPY</h3><small>Pound / Yen</small><div class="px">…</div><div class="sig wait">WAIT</div><small class="updated">Waiting for M10 data…</small></div>
 </div>
 <div class="market-charts" aria-label="Live market charts">
- <section class="chart-card"><h3>🥇 XAUUSD · GOLD</h3><p class="chart-status" id="gold-chart-status" role="status">Loading TradingView Gold chart…</p><div class="chart-frame" id="gold-tv-chart"></div><p class="chart-credit">TradingView chart · OANDA XAUUSD feed. Provider pricing may differ from your broker.</p></section>
+ 
  <section class="chart-card"><h3>₿ BITCOIN · BINANCE BTC/USDT</h3><p class="chart-status" id="btc-chart-status" role="status">Connecting to Binance public market data…</p>
  <div class="chart-tools" aria-label="Bitcoin chart interval"><button type="button" data-btc-interval="1m" class="on">1m</button><button type="button" data-btc-interval="5m">5m</button><button type="button" data-btc-interval="15m">15m</button><button type="button" data-btc-interval="1h">1h</button></div>
  <div class="chart-frame" id="btc-binance-chart"></div><p class="chart-credit">Direct Binance public Spot market data · Charts by TradingView Lightweight Charts.</p></section>
@@ -993,21 +993,6 @@ fetch("https://open.er-api.com/v6/latest/USD")
 
 /* ===== LIVE GOLD + DIRECT BINANCE BITCOIN CHARTS ===== */
 (function(){
- var goldHost=document.getElementById("gold-tv-chart"),goldStatus=document.getElementById("gold-chart-status");
- if(goldHost&&goldStatus){
-  try{
-   var widget=document.createElement("div"),script=document.createElement("script");
-   widget.className="tradingview-widget-container";
-   var widgetBody=document.createElement("div");
-   widgetBody.className="tradingview-widget-container__widget";
-   widget.appendChild(widgetBody);
-   script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-   script.async=true;
-   script.text=JSON.stringify({autosize:true,symbol:"OANDA:XAUUSD",interval:"10",timezone:"Africa/Johannesburg",theme:"dark",style:"1",locale:"en",allow_symbol_change:false,calendar:false,hide_side_toolbar:false,withdateranges:true,details:false,hotlist:false,save_image:false,studies:[],support_host:"https://www.tradingview.com"});
-   widget.appendChild(script);goldHost.appendChild(widget);
-   goldStatus.textContent="TradingView Gold chart requested · M10 timeframe.";
-  }catch(error){goldStatus.textContent="Gold chart could not be started. Please refresh.";}
- }
  var host=document.getElementById("btc-binance-chart"),status=document.getElementById("btc-chart-status");
  var tile=document.querySelector('.mt[data-s="BINANCE:BTCUSDT"]');
  if(!host||!status)return;
