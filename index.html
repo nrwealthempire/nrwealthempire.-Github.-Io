@@ -421,6 +421,17 @@ footer p{max-width:70ch;margin:4px auto}
 }
 </style>
 
+<style>
+/* NRFX V2 Bot collapsible dashboard summary */
+.nrfx-bot-dropdown>summary{list-style:none;display:flex;flex-direction:column;align-items:center;gap:7px;padding:17px 14px;text-align:center;cursor:pointer;background:linear-gradient(110deg,#071b0d,#020805 55%,#10200d)}
+.nrfx-bot-dropdown>summary::-webkit-details-marker{display:none}
+.nrfx-bot-dropdown>summary:after{content:'＋ OPEN BOT DETAILS';display:inline-block;margin-top:5px;padding:8px 17px;border:1px solid var(--gold);border-radius:99px;color:#1a1200;background:linear-gradient(180deg,#ffe58a,#d9a321 55%,#a8761a);font:800 11px var(--body);letter-spacing:.04em;box-shadow:0 0 14px #f4c54244}
+.nrfx-bot-dropdown[open]>summary:after{content:'－ CLOSE BOT DETAILS'}
+.nrfx-bot-dropdown>summary .nrfx-bot-status{display:inline-block;border:1px solid var(--gd);border-radius:99px;padding:6px 12px;color:#ffcf8a;font-size:11px;font-weight:800}
+.nrfx-bot-content{padding:14px;border-top:1px solid #1d6b34}
+.nrfx-bot-content p{margin-bottom:9px}
+@media(prefers-reduced-motion:reduce){.nrfx-bot-dropdown>summary:after{transition:none}}
+</style>
 </head>
 
 <body>
@@ -687,17 +698,21 @@ footer p{max-width:70ch;margin:4px auto}
 
 
 <h2 class="sect" id="trading-bots"><span class="goldtxt">Trading Bots</span></h2>
-<section id="nrfx-dashboard" style="margin-top:22px">
- <div class="box nrfx-bot-dropdown nrfx-bot-locked" aria-label="NRFX V2 Trading Bot locked">
-  <div style="text-align:center;padding:18px 12px">
+<section id="nrfx-dashboard" style="margin-top:12px">
+ <details class="box nrfx-bot-dropdown nrfx-bot-locked" aria-label="NRFX V2 Trading Bot dropdown">
+  <summary>
+   <span class="nrfx-bot-title">🤖 NRFX V2 TRADING BOT</span>
+   <span class="nrfx-bot-subtitle">Automated trading dashboard · XAUUSD · US30 · NAS100</span>
+   <span class="nrfx-bot-status">🔐 LOCKED · DEMO SETUP IN PROGRESS</span>
+  </summary>
+  <div class="nrfx-bot-content" style="text-align:center">
    <div style="font-size:34px;line-height:1.2;margin-bottom:8px" aria-hidden="true">🔒</div>
-   <h2 class="nrfx-bot-title" style="margin:0 0 8px">NRFX V2 TRADING BOT</h2>
-   <p style="color:#ffcf8a;font-weight:800;letter-spacing:1px;margin:0 0 12px">DASHBOARD LOCKED</p>
+   <h2 class="nrfx-bot-title" style="margin:0 0 8px">DASHBOARD LOCKED</h2>
    <p style="color:#c8d9ce;max-width:620px;margin:0 auto 14px">The NRFX V2 dashboard is temporarily locked while the demo trading system is being prepared. No dashboard controls or account information are available yet.</p>
    <div style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;border:1px solid var(--gd);border-radius:999px;padding:8px 14px;color:#ffcf8a;font-size:12px;font-weight:800">🔐 LOCKED · DEMO SETUP IN PROGRESS</div>
    <p style="color:#aebbb4;font-size:12px;max-width:620px;margin:14px auto 0">This section will only be opened after the VPS is connected, the MT5 demo account connection is verified, and the secure dashboard data feed has been tested. Live trading remains disabled during testing.</p>
   </div>
- </div>
+ </details>
 </section>
 
 <div class="follow" id="follow">
