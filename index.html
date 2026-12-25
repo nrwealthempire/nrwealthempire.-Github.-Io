@@ -394,6 +394,7 @@ footer p{max-width:70ch;margin:4px auto}
 <a onclick="openP('p-vision')">👁 Vision ▾</a>
 <a href="#business">💼 Business</a>
 <a href="#markets">📈 Markets</a>
+<a href="#nrfx-dashboard">🤖 NRFX Bot</a>
 <a href="#follow">👥 Follow</a>
 <a onclick="openP('p-contact')">✉️ Contact ▾</a>
 </nav>
@@ -647,6 +648,39 @@ footer p{max-width:70ch;margin:4px auto}
   <div class="pane on" id="pane-news"></div><div class="pane" id="pane-cal"></div>
  </div>
 </div>
+
+
+<section class="box" id="nrfx-dashboard" style="margin-top:22px">
+  <h2 class="sect"><span class="goldtxt">NRFX V2 Trading Dashboard</span></h2>
+  <p style="text-align:center;color:#c8d9ce;margin:-4px auto 14px;max-width:720px">Your NRFX V2 command centre. The trading engine runs separately on the MT5 VPS; this page will display verified account and bot data once a secure connection is configured.</p>
+  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+    <span class="tg" style="border:1px solid #f4c542">DEMO MODE ONLY</span>
+    <span class="tg" style="border:1px solid #ffb347;color:#ffcf8a">VPS NOT CONNECTED</span>
+  </div>
+  <div class="cards c3">
+    <article class="card"><h3>Bot connection</h3><p id="nrfx-bot-status">Awaiting MT5 VPS connection</p></article>
+    <article class="card"><h3>Account mode</h3><p>Demo only · ZAR account required</p></article>
+    <article class="card"><h3>Daily risk guard</h3><p>Maximum daily loss: R50</p></article>
+    <article class="card"><h3>Daily trade limit</h3><p>Maximum 2 entries per server day</p></article>
+    <article class="card"><h3>Risk per trade</h3><p>Up to R25, subject to 0.5% equity cap</p></article>
+    <article class="card"><h3>Markets monitored</h3><p>XAUUSD · US30 · NAS100</p></article>
+  </div>
+  <h3 style="color:var(--gold);font:800 17px var(--head);margin:14px 0 7px">Account snapshot</h3>
+  <div class="cards c3">
+    <article class="card"><p>Balance</p><h3>—</h3><p>Not connected</p></article>
+    <article class="card"><p>Equity</p><h3>—</h3><p>Not connected</p></article>
+    <article class="card"><p>Today's net P/L</p><h3>—</h3><p>Not connected</p></article>
+  </div>
+  <h3 style="color:var(--gold);font:800 17px var(--head);margin:14px 0 7px">Latest bot activity</h3>
+  <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:460px">
+      <thead><tr style="color:var(--gold);text-align:left"><th style="padding:9px;border-bottom:1px solid var(--gd)">Time</th><th style="padding:9px;border-bottom:1px solid var(--gd)">Market</th><th style="padding:9px;border-bottom:1px solid var(--gd)">Signal / trade</th><th style="padding:9px;border-bottom:1px solid var(--gd)">Result</th></tr></thead>
+      <tbody><tr><td colspan="4" style="padding:12px;color:#b8c4cd;text-align:center">No verified VPS activity received yet. Demo trades will appear here after the secure data connection is installed.</td></tr></tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:12px">This dashboard is currently a display shell. It does not connect to Exness, place orders, or expose broker credentials. Live account figures and trade history will only appear after a secure, authenticated VPS-to-dashboard feed is built and tested. Do not enter passwords or API secrets on this page.</p>
+  <p style="text-align:center;margin-top:12px"><a class="btn sm" href="https://github.com/nrwealthempire/nrwealthempire.-Github.-Io/tree/nrfx-v2-demo-bot/NRFX-V2-DemoBot" target="_blank" rel="noopener noreferrer">View NRFX V2 Demo Bot Files ↗</a></p>
+</section>
 
 <div class="follow" id="follow">
 <div class="t goldtxt">Follow Our Journey!</div>
