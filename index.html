@@ -327,6 +327,13 @@ footer p{max-width:70ch;margin:4px auto}
 @keyframes electricGlow{0%,88%,100%{filter:drop-shadow(0 0 6px #22ff5570)}91%{filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 30px #22ff55)}94%{filter:drop-shadow(0 0 5px #22ff55)}}
 @keyframes empireVoltage{0%,88%,100%{text-shadow:0 0 5px #22ff55,0 0 15px #22ff55,0 0 32px #22ff5590}91%{text-shadow:0 0 10px #fff,0 0 28px #22ff55,0 0 48px #22ff55}94%{text-shadow:0 0 3px #22ff55,0 0 10px #22ff55}}
 @media(prefers-reduced-motion:reduce){.hero h1.electric-title,.hero h1.electric-title b{animation:none}.hero h1.electric-title.flash .voltage-svg path{animation:none;opacity:0}}
+
+/* Market tiles: crisp logo/flag artwork instead of emoji placeholders */
+.mt .market-icon{width:38px;height:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 5px;flex:0 0 38px}
+.mt .market-icon img{display:block;width:34px;height:34px;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 5px #f4c54230)}
+.mt .market-icon .pair-flags{display:flex;align-items:center;justify-content:center;gap:0}
+.mt .market-icon .pair-flags img{width:24px;height:18px;object-fit:cover;border:1px solid #ffffff40;border-radius:2px}
+.mt .market-icon .logo-fallback{font-size:25px;line-height:1}
 </style>
 <script src="https://unpkg.com/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js"></script>
 <link rel="canonical" href="https://nrwealthempire.github.io/nrwealthempire.-Github.-Io/">
@@ -1261,6 +1268,44 @@ document.querySelector(".cta").after(ad);
   function flash(){title.classList.add('flash');setTimeout(function(){title.classList.remove('flash');},620);setTimeout(flash,1300+Math.random()*2200);}
   setTimeout(flash,700);
  }
+})();
+</script>
+
+<script>
+/* Add authentic brand marks and currency flags to market tiles; price/signal logic is untouched. */
+(function(){
+ var logos={
+  NAS100:{url:'https://cdn.simpleicons.org/nasdaq/00A1E0',alt:'Nasdaq logo'},
+  BTCUSD:{url:'https://cdn.simpleicons.org/bitcoin/F7931A',alt:'Bitcoin logo'},
+  XRPUSD:{url:'https://cdn.simpleicons.org/ripple/23292F',alt:'XRP logo'},
+  BTTUSD:{url:'https://cdn.simpleicons.org/bittorrent/00AAE4',alt:'BitTorrent logo'},
+  NVDA:{url:'https://cdn.simpleicons.org/nvidia/76B900',alt:'NVIDIA logo'},
+  MSFT:{url:'https://cdn.simpleicons.org/microsoft/737373',alt:'Microsoft logo'},
+  GOOGL:{url:'https://cdn.simpleicons.org/google/4285F4',alt:'Google logo'},
+  META:{url:'https://cdn.simpleicons.org/meta/0866FF',alt:'Meta logo'},
+  AMZN:{url:'https://cdn.simpleicons.org/amazon/FF9900',alt:'Amazon logo'},
+  PLTR:{url:'https://cdn.simpleicons.org/palantir/101010',alt:'Palantir logo'},
+  AMD:{url:'https://cdn.simpleicons.org/amd/ED1C24',alt:'AMD logo'}
+ };
+ var flags={
+  US:'us',EU:'eu',GB:'gb',JP:'jp',AU:'au',CA:'ca',CH:'ch',NZ:'nz',
+  DE:'de',FR:'fr',HK:'hk'
+ };
+ function flag(code){return 'https://flagcdn.com/w80/'+(flags[code]||code.toLowerCase())+'.png';}
+ function makeImg(url,alt){var img=document.createElement('img');img.src=url;img.alt=alt;img.loading='lazy';img.onerror=function(){this.remove();};return img;}
+ document.querySelectorAll('.mt.forex-tile').forEach(function(tile){
+  var symbol=(tile.dataset.s||'').replace(/^biquote:/,'').replace(/^OANDA:/,'');
+  var holder=tile.querySelector('.market-icon');if(!holder)return;
+  if(logos[symbol]){holder.textContent='';holder.appendChild(makeImg(logos[symbol].url,logos[symbol].alt));return;}
+  var pair=(tile.querySelector('h3')||{}).textContent||'';
+  if(pair.indexOf('/')>-1&&pair.length===7){
+   var codes=[pair.slice(0,3),pair.slice(4,7)],wrap=document.createElement('span');wrap.className='pair-flags';
+   codes.forEach(function(code){var country=code==='USD'?'US':code==='EUR'?'EU':code==='GBP'?'GB':code==='JPY'?'JP':code==='AUD'?'AU':code==='CAD'?'CA':code==='CHF'?'CH':code==='NZD'?'NZ':code;wrap.appendChild(makeImg(flag(country),code+' flag'));});
+   holder.textContent='';holder.appendChild(wrap);return;
+  }
+  var countryBySymbol={US30:'us',US500:'us',FR40:'fr',AUS200:'au',DE30:'de',UK100:'gb',JP225:'jp',HK50:'hk',STOXX50:'eu'};
+  if(countryBySymbol[symbol]){holder.textContent='';holder.appendChild(makeImg(flag(countryBySymbol[symbol]),'Market region flag'));return;}
+ });
 })();
 </script>
 </body>
