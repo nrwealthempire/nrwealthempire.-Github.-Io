@@ -687,9 +687,9 @@ footer p{max-width:70ch;margin:4px auto}
 <div class="market-detail-content" aria-label="Selected market chart, news and calendar">
  <div class="market-charts">
   <section class="chart-card"><h3>📊 SELECTED MARKET · LIVE CHART</h3><p class="chart-status" id="btc-chart-status" role="status">Tap any market tile above to load its live chart and signal details here.</p>
-  <div class="chart-frame" id="btc-binance-chart"></div><aside class="selected-market-panel" id="selected-market-panel" aria-live="polite"><div class="selected-signal wait" id="selected-market-signal">WAIT</div><div class="selected-price-label">Current Price</div><div class="selected-price" id="selected-market-price">—</div><div class="selected-detail"><span>Signal</span><strong id="selected-market-signal-text">WAIT</strong></div><div class="selected-detail"><span>Timeframe</span><strong>10m</strong></div><div class="selected-levels"><div class="tp"><span>🎯 TP</span><strong id="selected-market-tp">—</strong></div><div class="sl"><span>🛡 SL</span><strong id="selected-market-sl">—</strong></div></div><p class="selected-level-note">Illustrative levels only (±0.5% from displayed price), not trade instructions.</p></aside><p class="chart-credit">TradingView chart for selected market · Provider prices may differ from your broker.</p></section>
+  <div class="chart-frame" id="btc-binance-chart"></div><aside class="selected-market-panel" id="selected-market-panel" aria-live="polite"><div class="selected-signal wait" id="selected-market-signal">WAIT</div><div class="selected-price-label">Current Price</div><div class="selected-price" id="selected-market-price">—</div><div class="selected-detail"><span>Signal</span><strong id="selected-market-signal-text">WAIT</strong></div><div class="selected-detail"><span>Indicator</span><strong>UT Bot · Key 2 / ATR 10</strong></div><div class="selected-detail"><span>Timeframe</span><strong>10m</strong></div><div class="selected-levels"><div class="tp"><span>🎯 TP</span><strong id="selected-market-tp">—</strong></div><div class="sl"><span>🛡 SL</span><strong id="selected-market-sl">—</strong></div></div><p class="selected-level-note">Illustrative levels only (±0.5% from displayed price), not trade instructions.</p></aside><p class="chart-credit">TradingView chart for selected market · Provider prices may differ from your broker.</p></section>
  </div>
- <p class="note" style="text-align:center">Live prices and technical signals use 10-minute (M10) TradingView data where available. BUY/SELL are indicator-based signals, not guarantees. WAIT means no clear directional signal or data is unavailable. Education only, not financial advice.</p>
+ <p class="note" style="text-align:center">Live prices and technical signals use 10-minute (M10) candles where available. UT Bot settings: Key Value 2, ATR Period 10. BUY/SELL indicate ATR-trailing-stop trend; WAIT means no clear signal or candle data unavailable. Education only, not financial advice.</p>
  <div class="box news">
   <div class="tabs"><button type="button" class="on" data-t="news">📰 Market News</button><button type="button" data-t="cal">📅 Calendar</button></div>
   <div class="pane on" id="pane-news"></div><div class="pane" id="pane-cal"></div>
@@ -981,7 +981,7 @@ document.querySelectorAll(".tabs button").forEach(function(button){
 });
 loadPane("news");
 
-// ===== LIVE MARKET TILES: BIQUOTE LIVE PRICE + 15-MINUTE TECHNICAL SIGNAL TEST =====
+// ===== LIVE MARKET TILES: BIQUOTE LIVE PRICE + UT BOT M10 SIGNAL TEST =====
 var marketAssets=[
  {tile:'.mt[data-s="biquote:XAUUSD"]',symbol:"XAUUSD"},
  {tile:'.mt[data-s="biquote:US30"]',symbol:"US30_X10"},
@@ -1066,22 +1066,28 @@ function refreshMarketTile(asset,tick){
   setMarketStatus(tile,"wait","biquote · "+changeText+" · market closed/stale");
   return Promise.resolve();
  }
- return fetchJson("https://biquote.io/api/"+asset.symbol+"/ohlc?interval=15m&limit=100").then(function(candleData){
-  // Normalize candle values defensively: some feed wrappers serialize numeric
-  // OHLC values as strings, and the forming candle must not affect the signal.
+ return fetchJson("https://biquote.io/api/"+asset.symbol+"/ohlc?interval=10m&limit=100").then(function(candleData){
+  // UT Bot ATR trailing-stop signal on closed 10-minute candles.
+  // Key Value = 2; ATR Period = 10. Uses Wilder-style ATR smoothing.
   var rawBars=Array.isArray(candleData)?candleData:(candleData&&Array.isArray(candleData.bars)?candleData.bars:[]);
-  var bars=rawBars.filter(function(b){return b&&b.isOpen!==true&&b.close!==null&&b.close!==undefined&&isFinite(Number(b.close));});
-  var closes=bars.map(function(b){return Number(b.close);});
-  var fast=ema(closes,9),slow=ema(closes,21),momentum=rsi(closes,14),last=closes[closes.length-1],sig="wait";
-  // Trend-following signal: EMA alignment + price confirmation + RSI side.
-  // Previous 30–70 RSI caps blocked otherwise valid strong momentum signals.
-  if(fast!==null&&slow!==null&&momentum!==null&&isFinite(last)){
-   if(fast>slow&&last>fast&&momentum>50)sig="buy";
-   else if(fast<slow&&last<fast&&momentum<50)sig="sell";
+  var bars=rawBars.filter(function(b){return b&&b.isOpen!==true&&b.close!==null&&b.close!==undefined&&isFinite(Number(b.close))&&isFinite(Number(b.high))&&isFinite(Number(b.low));});
+  var closes=bars.map(function(b){return Number(b.close);}),highs=bars.map(function(b){return Number(b.high);}),lows=bars.map(function(b){return Number(b.low);});
+  var tr=[],stop=[],state=[],sig="wait",keyValue=2,atrPeriod=10,atrValue=null;
+  for(var i=0;i<bars.length;i++){
+   var prevClose=i?closes[i-1]:closes[i];
+   tr.push(Math.max(highs[i]-lows[i],Math.abs(highs[i]-prevClose),Math.abs(lows[i]-prevClose)));
+   if(i<atrPeriod-1){stop.push(null);state.push("wait");continue;}
+   if(i===atrPeriod-1)atrValue=tr.slice(0,atrPeriod).reduce(function(sum,v){return sum+v;},0)/atrPeriod;
+   else atrValue=((atrValue*(atrPeriod-1))+tr[i])/atrPeriod;
+   var loss=keyValue*atrValue,prev=i?closes[i-1]:closes[i],prevStop=i>atrPeriod-1?stop[i-1]:(closes[i]-loss);
+   var currentStop=closes[i]>prevStop&&prev>prevStop?Math.max(prevStop,closes[i]-loss):closes[i]<prevStop&&prev<prevStop?Math.min(prevStop,closes[i]+loss):closes[i]>prevStop?closes[i]-loss:closes[i]+loss;
+   stop.push(currentStop);
+   state.push(closes[i]>currentStop?"buy":closes[i]<currentStop?"sell":"wait");
   }
-  setMarketStatus(tile,sig,"biquote · M15 EMA9/21 trend + RSI14 filter · "+changeText+" · "+quoteTime.toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit"}));
+  if(state.length&&state[state.length-1])sig=state[state.length-1];
+  setMarketStatus(tile,sig,"biquote · UT Bot Key 2 / ATR 10 · M10 · "+changeText+" · "+quoteTime.toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit"}));
  }).catch(function(){
-  setMarketStatus(tile,"wait","Price live · technical candles unavailable · retrying");
+  setMarketStatus(tile,"wait","Price live · 10-minute candles unavailable · retrying");
  });
 }
 var marketLoadInProgress=false;
@@ -1320,7 +1326,7 @@ document.querySelector(".cta").after(ad);
    var script=document.createElement("script");script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";script.async=true;
    script.text=JSON.stringify({autosize:true,symbol:symbol,interval:"10",timezone:"Africa/Johannesburg",theme:"dark",style:"1",locale:"en",allow_symbol_change:true,calendar:false,hide_side_toolbar:false,withdateranges:true,details:false,hotlist:false,save_image:false,studies:[]});
    widget.appendChild(inner);widget.appendChild(script);host.appendChild(widget);
-   status.textContent="Selected market: "+symbol+" · 10-minute chart. Provider feed availability may vary.";
+   status.textContent="Selected market: "+symbol+" · 10-minute chart. UT Bot Key 2 / ATR 10 signals appear on the market tiles; TradingView embed itself does not load the custom UT Bot script.";
    var credit=card.querySelector(".chart-credit");if(credit)credit.textContent="TradingView chart for "+symbol+" · Provider prices may differ from your broker.";
    card.scrollIntoView({behavior:"smooth",block:"start"});
   }
