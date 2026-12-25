@@ -334,6 +334,15 @@ footer p{max-width:70ch;margin:4px auto}
 .mt .market-icon .pair-flags{display:flex;align-items:center;justify-content:center;gap:0}
 .mt .market-icon .pair-flags img{width:24px;height:18px;object-fit:cover;border:1px solid #ffffff40;border-radius:2px}
 .mt .market-icon .logo-fallback{font-size:25px;line-height:1}
+/* Paid and free book collection dropdowns */
+.book-collection-drop{border:1px solid var(--gd);border-top:2px solid var(--gold);border-radius:12px;padding:0;margin:12px 0;background:linear-gradient(145deg,#04140a,#020805);box-shadow:0 0 18px #22ff5522}
+.book-collection-drop>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:15px 14px;font:800 17px var(--head);color:var(--gold);cursor:pointer}
+.book-collection-drop>summary::-webkit-details-marker{display:none}
+.book-collection-drop>summary:after{content:"＋";font-size:20px;color:var(--g)}
+.book-collection-drop[open]>summary:after{content:"－"}
+.book-count{font:700 11px var(--body);color:#9fb8a8;background:#22ff5515;border:1px solid #1d6b34;border-radius:99px;padding:4px 9px}
+.book-drop-content{padding:0 12px 12px}
+.book-drop-content>h3{font:800 18px var(--head);color:var(--gold);margin:4px 0 6px}
 </style>
 <script src="https://unpkg.com/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js"></script>
 <link rel="canonical" href="https://nrwealthempire.github.io/nrwealthempire.-Github.-Io/">
@@ -440,7 +449,9 @@ footer p{max-width:70ch;margin:4px auto}
 <h2 class="goldtxt">NRFX Trading Books</h2>
 <p>Beginner-friendly books and guides that explain trading concepts, risk awareness and learning steps clearly and practically.</p>
 
-<div class="card">
+<details class="book-collection-drop">
+<summary>📚 Paid Books Collection <span class="book-count">5 premium titles</span></summary>
+<div class="book-drop-content">
 <h3>Paid Book Collection</h3>
 <p>Choose a book to view its price. Prices are in USD; rand amounts are indicative conversions using the latest available exchange rate. Checkout currency remains USD.</p>
 <div class="book-scroll">
@@ -453,7 +464,12 @@ footer p{max-width:70ch;margin:4px auto}
 <p class="note">All paid books are temporarily locked until further notice. Prices are displayed for reference only; checkout and downloads are unavailable.</p>
 </div>
 
-<div class="card">
+</div>
+</details>
+
+<details class="book-collection-drop">
+<summary>📖 Free Books <span class="book-count">10 free learning guides</span></summary>
+<div class="book-drop-content">
 <h3>Free Books</h3>
 <p>Download free books to start learning.</p>
 <div class="book-scroll">
@@ -472,6 +488,8 @@ footer p{max-width:70ch;margin:4px auto}
 </div>
 <p class="note">Free Books 1–10 are available to read online. Open any book and use Print / Save as PDF to keep a copy.</p>
 </div>
+</div>
+</details>
 </section>
 
 <section class="panel box" id="p-zm">
