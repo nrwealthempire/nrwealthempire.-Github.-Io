@@ -310,6 +310,23 @@ footer p{max-width:70ch;margin:4px auto}
 .market-detail-content .news{margin-top:12px}
 @keyframes marketSlide{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.market-folder[open] .forex-scroll{animation:none}}
+
+/* Realistic electric-voltage animation for the Wealth Empire hero title */
+.hero h1.electric-title{position:relative;isolation:isolate;filter:drop-shadow(0 0 7px #22ff5570);animation:electricGlow 2.8s ease-in-out infinite}
+.hero h1.electric-title b{ text-shadow:0 0 5px #22ff55,0 0 15px #22ff55,0 0 32px #22ff5590;animation:empireVoltage 2.1s steps(1,end) infinite}
+.hero h1.electric-title .goldtxt{text-shadow:0 0 5px #f4c542,0 0 15px #f4c542,0 0 30px #f4c54280}
+.hero .voltage-svg{position:absolute;inset:-18% -3%;width:106%;height:136%;overflow:visible;pointer-events:none;z-index:3}
+.voltage-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor)}
+.voltage-svg .bolt-green{stroke:#25ff45;stroke-width:2.5;color:#25ff45}
+.voltage-svg .bolt-gold{stroke:#ffe36b;stroke-width:2;color:#ffe36b}
+.voltage-svg .bolt-core{stroke:#fff;stroke-width:1.1;opacity:0}
+.hero h1.electric-title.flash .voltage-svg path{animation:realBoltFlash .52s steps(1,end) both}
+.hero h1.electric-title.flash .voltage-svg path:nth-child(2n){animation-delay:.06s}
+.hero h1.electric-title.flash .voltage-svg path:nth-child(3n){animation-delay:.13s}
+@keyframes realBoltFlash{0%,12%,32%,52%,100%{opacity:0}5%,18%,26%,42%{opacity:.95}8%,22%,48%{opacity:.18}}
+@keyframes electricGlow{0%,88%,100%{filter:drop-shadow(0 0 6px #22ff5570)}91%{filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 30px #22ff55)}94%{filter:drop-shadow(0 0 5px #22ff55)}}
+@keyframes empireVoltage{0%,88%,100%{text-shadow:0 0 5px #22ff55,0 0 15px #22ff55,0 0 32px #22ff5590}91%{text-shadow:0 0 10px #fff,0 0 28px #22ff55,0 0 48px #22ff55}94%{text-shadow:0 0 3px #22ff55,0 0 10px #22ff55}}
+@media(prefers-reduced-motion:reduce){.hero h1.electric-title,.hero h1.electric-title b{animation:none}.hero h1.electric-title.flash .voltage-svg path{animation:none;opacity:0}}
 </style>
 <script src="https://unpkg.com/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js"></script>
 <link rel="canonical" href="https://nrwealthempire.github.io/nrwealthempire.-Github.-Io/">
@@ -1221,6 +1238,28 @@ document.querySelector(".cta").after(ad);
    }
    current=next;
   }else{current=current.nextElementSibling;}
+ }
+})();
+</script>
+
+<script>
+/* Animated branching lightning flashes over the existing hero text */
+(function(){
+ var title=document.querySelector('.hero h1');if(!title)return;
+ title.classList.add('electric-title');
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('class','voltage-svg');svg.setAttribute('viewBox','0 0 1000 150');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+ function bolt(points,cls){var p=document.createElementNS(ns,'path');p.setAttribute('d',points);p.setAttribute('class',cls);svg.appendChild(p);}
+ bolt('M20 5 L65 28 L92 24 L128 57 L163 49 L205 82 L238 73 L278 102 L310 96 L350 126','bolt-green');
+ bolt('M980 0 L930 25 L900 20 L862 52 L830 44 L790 78 L755 70 L715 102 L680 94 L640 128','bolt-green');
+ bolt('M350 0 L370 24 L350 40 L390 58 L372 77 L425 94 L405 116 L455 145','bolt-gold');
+ bolt('M650 0 L630 22 L655 42 L610 62 L630 81 L575 99 L595 120 L545 148','bolt-gold');
+ bolt('M110 35 L140 50 L125 65 L170 77 L155 92 L205 110','bolt-core');
+ bolt('M890 32 L860 49 L875 63 L830 80 L845 95 L795 112','bolt-core');
+ title.appendChild(svg);
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  function flash(){title.classList.add('flash');setTimeout(function(){title.classList.remove('flash');},620);setTimeout(flash,1300+Math.random()*2200);}
+  setTimeout(flash,700);
  }
 })();
 </script>
