@@ -1,0 +1,25 @@
+{
+  "name": "NR Wealth Empire",
+  "short_name": "NR Wealth",
+  "description": "Trading education, books, AI tools and wealth-building resources.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#020805",
+  "theme_color": "#020805",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "nr-wealth-empire-black.png?v=3",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "nr-wealth-empire-black.png?v=3",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
