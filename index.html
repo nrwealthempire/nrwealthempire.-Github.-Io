@@ -295,6 +295,19 @@ footer p{max-width:70ch;margin:4px auto}
 .selected-levels .tp{color:#22ff55}.selected-levels .sl{color:#ff6262;margin-top:8px}
 .selected-level-note{font-size:10px;color:#9fb8a8;margin-top:8px}
 @media(max-width:700px){.chart-card.selected-chart{grid-template-columns:1fr}.chart-card.selected-chart .chart-frame{grid-column:1;grid-row:auto;height:300px;min-height:280px}.selected-market-panel{grid-column:1;grid-row:auto}.selected-price{font-size:26px}}
+/* NRFX V2 Trading Bot dashboard dropdown, positioned directly below Live Markets */
+.nrfx-bot-dropdown{padding:0;overflow:hidden;border:1px solid var(--gd);background:linear-gradient(145deg,#04140a,#020805);box-shadow:0 0 18px #22ff5530}
+.nrfx-bot-dropdown>summary{list-style:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:17px 14px;text-align:center;cursor:pointer;background:linear-gradient(110deg,#071b0d,#020805 55%,#10200d)}
+.nrfx-bot-dropdown>summary::-webkit-details-marker{display:none}
+.nrfx-bot-dropdown>summary:after{content:'＋ OPEN DASHBOARD';display:inline-block;margin-top:5px;padding:7px 16px;border:1px solid var(--gold);border-radius:99px;color:#1a1200;background:linear-gradient(180deg,#ffe58a,#d9a321 55%,#a8761a);font:800 11px var(--body);letter-spacing:.04em}
+.nrfx-bot-dropdown[open]>summary:after{content:'－ CLOSE DASHBOARD'}
+.nrfx-bot-title{font:800 clamp(20px,5vw,29px) var(--head);letter-spacing:.045em;background:linear-gradient(180deg,#fff3b0,#f4c542 45%,#a8761a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nrfx-bot-subtitle{font-size:12px;color:#b8c4bd}
+.nrfx-bot-content{padding:14px}
+.nrfx-bot-content .cards{margin:10px 0}
+.nrfx-bot-content .sect{margin:12px 0}
+@media(max-width:480px){.nrfx-bot-content{padding:10px}.nrfx-bot-dropdown>summary{padding:14px 9px}}
+
 /* Collapsible Live Markets groups: closed by default */
 .market-folder{border:1px solid var(--gd);border-radius:12px;margin:10px 0;background:linear-gradient(145deg,#04140a,#020805);box-shadow:0 0 14px #22ff5520;overflow:hidden}
 .market-folder>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;color:var(--gold);font:800 clamp(14px,3.5vw,18px) var(--head);letter-spacing:.06em;cursor:pointer;text-align:left}
@@ -650,9 +663,14 @@ footer p{max-width:70ch;margin:4px auto}
 </div>
 
 
-<section class="box" id="nrfx-dashboard" style="margin-top:22px">
-  <h2 class="sect"><span class="goldtxt">NRFX V2 Trading Dashboard</span></h2>
-  <p style="text-align:center;color:#c8d9ce;margin:-4px auto 14px;max-width:720px">Your NRFX V2 command centre. The trading engine runs separately on the MT5 VPS; this page will display verified account and bot data once a secure connection is configured.</p>
+<section id="nrfx-dashboard" style="margin-top:22px">
+ <details class="box nrfx-bot-dropdown">
+  <summary>
+   <span class="nrfx-bot-title">🤖 NRFX V2 TRADING BOT</span>
+   <span class="nrfx-bot-subtitle">Open Trading Dashboard · Demo monitoring &amp; risk controls</span>
+  </summary>
+  <div class="nrfx-bot-content">
+  <p style="text-align:center;color:#c8d9ce;margin:4px auto 14px;max-width:720px">Your NRFX V2 command centre. The trading engine runs separately on the MT5 VPS; this page will display verified account and bot data once a secure connection is configured.</p>
   <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
     <span class="tg" style="border:1px solid #f4c542">DEMO MODE ONLY</span>
     <span class="tg" style="border:1px solid #ffb347;color:#ffcf8a">VPS NOT CONNECTED</span>
@@ -680,6 +698,8 @@ footer p{max-width:70ch;margin:4px auto}
   </div>
   <p class="note" style="margin-top:12px">This dashboard is currently a display shell. It does not connect to Exness, place orders, or expose broker credentials. Live account figures and trade history will only appear after a secure, authenticated VPS-to-dashboard feed is built and tested. Do not enter passwords or API secrets on this page.</p>
   <p style="text-align:center;margin-top:12px"><a class="btn sm" href="https://github.com/nrwealthempire/nrwealthempire.-Github.-Io/tree/nrfx-v2-demo-bot/NRFX-V2-DemoBot" target="_blank" rel="noopener noreferrer">View NRFX V2 Demo Bot Files ↗</a></p>
+  </div>
+ </details>
 </section>
 
 <div class="follow" id="follow">
