@@ -1116,8 +1116,19 @@ function loadMarkets(){
   }
   return Promise.all(marketAssets.map(function(a){
    var tile=document.querySelector(a.tile),tick=bySymbol[a.symbol.toUpperCase()];
-   if(!tick){setMarketStatus(tile,"wait","biquote quote unavailable · retrying");return Promise.resolve();}
-   return refreshMarketTile({tile:tile,symbol:a.symbol},tick);
+   if(tick)return refreshMarketTile({tile:tile,symbol:a.symbol},tick);
+   // Some index CFDs use alternate provider names; try aliases against the single-symbol quote endpoint.
+   var candidates=(a.aliases||[]).slice();
+   function tryAlias(){
+    if(!candidates.length){setMarketStatus(tile,"wait","biQuote symbol unavailable · retrying");return Promise.resolve();}
+    var candidate=candidates.shift();
+    return fetchJson("https://biquote.io/api/"+encodeURIComponent(candidate)).then(function(found){
+     if(!found||!(found.mid||found.bid||found.ask))throw new Error("No quote for "+candidate);
+     found.symbol=found.symbol||candidate;
+     return refreshMarketTile({tile:tile,symbol:candidate},found);
+    }).catch(tryAlias);
+   }
+   return tryAlias();
   }));
  }).catch(function(){
   marketAssets.forEach(function(a){var tile=document.querySelector(a.tile);if(tile)setMarketStatus(tile,"wait","biquote feed unavailable · retrying");});
