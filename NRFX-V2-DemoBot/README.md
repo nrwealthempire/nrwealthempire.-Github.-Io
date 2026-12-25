@@ -9,7 +9,7 @@
 - Calculates position size from the smaller of 0.5% equity or R25.
 - Uses an ATR x 1.5 stop and a 3R take-profit.
 - Moves the stop to breakeven after price reaches +1R.
-- Limits the EA to two entries per server day and blocks new entries when the day's net P/L reaches -R50.
+- Limits the EA to two entries per server day. It checks net daily P/L on every tick; at -R50 it attempts to close its own open positions and blocks further entries.
 - Supports Gold, US30 and NAS100-family symbol prefixes.
 
 ## Hard safety restrictions
@@ -17,7 +17,7 @@
 - The EA refuses to initialize unless the account currency is **ZAR**.
 - There is no input switch to enable live trading.
 - This is an initial prototype. It has not yet been compiled in MetaEditor or tested in Strategy Tester / on a demo account.
-- The R50 daily stop is a software guard, not a guarantee against slippage, gaps, rejected stops, disconnections or execution delays.
+- The R50 daily stop is an emergency software guard that attempts to close this EA's positions and lock further entries. It is not a guarantee: slippage, gaps, rejected closes, disconnections or execution delays can cause losses beyond R50.
 - Daily P/L and entry count are based on this EA's magic number. Do not run multiple unrelated EAs using the same magic number.
 
 ## Install on a Windows MT5 terminal
