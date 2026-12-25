@@ -108,6 +108,16 @@ void OnTick()
 {
    ManageBreakEven();
 
+   // Check the daily loss guard on every incoming tick, not only at candle open.
+   if(!DemoAndCurrencyGuard()) return;
+   if(TodayNetPL() <= -InpDailyLossLimitZAR)
+   {
+      Print("NRFX V2: daily loss limit reached. Closing EA positions and locking new entries. Net P/L = R",
+            DoubleToString(TodayNetPL(), 2));
+      CloseAllNRFXPositions();
+      return;
+   }
+
    datetime currentBar = iTime(_Symbol, InpSignalTF, 0);
    if(currentBar == 0 || currentBar == lastBarTime) return;
    lastBarTime = currentBar;
@@ -362,6 +372,20 @@ datetime ServerDayStart()
    dt.min = 0;
    dt.sec = 0;
    return StructToTime(dt);
+}
+
+//+------------------------------------------------------------------+
+void CloseAllNRFXPositions()
+{
+   for(int p = PositionsTotal() - 1; p >= 0; p--)
+   {
+      ulong ticket = PositionGetTicket(p);
+      if(ticket == 0) continue;
+      if((ulong)PositionGetInteger(POSITION_MAGIC) != InpMagicNumber) continue;
+      if(!trade.PositionClose(ticket))
+         Print("NRFX V2: emergency close failed for position ", ticket,
+               ". Retcode=", trade.ResultRetcode(), " ", trade.ResultRetcodeDescription());
+   }
 }
 
 //+------------------------------------------------------------------+
