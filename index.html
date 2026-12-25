@@ -398,7 +398,30 @@ footer p{max-width:70ch;margin:4px auto}
 #nr-install-help{display:none;text-align:left;background:#03120a;border:1px solid #1d6b34;border-radius:10px;padding:12px;margin-top:14px;font-size:13px;color:#d5e4d8}
 @media(prefers-reduced-motion:no-preference){.nr-install-card{animation:nrInstallPop .35s ease-out}@keyframes nrInstallPop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}}
 </style>
-\n</head>
+\n
+<style>
+/* Flashing/pulsing attention animation for existing social buttons only */
+@keyframes nrSocialFlash {
+  0%, 100% { transform:scale(1); filter:brightness(1); box-shadow:0 0 12px currentColor; }
+  45% { transform:scale(1.045); filter:brightness(1.25); box-shadow:0 0 26px currentColor, 0 0 0 5px transparent; }
+  55% { transform:scale(1.015); filter:brightness(1.08); }
+}
+.fbtns .btn.youtube-brand,
+.fbtns .btn.tiktok-brand {
+  animation:nrSocialFlash 1.7s ease-in-out infinite;
+  transform-origin:center;
+}
+.fbtns .btn.youtube-brand { box-shadow:0 0 16px #ff000088,0 0 0 2px #ff000033; }
+.fbtns .btn.tiktok-brand { box-shadow:0 0 16px #25f4ee66,0 0 16px #fe2c5566; }
+.fbtns .btn.youtube-brand:hover,
+.fbtns .btn.tiktok-brand:hover { animation-duration:0.85s; filter:brightness(1.2); }
+@media(prefers-reduced-motion:reduce) {
+  .fbtns .btn.youtube-brand,
+  .fbtns .btn.tiktok-brand { animation:none; }
+}
+</style>
+
+</head>
 
 <body>
 <nav>
