@@ -1,0 +1,100 @@
+//@version=6
+indicator("NRFX ELITE — NR Wealth Empire", shorttitle="NRFX ELITE", overlay=true, max_labels_count=500)
+
+// NRFX ELITE is an educational charting tool, not financial advice.
+// Signals are rule-based confirmations and are not guaranteed to be profitable.
+
+// ── Inputs
+fastLen   = input.int(9, "Fast EMA", minval=1)
+slowLen   = input.int(21, "Slow EMA", minval=1)
+trendLen  = input.int(200, "Trend EMA", minval=1)
+rsiLen    = input.int(14, "RSI Length", minval=1)
+rsiBull   = input.float(52, "Minimum RSI for BUY", minval=0, maxval=100)
+rsiBear   = input.float(48, "Maximum RSI for SELL", minval=0, maxval=100)
+macdFast  = input.int(12, "MACD Fast", minval=1)
+macdSlow  = input.int(26, "MACD Slow", minval=1)
+macdSig   = input.int(9, "MACD Signal", minval=1)
+atrLen    = input.int(14, "ATR Length", minval=1)
+atrMult   = input.float(1.5, "Stop-loss ATR Multiplier", minval=0.1, step=0.1)
+showEMAs  = input.bool(true, "Show EMA lines")
+showLevels = input.bool(true, "Show Entry / SL / TP levels")
+showPanel = input.bool(true, "Show NRFX status panel")
+
+// ── Calculations
+emaFast = ta.ema(close, fastLen)
+emaSlow = ta.ema(close, slowLen)
+emaTrend = ta.ema(close, trendLen)
+rsiValue = ta.rsi(close, rsiLen)
+[macdLine, macdSignal, macdHist] = ta.macd(close, macdFast, macdSlow, macdSig)
+atrValue = ta.atr(atrLen)
+
+bullSetup = close > emaFast and emaFast > emaSlow and close > emaTrend and rsiValue >= rsiBull and macdLine > macdSignal and macdHist > 0
+bearSetup = close < emaFast and emaFast < emaSlow and close < emaTrend and rsiValue <= rsiBear and macdLine < macdSignal and macdHist < 0
+
+// Signals are confirmed only after the candle closes.
+buySignal = barstate.isconfirmed and bullSetup and not bullSetup[1]
+sellSignal = barstate.isconfirmed and bearSetup and not bearSetup[1]
+
+// ── Persistent trade reference levels
+var float entryPrice = na
+var float stopPrice = na
+var float target1 = na
+var float target2 = na
+var float target3 = na
+var int tradeDirection = 0
+
+if buySignal
+    entryPrice := close
+    stopPrice := close - atrValue * atrMult
+    riskDistance = entryPrice - stopPrice
+    target1 := entryPrice + riskDistance
+    target2 := entryPrice + riskDistance * 2
+    target3 := entryPrice + riskDistance * 3
+    tradeDirection := 1
+
+if sellSignal
+    entryPrice := close
+    stopPrice := close + atrValue * atrMult
+    riskDistance = stopPrice - entryPrice
+    target1 := entryPrice - riskDistance
+    target2 := entryPrice - riskDistance * 2
+    target3 := entryPrice - riskDistance * 3
+    tradeDirection := -1
+
+// ── Chart visuals
+plot(showEMAs ? emaFast : na, "EMA 9", color=color.new(color.aqua, 0), linewidth=1)
+plot(showEMAs ? emaSlow : na, "EMA 21", color=color.new(color.orange, 0), linewidth=1)
+plot(showEMAs ? emaTrend : na, "EMA 200", color=color.new(color.yellow, 0), linewidth=2)
+
+plot(showLevels ? entryPrice : na, "NRFX Entry", color=color.new(color.white, 0), linewidth=2, style=plot.style_linebr)
+plot(showLevels ? stopPrice : na, "NRFX Stop Loss", color=color.new(color.red, 0), linewidth=2, style=plot.style_linebr)
+plot(showLevels ? target1 : na, "NRFX TP1 (1R)", color=color.new(color.lime, 15), linewidth=1, style=plot.style_linebr)
+plot(showLevels ? target2 : na, "NRFX TP2 (2R)", color=color.new(color.lime, 0), linewidth=1, style=plot.style_linebr)
+plot(showLevels ? target3 : na, "NRFX TP3 (3R)", color=color.new(color.green, 0), linewidth=2, style=plot.style_linebr)
+
+plotshape(buySignal, title="NRFX BUY", text="NRFX BUY", style=shape.labelup, location=location.belowbar, color=color.new(color.lime, 0), textcolor=color.black, size=size.small)
+plotshape(sellSignal, title="NRFX SELL", text="NRFX SELL", style=shape.labeldown, location=location.abovebar, color=color.new(color.red, 0), textcolor=color.white, size=size.small)
+
+// ── Status panel
+var table panel = table.new(position.top_right, 2, 5, border_width=1)
+if barstate.islast and showPanel
+    trendText = bullSetup ? "BULLISH" : bearSetup ? "BEARISH" : "WAIT / MIXED"
+    trendColor = bullSetup ? color.lime : bearSetup ? color.red : color.orange
+    momentumText = macdLine > macdSignal ? "Positive" : macdLine < macdSignal ? "Negative" : "Neutral"
+    table.cell(panel, 0, 0, "NR WEALTH EMPIRE", text_color=color.rgb(244, 197, 66), bgcolor=color.rgb(2, 8, 5))
+    table.cell(panel, 1, 0, "NRFX ELITE", text_color=color.white, bgcolor=color.rgb(2, 8, 5))
+    table.cell(panel, 0, 1, "Trend", text_color=color.white, bgcolor=color.rgb(20, 35, 25))
+    table.cell(panel, 1, 1, trendText, text_color=color.black, bgcolor=trendColor)
+    table.cell(panel, 0, 2, "RSI", text_color=color.white, bgcolor=color.rgb(20, 35, 25))
+    table.cell(panel, 1, 2, str.tostring(rsiValue, "#.0"), text_color=color.white, bgcolor=color.rgb(2, 8, 5))
+    table.cell(panel, 0, 3, "MACD", text_color=color.white, bgcolor=color.rgb(20, 35, 25))
+    table.cell(panel, 1, 3, momentumText, text_color=color.white, bgcolor=color.rgb(2, 8, 5))
+    table.cell(panel, 0, 4, "Signal", text_color=color.white, bgcolor=color.rgb(20, 35, 25))
+    table.cell(panel, 1, 4, buySignal ? "BUY" : sellSignal ? "SELL" : "WAIT", text_color=color.black, bgcolor=buySignal ? color.lime : sellSignal ? color.red : color.orange)
+
+if barstate.islast and not showPanel
+    table.clear(panel, 0, 0, 1, 4)
+
+// ── Alerts
+alertcondition(buySignal, title="NRFX ELITE BUY", message="NRFX ELITE BUY confirmed on {{ticker}} at {{close}}. Check the chart and risk before acting.")
+alertcondition(sellSignal, title="NRFX ELITE SELL", message="NRFX ELITE SELL confirmed on {{ticker}} at {{close}}. Check the chart and risk before acting.")
