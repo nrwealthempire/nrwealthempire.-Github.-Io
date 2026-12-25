@@ -367,7 +367,25 @@ footer p{max-width:70ch;margin:4px auto}
   ]
 }
 </script>
-</head>
+
+<!-- NR Wealth Empire installable website / home-screen invitation -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="nr-wealth-empire-black.png?v=3">
+<style>
+#nr-install-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;background:#000c;backdrop-filter:blur(5px)}
+#nr-install-overlay.nr-show{display:flex}
+.nr-install-card{width:min(100%,420px);padding:25px 20px;text-align:center;border:1px solid #f4c542;border-radius:18px;background:radial-gradient(circle at top,#123b1c,#020805 70%);box-shadow:0 0 30px #22ff5540;color:#e9f3ec}
+.nr-install-card img{width:100px;height:100px;object-fit:contain;margin:0 auto 10px;filter:drop-shadow(0 0 12px #f4c54266)}
+.nr-install-card h2{font:800 25px/1.15 'Bricolage Grotesque',Arial,sans-serif;color:#f4c542;margin:6px 0 10px}
+.nr-install-card p{font:15px/1.5 'Figtree',Arial,sans-serif;margin:8px 0 16px;color:#d5e4d8}
+.nr-install-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nr-install-actions button{border:0;border-radius:99px;padding:12px 20px;font:800 14px 'Figtree',Arial,sans-serif;cursor:pointer}
+#nr-install-yes{background:linear-gradient(#ffe58a,#d9a321 55%,#a8761a);color:#1a1200}
+#nr-install-later{background:#102417;border:1px solid #22ff55;color:#e9f3ec}
+#nr-install-help{display:none;text-align:left;background:#03120a;border:1px solid #1d6b34;border-radius:10px;padding:12px;margin-top:14px;font-size:13px;color:#d5e4d8}
+@media(prefers-reduced-motion:no-preference){.nr-install-card{animation:nrInstallPop .35s ease-out}@keyframes nrInstallPop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}}
+</style>
+\n</head>
 
 <body>
 <nav>
