@@ -1533,11 +1533,11 @@ document.querySelector(".cta").after(ad);
 (function(){
  var overlay=document.getElementById('nr-install-overlay'),yes=document.getElementById('nr-install-yes'),later=document.getElementById('nr-install-later'),help=document.getElementById('nr-install-help'),promptEvent=null;
  if(!overlay||window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone)return;
- try{var until=Number(localStorage.getItem('nrwe_install_dismissed_until')||0);if(Date.now()<until)return;}catch(e){}
+ // A Maybe Later choice only hides the popup for this visit. It can return on the next page visit/session.
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptEvent=e;});
  window.addEventListener('appinstalled',function(){overlay.classList.remove('nr-show');promptEvent=null;});
  function show(){overlay.classList.add('nr-show');}
- function close(){overlay.classList.remove('nr-show');try{localStorage.setItem('nrwe_install_dismissed_until',String(Date.now()+7*24*60*60*1000));}catch(e){}}
+ function close(){overlay.classList.remove('nr-show');}
  later.addEventListener('click',close);
  yes.addEventListener('click',async function(){
   if(promptEvent){promptEvent.prompt();try{await promptEvent.userChoice;}catch(e){}promptEvent=null;close();return;}
