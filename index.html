@@ -1070,11 +1070,13 @@ function refreshMarketTile(asset,tick){
   setMarketStatus(tile,"wait","biquote · "+changeText+" · market closed/stale");
   return Promise.resolve();
  }
- return fetchJson("https://biquote.io/api/"+asset.symbol+"/ohlc?interval=10m&limit=100").then(function(candleData){
-  // UT Bot ATR trailing-stop signal on closed 10-minute candles.
-  // Key Value = 2; ATR Period = 10. Uses Wilder-style ATR smoothing.
+ return fetchJson("https://biquote.io/api/"+asset.symbol+"/ohlc?interval=5m&limit=200").then(function(candleData){
+  // biquote documents 5m bars, not 10m. Aggregate aligned pairs into closed 10-minute bars.
+  // UT Bot Key Value = 2; ATR Period = 10; Wilder-style ATR smoothing.
   var rawBars=Array.isArray(candleData)?candleData:(candleData&&Array.isArray(candleData.bars)?candleData.bars:[]);
-  var bars=rawBars.filter(function(b){return b&&b.isOpen!==true&&b.close!==null&&b.close!==undefined&&isFinite(Number(b.close))&&isFinite(Number(b.high))&&isFinite(Number(b.low));});
+  var timed=rawBars.filter(function(b){return b&&b.close!==null&&b.close!==undefined&&isFinite(Number(b.close))&&isFinite(Number(b.high))&&isFinite(Number(b.low));}).map(function(b){var t=Date.parse(b.openTime||b.time||b.timestamp);return isFinite(t)?{bar:b,time:t}:null;}).filter(Boolean).sort(function(a,b){return a.time-b.time;});
+  var buckets={};timed.forEach(function(x){var k=Math.floor(x.time/600000)*600000;if(!buckets[k])buckets[k]=[];buckets[k].push(x.bar);});
+  var bars=Object.keys(buckets).map(function(k){var pair=buckets[k];if(pair.length<2)return null;var first=pair[0],last=pair[pair.length-1];return {openTime:new Date(Number(k)).toISOString(),open:Number(first.open!==undefined?first.open:first.close),high:Math.max.apply(null,pair.map(function(b){return Number(b.high);})),low:Math.min.apply(null,pair.map(function(b){return Number(b.low);})),close:Number(last.close),isOpen:pair.some(function(b){return b.isOpen===true;})};}).filter(function(b){return b&&b.isOpen!==true;}).sort(function(a,b){return Date.parse(a.openTime)-Date.parse(b.openTime);});
   var closes=bars.map(function(b){return Number(b.close);}),highs=bars.map(function(b){return Number(b.high);}),lows=bars.map(function(b){return Number(b.low);});
   var tr=[],stop=[],state=[],sig="wait",keyValue=2,atrPeriod=10,atrValue=null;
   for(var i=0;i<bars.length;i++){
