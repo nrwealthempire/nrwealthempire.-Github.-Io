@@ -901,24 +901,29 @@ document.querySelectorAll("img[data-srcs]").forEach(chain);
 
 // ===== BUSINESS EMPIRE PANELS =====
 function openP(id){
+ var tile=document.querySelector('.tiles .tile[data-p="'+id+'"]');
  var el=document.getElementById(id);
- if(!el)return;
+ var panels=document.getElementById("panels");
+ if(!tile||!el||!panels)return;
  var wasOn=el.classList.contains("on");
- document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
- document.querySelectorAll(".tile").forEach(function(t){t.classList.remove("on")});
+ panels.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
+ document.querySelectorAll(".tiles .tile[data-p]").forEach(function(t){t.classList.remove("on")});
  if(!wasOn){
   el.classList.add("on");
-  document.querySelectorAll(".tile").forEach(function(t){
-   if(t.dataset.p==id)t.classList.add("on");
-  });
-  document.getElementById("panels").scrollIntoView({behavior:"smooth",block:"start"});
+  tile.classList.add("on");
+  panels.scrollIntoView({behavior:"smooth",block:"start"});
  }
 }
 function closeP(){
- document.querySelectorAll(".panel,.tile").forEach(function(p){p.classList.remove("on")});
+ var panels=document.getElementById("panels");
+ if(panels)panels.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
+ document.querySelectorAll(".tiles .tile[data-p]").forEach(function(t){t.classList.remove("on")});
 }
-document.querySelectorAll(".tile").forEach(function(tile){
- tile.onclick=function(){openP(tile.dataset.p)};
+document.querySelectorAll(".tiles .tile[data-p]").forEach(function(tile){
+ tile.addEventListener("click",function(event){
+  event.preventDefault();
+  openP(tile.getAttribute("data-p"));
+ });
 });
 
 // ===== TRADINGVIEW WIDGET HELPER =====
