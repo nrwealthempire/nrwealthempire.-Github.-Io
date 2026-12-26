@@ -1579,5 +1579,16 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  });
  document.getElementById('empire-share-copy').addEventListener('click',async function(){var status=document.getElementById('empire-share-status');try{await navigator.clipboard.writeText(url);status.textContent='Website link copied. Send it to your friend or family!';}catch(e){status.textContent='Copy this website link: '+url;}});
 })();
-</script>\n</body>
+</script>\n<script>
+/* Direct links from NR Wealth Daily open the matching homepage panel. */
+(function(){
+ var target=(window.location.hash||"").replace(/^#/,"");
+ if(target==="p-books"||target==="p-ai"){
+  window.addEventListener("load",function(){
+   setTimeout(function(){if(typeof openP==="function")openP(target);},120);
+  });
+ }
+})();
+</script>
+</body>
 </html>
