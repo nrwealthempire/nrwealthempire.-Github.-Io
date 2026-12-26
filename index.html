@@ -1134,7 +1134,9 @@ function loadMarkets(){
    return tryAlias();
   }));
  }).catch(function(){
-  marketAssets.forEach(function(a){var tile=document.querySelector(a.tile);if(tile)setMarketStatus(tile,"wait","biquote feed unavailable · retrying");});
+  // If the bulk latest endpoint fails, still attempt individual crypto quote endpoints.
+  var cryptoAssets=marketAssets.filter(function(a){return ["BTCUSD","XRPUSD","BTTUSD"].indexOf(a.symbol)>=0;});
+  return Promise.all(cryptoAssets.map(function(a){var tile=document.querySelector(a.tile);return fetchJson("https://biquote.io/api/"+encodeURIComponent(a.symbol)).then(function(q){var tick=q&&q.quote?q.quote:q&&q.data?q.data:q;if(!tick||!(Number(tick.mid||tick.bid||tick.ask)>0))throw new Error("No valid quote");return refreshMarketTile({tile:tile,symbol:a.symbol},tick);}).catch(function(){setMarketStatus(tile,"wait","biQuote quote endpoint unavailable · retrying");});}));
  }).finally(function(){marketLoadInProgress=false;});
 }
 loadMarkets();
