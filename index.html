@@ -1492,6 +1492,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 
 
+<style>
 /* Flashing share button beside the Join the Empire CTA */
 @keyframes empireShareFlash{0%,100%{filter:brightness(1);box-shadow:0 0 12px #22ff5566}50%{filter:brightness(1.35);box-shadow:0 0 28px #22ff55,0 0 0 6px #22ff5522}}
 .share-empire-btn{background:linear-gradient(180deg,#8bff9d,#22c84f 55%,#087b2a)!important;color:#031006!important;animation:empireShareFlash 1.2s ease-in-out infinite;}
@@ -1500,6 +1501,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 .empire-share-options .btn{margin:4px}
 @media(max-width:480px){.share-empire-btn{margin-left:0!important;display:block;margin:12px auto 0!important;max-width:100%;font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){.share-empire-btn{animation:none}}
+</style>
+
 
 <script>
 (function(){
