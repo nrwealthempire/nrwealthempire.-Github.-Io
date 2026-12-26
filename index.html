@@ -477,6 +477,45 @@ footer p{max-width:70ch;margin:4px auto}
 <div class="wrap">
 <div id="tape" style="margin-top:12px"></div>
 
+<!-- NR Wealth Daily: visitor-retention hub, added without changing existing market feeds or tile scripts -->
+<section class="box" id="nr-wealth-daily" style="margin-top:14px;text-align:center">
+ <div style="font:800 12px var(--head);letter-spacing:.18em;color:var(--g)">NR WEALTH DAILY</div>
+ <h2 class="goldtxt" style="font:800 clamp(24px,6vw,34px) var(--head);margin:5px 0">Your Daily Dose of Wealth</h2>
+ <p style="color:#c8d9ce;max-width:65ch;margin:0 auto 12px">Fresh mindset tips, trading education, and practical tools to help you learn, plan, and build wealth one step at a time.</p>
+ <div class="card" style="max-width:720px;margin:10px auto">
+  <span class="tg">TODAY'S WEALTH TIP</span>
+  <p id="nr-daily-tip" style="font-size:16px;font-weight:700;color:#fff;margin:8px 0">Build consistency before chasing big results. Small, repeatable steps matter.</p>
+  <small id="nr-daily-tip-date" style="color:#9fb8a8"></small>
+ </div>
+ <a class="btn" href="wealth-daily.html">Explore NR Wealth Daily ↗</a>
+ <p class="note" style="margin-top:10px">Free learning resources only. Trading and investing involve risk; no profits are guaranteed.</p>
+</section>
+<script>
+(function(){
+ var tips=[
+ "Protect your capital first. A trade you skip can be better than a risk you cannot afford.",
+ "Write down your plan before acting. Clear rules help reduce emotional decisions.",
+ "Learn one useful skill today and practise it before adding another.",
+ "Track your spending. Knowing where money goes is the first step toward directing it.",
+ "A demo account can help you practise trading mechanics without risking real funds.",
+ "Avoid borrowing money to speculate. Only risk money you can afford to lose.",
+ "Review your decisions, not just your results. Good process matters over time.",
+ "Compare fees, terms, and risks before signing up for a financial platform.",
+ "Consistency beats a rushed attempt to get rich quickly. Build patiently.",
+ "Use a written goal and break it into small actions you can complete this week.",
+ "Take breaks when you feel frustrated or pressured. Protect your focus.",
+ "Before buying a tool or course, ask what specific problem it will solve.",
+ "Diversify your learning and income ideas; do not rely on a single promise or source.",
+ "Keep a journal. Reviewing your choices helps you spot habits and improve.",
+ "Free learning first: understand the risks before putting money into a product."
+ ];
+ var day=Math.floor(Date.now()/86400000),tip=tips[day%tips.length],date=new Date();
+ var el=document.getElementById("nr-daily-tip"),dt=document.getElementById("nr-daily-tip-date");
+ if(el)el.textContent=tip;
+ if(dt)dt.textContent=date.toLocaleDateString("en-ZA",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+})();
+</script>
+
 <h2 class="sect" id="business"><span>Our <span class="goldtxt">Business</span> Empire</span></h2>
 <div class="tiles">
 <button class="tile" data-p="p-nrfx"><div class="ic">📈</div><h3>NAWTY ROMEO FX🇿🇦</h3><p>Brokers and Tools</p><span class="btn sm">Learn More <span class="arr">▼</span></span></button>
