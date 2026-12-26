@@ -468,6 +468,8 @@ footer p{max-width:70ch;margin:4px auto}
 <div class="tag3">DREAM BIG • WORK SMART • BUILD WEALTH</div>
 <div class="quote goldtxt">“Your Journey to Financial Freedom Starts Here!”</div>
 <a class="btn" href="#business" style="margin-top:12px">JOIN THE EMPIRE ➤</a>
+<button class="btn share-empire-btn" id="share-empire-btn" type="button" style="margin:12px 0 0 8px">📤 SHARE WITH FRIENDS & FAMILY</button>
+<div id="empire-share-options" class="empire-share-options" hidden><p>Help someone discover NR Wealth Empire:</p><a class="btn sm" id="empire-share-whatsapp" target="_blank" rel="noopener">Share on WhatsApp</a> <a class="btn sm" id="empire-share-email">Share by Email</a> <button class="btn sm" id="empire-share-copy" type="button">Copy Website Link</button><p id="empire-share-status" aria-live="polite"></p></div>
 </div>
 </header>
 
@@ -1480,5 +1482,27 @@ document.querySelector(".cta").after(ad);
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(){/* optional PWA install support */});});}
 </script>
 
-</body>
+
+/* Flashing share button beside the Join the Empire CTA */
+@keyframes empireShareFlash{0%,100%{filter:brightness(1);box-shadow:0 0 12px #22ff5566}50%{filter:brightness(1.35);box-shadow:0 0 28px #22ff55,0 0 0 6px #22ff5522}}
+.share-empire-btn{background:linear-gradient(180deg,#8bff9d,#22c84f 55%,#087b2a)!important;color:#031006!important;animation:empireShareFlash 1.2s ease-in-out infinite;}
+.empire-share-options{max-width:600px;margin:12px auto;padding:14px;border:1px solid var(--g);border-radius:12px;background:#03120a;box-shadow:0 0 18px #22ff5533}
+.empire-share-options p{margin:6px 0 10px;color:#e9f3ec}
+.empire-share-options .btn{margin:4px}
+@media(max-width:480px){.share-empire-btn{margin-left:0!important;display:block;margin:12px auto 0!important;max-width:100%;font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){.share-empire-btn{animation:none}}
+
+<script>
+(function(){
+ var button=document.getElementById('share-empire-btn'),panel=document.getElementById('empire-share-options');if(!button||!panel)return;
+ var url=window.location.href.split('#')[0],message='Discover NR Wealth Empire — trading education, books, AI tools and wealth-building resources: '+url;
+ document.getElementById('empire-share-whatsapp').href='https://wa.me/?text='+encodeURIComponent(message);
+ document.getElementById('empire-share-email').href='mailto:?subject='+encodeURIComponent('Discover NR Wealth Empire')+'&body='+encodeURIComponent(message);
+ button.addEventListener('click',async function(){
+  if(navigator.share){try{await navigator.share({title:'NR Wealth Empire',text:'Discover NR Wealth Empire — trading education, books, AI tools and wealth-building resources.',url:url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  panel.hidden=!panel.hidden;
+ });
+ document.getElementById('empire-share-copy').addEventListener('click',async function(){var status=document.getElementById('empire-share-status');try{await navigator.clipboard.writeText(url);status.textContent='Website link copied. Send it to your friend or family!';}catch(e){status.textContent='Copy this website link: '+url;}});
+})();
+</script>\n</body>
 </html>
