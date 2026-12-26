@@ -781,10 +781,9 @@ footer p{max-width:70ch;margin:4px auto}
 
 </div>
 
-<section class="box" id="faq-home" style="margin-top:14px">
-<h2 class="goldtxt" style="font:800 22px var(--head);margin-bottom:8px">Frequently Asked Questions</h2>
-<details><summary>Is the education suitable for beginners?</summary><p>It is designed to explain trading step by step. Learn risk management before trading with real money.</p></details>
-<details><summary>Do you guarantee profits?</summary><p>No. Trading Forex and CFDs carries substantial risk and you can lose money.</p></details>
+<section class="box" id="ad-section" style="margin-top:14px;text-align:center">
+<h2 class="goldtxt" style="font:800 22px var(--head);margin-bottom:8px">Advertise Your Business Here</h2>
+<p style="color:#c8d9ce;margin-bottom:12px">Promote your business to the NR Wealth Empire community. Open the dropdown to view all advertising packages and enquire.</p>
 </section>
 
 <div class="cta">
@@ -1362,29 +1361,16 @@ document.querySelectorAll(".book-scroll").forEach(function(row){
  row.insertAdjacentHTML("beforebegin",'<div class="swipe">⬅ Swipe left for more books</div>');
 });
 
-// FAQ drop-down
-var faqs=[
-["Is the education suitable for beginners?","It is designed to explain trading step by step. Learn risk management before trading with real money."],
-["Do you guarantee profits?","No. Trading Forex and CFDs carries substantial risk and you can lose money."],
-["Do I need money to start learning?","No. You can learn the basics first and practise on a free demo account."],
-["Which markets do you cover?","Gold, US30, NAS100 and Bitcoin."],
-["Which broker do you use?","We provide links to Exness and Pepperstone, plus TradingView and Binance tools. Compare brokers, fees, regulation, and risks, and choose what suits your needs."],
-["Are the books available now?","Not yet. Paid checkout and the free download are still being set up."],
-["Do you give financial advice?","No. Everything is for education only."],
-["How can I contact you?","Message us on YouTube or TikTok."]
-];
-var faq=document.getElementById("faq-home");
-faq.style.textAlign="center";
-faq.querySelectorAll("details").forEach(function(d){d.remove()});
-faq.insertAdjacentHTML("beforeend",'<details class="drop"><summary>View Questions</summary>'+
- faqs.map(function(f){return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"}).join("")+"</details>");
+// Replace the former FAQ section with the existing full advertising dropdown and package list.
+var adMenu=document.querySelector(".ad-menu");
+var adSection=document.getElementById("ad-section");
+if(adMenu&&adSection){
+ adMenu.style.display="block";
+ adMenu.style.margin="12px auto 0";
+ adSection.appendChild(adMenu);
+ adSection.id="adbox";
+}
 
-// Advertise block below reviews
-var ad=document.createElement("section");
-ad.className="box";
-ad.id="adbox";
-ad.appendChild(document.querySelector(".ad-menu"));
-document.querySelector(".cta").after(ad);
 })();
 </script>
 
