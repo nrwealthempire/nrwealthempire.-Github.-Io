@@ -786,6 +786,35 @@ footer p{max-width:70ch;margin:4px auto}
 <p style="color:#c8d9ce;margin-bottom:12px">Promote your business to the NR Wealth Empire community. Open the dropdown to view all advertising packages and enquire.</p>
 </section>
 
+<section class="box partner-showcase" id="business-partners" aria-labelledby="partners-title">
+ <h2 class="goldtxt" id="partners-title">Our Business Partners &amp; Advertisers</h2>
+ <p class="partner-intro">Discover businesses supporting the NR Wealth Empire community. Partner listings will appear here as advertising placements become available.</p>
+ <div class="partner-grid">
+  <article class="partner-slot">
+   <div class="partner-logo-placeholder">YOUR<br>LOGO</div>
+   <span class="partner-tier">FEATURED BUSINESS</span>
+   <h3>Your Business Could Be Here</h3>
+   <p>Showcase your brand, explain what you offer and link visitors directly to your website or social page.</p>
+   <a class="btn sm partner-cta" href="#adbox">Enquire About Advertising</a>
+  </article>
+  <article class="partner-slot partner-highlight">
+   <div class="partner-logo-placeholder">YOUR<br>LOGO</div>
+   <span class="partner-tier">PREMIUM SPOTLIGHT</span>
+   <h3>Get More Visibility</h3>
+   <p>Prominent placement for businesses looking to reach traders, entrepreneurs and wealth builders.</p>
+   <a class="btn sm partner-cta" href="#adbox">Explore Packages</a>
+  </article>
+  <article class="partner-slot">
+   <div class="partner-logo-placeholder">YOUR<br>LOGO</div>
+   <span class="partner-tier">BRAND PARTNER</span>
+   <h3>Become an NR Partner</h3>
+   <p>Join our growing online business community with a clickable listing and promotional space.</p>
+   <a class="btn sm partner-cta" href="#adbox">Partner With Us</a>
+  </article>
+ </div>
+ <p class="partner-footnote">These are advertising preview spaces, not current advertiser endorsements. Company listings and logos will be added after approval.</p>
+</section>
+
 <div class="cta">
 <p>LEARN • TRADE • INVEST • ACHIEVE</p>
 <h2 class="goldtxt">BUILD YOUR FINANCIAL EMPIRE</h2>
@@ -1342,6 +1371,20 @@ fetch("https://open.er-api.com/v6/latest/USD")
 #adbox [open] summary::after{content:" ▲"}
 
 
+/* Business partner / advertiser showcase: honest preview slots ready for approved sponsors */
+.partner-showcase{margin-top:18px;text-align:center;padding:18px 12px}
+.partner-showcase h2{font:800 clamp(21px,5vw,30px) var(--head);margin-bottom:8px}
+.partner-intro{max-width:760px;margin:0 auto 14px;color:#c8d9ce}
+.partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.partner-slot{display:flex;flex-direction:column;align-items:center;background:linear-gradient(145deg,#071b0d,#020805);border:1px solid var(--gd);border-radius:12px;padding:14px 10px;box-shadow:0 0 14px #22ff5522;min-width:0}
+.partner-highlight{border-color:var(--g);box-shadow:0 0 18px #22ff5530}
+.partner-logo-placeholder{width:82px;height:72px;display:flex;align-items:center;justify-content:center;border:1px dashed #b8861b;border-radius:10px;color:#f4c542;font:800 13px/1.25 var(--head);letter-spacing:.08em;margin-bottom:10px;background:#0005}
+.partner-tier{font:800 10px var(--body);letter-spacing:.12em;color:var(--g);margin-bottom:5px}
+.partner-slot h3{font:800 17px var(--head);color:var(--gold);margin:3px 0 7px}
+.partner-slot p{font-size:12.5px;color:#c8d9ce;margin-bottom:12px}
+.partner-cta{margin-top:auto}
+.partner-footnote{font-size:10.5px;color:#9fb8a8;margin:12px 0 0}
+@media(max-width:650px){.partner-grid{grid-template-columns:1fr}.partner-slot{padding:16px 12px}.partner-slot p{max-width:36ch}}
 /* WhatsApp button: gentle neon-green attention pulse */
 @keyframes whatsappPulse{
   0%,100%{transform:scale(1);box-shadow:0 0 12px #25d36655,0 0 0 0 #25d36633}
