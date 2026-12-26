@@ -189,6 +189,17 @@ footer p{max-width:70ch;margin:4px auto}
 /* AI tool cards: brand favicons/logos, consistent sizing on dark luxury cards */
 .ai-tool-card .ai-logo-wrap{height:62px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
 .ai-tool-card .ai-brand-logo{width:54px;height:54px;object-fit:contain;border-radius:12px;background:#fff;padding:5px;box-shadow:0 0 14px #f4c54230}
+/* AI Tools: individual clickable tiles matching shopping and broker tiles */
+.ai-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.ai-tool-tile{min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;border:1px solid var(--gd);border-radius:12px;padding:12px 8px;background:linear-gradient(145deg,#071b0d,#020805);box-shadow:0 0 14px #22ff5522;color:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.ai-tool-tile:hover{border-color:var(--g);box-shadow:0 0 18px #22ff5544;transform:translateY(-2px)}
+.ai-tool-tile .ai-logo-wrap{height:48px;display:flex;align-items:center;justify-content:center}
+.ai-tool-tile .ai-brand-logo{width:42px;height:42px;object-fit:contain;border-radius:9px;background:#fff;padding:4px;box-shadow:0 0 12px #f4c54230}
+.ai-tool-tile h3{font:800 14px var(--head);color:var(--gold);margin:0}
+.ai-tool-tile .tg{font-size:9px;margin:0}
+.ai-tool-tile p{font-size:11px;color:#c8d9ce;margin:0}
+.ai-tool-tile .ai-open{display:inline-block;margin-top:3px;background:linear-gradient(180deg,#ffe58a,#d9a321 55%,#a8761a);color:#1a1200;border-radius:99px;padding:6px 12px;font:800 11px var(--body)}
+@media(min-width:650px){.ai-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Approved additions */
 .book-scroll{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 12px;scroll-snap-type:x mandatory}
 .book-option{flex:0 0 190px;scroll-snap-align:start;background:#071b0d;border:1px solid var(--gd);border-radius:10px;padding:10px;text-align:center}
@@ -589,7 +600,7 @@ footer p{max-width:70ch;margin:4px auto}
 <button class="x" onclick="closeP()">Close ✕</button>
 <h2 class="goldtxt">AI Tools 🤖</h2>
 <p>Useful AI platforms for creating content, building a business and saving time. Tool features, pricing and free limits change, so check each official site.</p>
-<div class="cards c3" id="aigrid"></div>
+<div class="ai-tools-grid" id="aigrid"></div>
 <p class="note" id="aidisc">Explore the official websites for each tool and check their terms, pricing and availability.</p>
 </section>
 
@@ -793,8 +804,7 @@ var aigrid=document.getElementById("aigrid");
 AI.forEach(function(a){
  var aff=AFF[a.k],url=aff||a.u;
  aigrid.insertAdjacentHTML("beforeend",
- '<article class="card ai-tool-card"><div class="ai-logo-wrap"><img class="ai-brand-logo" src="'+a.logo+'" alt="'+a.n+' official website logo" loading="lazy" onerror="this.style.display=\'none\'"></div><h3>'+a.n+'</h3><span class="tg">'+a.t+'</span>'+
- '<p>'+a.d+'</p><a class="btn sm" href="'+url+'" target="_blank" rel="noopener noreferrer">Explore '+a.n+' ➤</a></article>');
+ '<a class="ai-tool-tile" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+a.n+' official website"><div class="ai-logo-wrap"><img class="ai-brand-logo" src="'+a.logo+'" alt="'+a.n+' logo" loading="lazy" onerror="this.style.display=\\'none\\'"></div><h3>'+a.n+'</h3><span class="tg">'+a.t+'</span><p>'+a.d+'</p><span class="ai-open">Open Tool ➤</span></a>');
 });
 
 // ===== PLACEHOLDER LINK HANDLING =====
