@@ -922,9 +922,18 @@ function closeP(){
 }
 window.closeP=closeP;
 document.addEventListener("click",function(event){
- var closeButton=event.target.closest(".panel .x");
- if(closeButton){event.preventDefault();event.stopPropagation();window.closeP();}
-});
+ var closeButton=event.target&&event.target.closest?event.target.closest(".panel .x"):null;
+ if(!closeButton)return;
+ event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+ var panel=closeButton.closest(".panel");
+ if(panel)panel.classList.remove("on");
+ var panelId=panel&&panel.id;
+ document.querySelectorAll(".tiles .tile[data-p]").forEach(function(tile){
+  if(!panelId||tile.getAttribute("data-p")===panelId)tile.classList.remove("on");
+ });
+ var allPanels=document.getElementById("panels");
+ if(allPanels)allPanels.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on");});
+},true);
 document.querySelectorAll(".tiles .tile[data-p]").forEach(function(tile){
  tile.addEventListener("click",function(event){
   event.preventDefault();
