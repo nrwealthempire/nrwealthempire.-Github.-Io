@@ -1547,7 +1547,7 @@ document.querySelector(".cta").after(ad);
   yes.textContent='Got It';
   yes.onclick=close;
  });
- window.setTimeout(function(){if(!document.hidden)show();else{var once=function(){if(!document.hidden){document.removeEventListener('visibilitychange',once);show();}};document.addEventListener('visibilitychange',once);}},120000);
+ window.setTimeout(function(){if(!document.hidden)show();else{var once=function(){if(!document.hidden){document.removeEventListener('visibilitychange',once);show();}};document.addEventListener('visibilitychange',once);}},60000);
 })();
 </script>
 <script>
