@@ -919,6 +919,11 @@ function closeP(){
  if(panels)panels.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
  document.querySelectorAll(".tiles .tile[data-p]").forEach(function(t){t.classList.remove("on")});
 }
+window.closeP=closeP;
+document.addEventListener("click",function(event){
+ var closeButton=event.target.closest(".panel .x");
+ if(closeButton){event.preventDefault();event.stopPropagation();window.closeP();}
+});
 document.querySelectorAll(".tiles .tile[data-p]").forEach(function(tile){
  tile.addEventListener("click",function(event){
   event.preventDefault();
