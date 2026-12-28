@@ -31,4 +31,11 @@ function showQuiz(){if((progress[active.id]||[]).length<active.lessons.length){a
 function gradeQuiz(){let score=0;active.quiz.forEach((q,i)=>{let a=document.querySelector('input[name="q'+i+'"]:checked');if(a&&+a.value===q[2])score++});let pct=Math.round(score/active.quiz.length*100);document.getElementById("quiz-result").textContent="Score: "+pct+"% ("+score+"/"+active.quiz.length+"). "+(pct>=80?"Passed! Certificate unlocked.":"Not passed yet. Review lessons and try again.");if(pct>=80){passed[active.id]=true;save();renderCards();issueCert(active.id)}}
 function issueCert(id){let name=document.getElementById("student").value.trim();if(!name){alert("Please enter the student's name above to display the certificate.");document.getElementById("student").focus();return}let c=C.find(x=>x.id===id);if(!passed[id]){alert("Pass the course assessment before receiving a certificate.");return}document.getElementById("cert-name").textContent=name;document.getElementById("cert-course").textContent=c.title;document.getElementById("cert-date").textContent="Completed: "+new Date().toLocaleDateString("en-ZA");let key="NRWE-"+id.toUpperCase()+"-"+name.toLowerCase().replace(/[^a-z0-9]/g,"")+"-"+(localStorage.getItem("nrwe-cert-seed-"+id)||Date.now().toString(36).toUpperCase());localStorage.setItem("nrwe-cert-seed-"+id,key.split("-").pop());document.getElementById("cert-number").textContent="Certificate reference: "+key.toUpperCase();document.getElementById("certificate").style.display="block";document.getElementById("print-btn").hidden=false;document.getElementById("certificate").scrollIntoView({behavior:"smooth"})}
 renderCards();
+// Explicitly expose handlers used by inline course and lesson buttons.
+window.startCourse=startCourse;
+window.drawLesson=drawLesson;
+window.markLesson=markLesson;
+window.showQuiz=showQuiz;
+window.gradeQuiz=gradeQuiz;
+window.issueCert=issueCert;
 </script></body></html>
