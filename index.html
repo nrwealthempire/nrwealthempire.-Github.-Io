@@ -411,7 +411,8 @@ footer p{max-width:70ch;margin:4px auto}
 #nr-install-help{display:none;text-align:left;background:#03120a;border:1px solid #1d6b34;border-radius:10px;padding:12px;margin-top:14px;font-size:13px;color:#d5e4d8}
 @media(prefers-reduced-motion:no-preference){.nr-install-card{animation:nrInstallPop .35s ease-out}@keyframes nrInstallPop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}}
 </style>
-\n
+
+
 <style>
 /* Flashing/pulsing attention animation for existing social buttons only */
 @keyframes nrSocialFlash {
@@ -892,7 +893,11 @@ link("freebooks",LINKS.freebooks);
 link("signup",LINKS.signup);
 
 // ===== BOOK BUTTONS / ACCESS NOTICE =====
-function bookComingSoon(e,number){\n e.preventDefault();\n alert("All NR Wealth Empire books are now free. Open the Free Books Collection to read online or save a PDF.");\n}\nfunction freeBookComingSoon(e){
+function bookComingSoon(e,number){
+ e.preventDefault();
+ alert("All NR Wealth Empire books are now free. Open the Free Books Collection to read online or save a PDF.");
+}
+function freeBookComingSoon(e){
  e.preventDefault();
  if(LINKS.freebooks){
   window.open(LINKS.freebooks,"_blank","noopener");
@@ -1597,7 +1602,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  });
  document.getElementById('empire-share-copy').addEventListener('click',async function(){var status=document.getElementById('empire-share-status');try{await navigator.clipboard.writeText(url);status.textContent='Website link copied. Send it to your friend or family!';}catch(e){status.textContent='Copy this website link: '+url;}});
 })();
-</script>\n<script>
+</script>
+<script>
 /* Direct links from NR Wealth Daily open the matching homepage panel. */
 (function(){
  var target=(window.location.hash||"").replace(/^#/,"");
