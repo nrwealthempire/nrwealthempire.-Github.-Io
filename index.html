@@ -968,13 +968,14 @@ function openP(id){
  var tile=document.querySelector('.tiles .tile[data-p="'+id+'"]');
  var el=document.getElementById(id);
  var panels=document.getElementById("panels");
- if(!tile||!el||!panels)return;
+ // Vision and Contact are opened from navigation links, not Business Empire tiles.
+ if(!el||!panels)return;
  var wasOn=el.classList.contains("on");
  panels.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
  document.querySelectorAll(".tiles .tile[data-p]").forEach(function(t){t.classList.remove("on")});
  if(!wasOn){
   el.classList.add("on");
-  tile.classList.add("on");
+  if(tile)tile.classList.add("on");
   panels.scrollIntoView({behavior:"smooth",block:"start"});
  }
 }
